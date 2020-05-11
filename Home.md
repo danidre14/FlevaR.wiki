@@ -6,4 +6,21 @@ The engine mainly revolves around:
 - call backs *(inspired by ExpressJS, KnexJS)*
 - functionality *(inspired by Flash)*
 
-# Features
+# Features:
+- Audio
+- Sprites/SpriteSheets
+- Textures
+- Prefabs
+- Scenes
+- Layers
+- Scripts
+
+## Built-in:
+- Pre-loader
+- Collision detection
+- Rendering
+- Reliably accurate loops
+
+
+# Get started
+# Documentation

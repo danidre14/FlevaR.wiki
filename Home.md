@@ -22,5 +22,7 @@ The engine mainly revolves around:
 - Reliably accurate loops
 
 
-# Get started
-# Documentation
+# [Get started](../Guide/Getting-Started)
+Follow a guide to help you set up your first FlevaR game.
+# [Documentation](../Documentation)
+Visit the docs directly to view the syntax and features.

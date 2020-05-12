@@ -12,8 +12,14 @@ To begin, we create a `div` element and give it an **id** of your choice:
 Next, we initialize the engine in our JavaScript file:
 
 ```js
-const flevar = new FlevaR(document.getElementById("flevaRContainer"));
+const flevaRContainerElement = document.getElementById("flevaRContainer");
+const flevar = new FlevaR(flevaRContainerElement);
 ```
 **FlevaR** accepts an element as it's first parameter, which is the container we created in our `html`, with the **id** of "flevaRContainer".
 
-> Note: You can create a separate variable to store the container element, but since it would not be needed again in this guide, the inline call was used.
+## Options
+The second parameter can contain extra options, such as the `width` and `height` of the flevar game:
+```js
+const flevar = new FlevaR(document.getElementById("flevaRContainer"), { width: 500, height: 450 });
+```
+> Note: By default, flevar games are 600 * 500 pixels, and cannot be smaller than 400 * 400 pixels.

@@ -8,7 +8,7 @@ flevar.createScene("first_scene", function() {});
 -----
 All scene **names** must be unique.
 
-> *See [documentation](Docs-Naming-Conventions) for detailed naming conventions.*
+> *See [documentation](Docs-Conventions#Naming) for detailed naming conventions.*
 
 **Init** functions define what objects exist within that scene, triggered on scene load. The **init** function sends the **Scene Object** as it's first parameter, which can also be accessed with the `this` command when not using arrow functions:
 ```js

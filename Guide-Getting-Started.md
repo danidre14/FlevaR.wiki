@@ -14,4 +14,4 @@ FlevaR can be imported in one of the following ways:
 "import "flevar";
 ```
 
-Now that the engine has been included in the project, let's [initialize it](Guide-Initialize).
+Now that the engine has been included in the project, let's [initialize it](Guide-Initialize-Engine).

@@ -3,7 +3,7 @@
 # Guide
 - [Getting Started](Guide-Getting-Started)
 - [Initializing](Guide-Initialize-Engine)
-- [Creating a Scene](Guide-Creating-a-Scene)
+- [Creating a Scene](Guide-Create-Scene)
 
 # [Documentation](Docs-Overview)
 - [Prefabs](Docs-Prefabs)

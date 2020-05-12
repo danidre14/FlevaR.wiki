@@ -1,8 +1,29 @@
 # Creating A Scene
 Scenes are to FlevaR as frames are to Flash!
 
-To create a scene, we call `flevar.createScene` and pass in a name and init function.
+To create a scene, we call `flevar.createScene(name, init)`:
 ```js
 flevar.createScene("first_scene", function() {});
 ```
-All scene names must be unique. See [documentation](Docs-Naming-Conventions) for detailed naming conventions.
+-----
+All scene **names** must be unique.
+
+> *See [documentation](Docs-Naming-Conventions) for detailed naming conventions.*
+
+**Init** functions define what objects exist within that scene, triggered on scene load. The **init** function sends the **Scene Object** as it's first parameter, which can also be accessed with the `this` command when not using arrow functions:
+```js
+flevar.createScene("first_scene", function(scene) {
+    scene.addPrefab("first_prefab"); // either
+    this.addPrefab("second_prefab"); // or
+});
+```
+## Using Scene
+To use a scene, we call `flevar.useScene(name)`:
+```js
+flevar.useScene("first_scene");
+```
+
+This triggers the init function and all the objects defined will be loaded.
+
+-----
+But! We won't see anything just yet. Before we try our game, let's [create our first prefab](Guide-Create-Prefab)!

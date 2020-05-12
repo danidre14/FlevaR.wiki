@@ -6,6 +6,3 @@
 - [Creating a Scene](Guide-Create-Scene)
 
 # [Documentation](Docs-Overview)
-- [Prefabs](Docs-Prefabs)
-- [Scenes](Docs-Scenes)
-- [Sprites](Docs-Sprites)

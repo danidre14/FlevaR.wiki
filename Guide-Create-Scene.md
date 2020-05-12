@@ -6,11 +6,11 @@ To create a scene, we call `flevar.createScene(name, init)`:
 flevar.createScene("first_scene", function() {});
 ```
 -----
-All scene **names** must be unique.
+All [flobtive](Docs-Conventions#Flobtive) **names** must be unique.
 
 > *See [documentation](Docs-Conventions#Naming) for detailed naming conventions.*
 
-**Init** functions define what objects exist within that scene, triggered on scene load. The **init** function sends the **Scene Object** as it's first parameter, which can also be accessed with the `this` command when not using arrow functions:
+**Init** functions define what flobtives exist within that scene, triggered on scene load. The **init** function sends the **Scene Flobtive** as it's first parameter, which can also be accessed with the `this` command, when not using arrow functions:
 ```js
 flevar.createScene("first_scene", function(scene) {
     scene.addPrefab("first_prefab"); // either
@@ -23,7 +23,7 @@ To use a scene, we call `flevar.useScene(name)`:
 flevar.useScene("first_scene");
 ```
 
-This triggers the init function and all the objects defined will be loaded.
+This triggers the init function and all the flobtives defined will be loaded.
 
 -----
 But! We won't see anything just yet. Before we try our game, let's [create our first prefab](Guide-Create-Prefab)!

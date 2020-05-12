@@ -1,6 +1,6 @@
 # Documentation
 
-### [Prefabs](Docs-Prefabs)
-### [Scenes](Docs-Scenes)
-### [Sprites](Docs-Sprites)
+### [Prefabs](Docs-Flobtype-Prefabs)
+### [Scenes](Docs-Flobtype-Scenes)
+### [Sprites](Docs-Flobtype-Sprites)
 ### [Conventions](Docs-Conventions)

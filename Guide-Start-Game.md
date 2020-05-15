@@ -25,9 +25,7 @@ const flevaRContainerElement = document.getElementById("flevaRContainer");
 const flevar = new FlevaR(flevaRContainerElement, {});
 
 const load = async function () {
-    flevar.createScene("first_scene", function (scene) {
-        scene.addPrefab("first_prefab");
-    });
+    await flevar.createSprite("default");
 
     flevar.createPrefab("first_prefab", function (prefab) {
         prefab._x = 50;
@@ -35,12 +33,13 @@ const load = async function () {
         prefab.useSprite("default");
     });
 
-    await flevar.createSprite("default");
+    flevar.createScene("first_scene", function (scene) {
+        scene.addPrefab("first_prefab");
+    });
 
     flevar.useScene("first_scene");
 
     flevar.start(1000/30);
-
 }
 
 load();

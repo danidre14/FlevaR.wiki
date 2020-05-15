@@ -2,7 +2,7 @@
 
 Sprites are the main appearances/graphics behind sprites in FlevaR. They are created separately as their own flobtive, and can be used with prefabs or spritesheets. Sprites are **asynchronously** created.
 
-To create a prefab, we call `await flevar.createSprite(name, init, options)`:
+To create a prefab, we call `await flevar.createSprite(name, options*, init*)`:
 
 ```js
 await flevar.createSprite("first_sprite");

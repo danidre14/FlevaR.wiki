@@ -6,7 +6,7 @@ To create a scene, we call `flevar.createScene(name, init)`:
 flevar.createScene("first_scene", function() {});
 ```
 -----
-All [flobtive](Docs-Conventions#Flobtive) **names** must be unique.
+All [flobtive](Docs-Conventions#Flobtive) **names** must be unique to their flobtive.
 
 > *See [documentation](Docs-Conventions#Naming) for detailed naming conventions.*
 

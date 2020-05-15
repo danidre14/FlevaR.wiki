@@ -36,4 +36,6 @@ scene.addPrefab("first_prefab");
 This loads the prefab and triggers its init function.
 
 -----
-But! We won't see anything just yet. Before we try our game, let's [create our first prefab](Guide-Create-Prefab)!
+Our prefab has been created...but, it has no appearance!
+
+Before we try our game, there's one more thing to do. Let's [create our first sprite](Guide-Create-Sprite)!

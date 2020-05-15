@@ -26,4 +26,6 @@ flevar.useScene("first_scene");
 This triggers the init function and all the flobtives defined will be loaded.
 
 -----
-But! We won't see anything just yet. Before we try our game, let's [create our first prefab](Guide-Create-Prefab)!
+But, we won't see anything just yet. There're two more things to do first.
+
+Let's [create our first prefab](Guide-Create-Prefab)!

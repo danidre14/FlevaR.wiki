@@ -28,7 +28,7 @@ flevar.createPrefab("first_prefab", function() {}, { _x: 50, _y: 100 });
 See [documentation](Docs-Prefab#Properties) for more prefab properties.
 
 ## Using a Prefab
-To add a to our game prefab, we call `scene.addPrefab(name)` in a created scene:
+To add a prefab to our game, we call `scene.addPrefab(name)` in a created scene:
 ```js
 scene.addPrefab("first_prefab");
 ```

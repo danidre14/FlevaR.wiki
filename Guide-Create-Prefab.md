@@ -16,7 +16,8 @@ All [flobtive](Docs-Conventions#Flobtive) **names** must be unique to their flob
 ```js
 flevar.createPrefab("first_prefab", { _x: 50, _y: 100 }, function() {});
 ```
-See [documentation](Docs-Prefab#Properties) for more prefab properties.
+
+> *See [documentation](Docs-Prefab#Properties) for more prefab properties.*
 
 The **init** function defines the functionality of the prefab. It sends the **Prefab Flobtive** as it's first parameter, which can also be accessed with the `this` command, when not using arrow functions:
 

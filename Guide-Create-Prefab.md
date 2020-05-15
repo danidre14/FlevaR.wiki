@@ -1,6 +1,6 @@
 # Creating A Prefab
 
-Prefabs are the main manipulative flobtives in FlevaR. Similar to Flash Movieclips, Prefabs are pre-configured/pre-fabricated game objects. They are defined once and reusable in whatever scenes necessary. The creation process is similar to scenes.
+Prefabs are the main manipulative flobtives in FlevaR. Similar to Flash's MovieClips, Prefabs are pre-configured/pre-fabricated game objects. They are defined once and reusable in whatever scenes necessary. The creation process is similar to scenes.
 
 To create a prefab, we call `flevar.createPrefab(name, init, options)`:
 
@@ -12,7 +12,8 @@ All [flobtive](Docs-Conventions#Flobtive) **names** must be unique.
 
 > *See [documentation](Docs-Conventions#Naming) for detailed naming conventions.*
 
-The **init** function defines the functionality of the prefab, triggered on scene load. The **init** function sends the **Prefab Flobtive** as it's first parameter, which can also be accessed with the `this` command, when not using arrow functions:
+The **init** function defines the functionality of the prefab. It sends the **Prefab Flobtive** as it's first parameter, which can also be accessed with the `this` command, when not using arrow functions:
+
 ```js
 flevar.createPrefab("first_prefab", function(prefab) {
     prefab._x = 50; // either
@@ -24,3 +25,15 @@ flevar.createPrefab("first_prefab", function(prefab) {
 ```js
 flevar.createPrefab("first_prefab", function() {}, { _x: 50, _y: 100 });
 ```
+See [documentation](Docs-Prefab#Properties) for more prefab properties.
+
+## Using a Prefab
+To add a to our game prefab, we call `scene.addPrefab(name)` in a created scene:
+```js
+scene.addPrefab("first_prefab");
+```
+
+This loads the prefab and triggers its init function.
+
+-----
+But! We won't see anything just yet. Before we try our game, let's [create our first prefab](Guide-Create-Prefab)!

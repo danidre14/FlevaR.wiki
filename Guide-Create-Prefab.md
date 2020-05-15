@@ -1,6 +1,6 @@
 # Creating A Prefab
 
-Prefabs are the main manipulative flobtives in FlevaR. Similar to Flash's MovieClips, Prefabs are pre-configured/pre-fabricated game objects. They are defined once and reusable in whatever scenes necessary. The creation process is similar to scenes.
+Prefabs are the main manipulative flobtives in FlevaR. Similar to Flash's MovieClips, Prefabs are pre-configured/pre-fabricated game objects. They are defined once and reusable in whatever scenes necessary. By default, prefabs have no appearance.
 
 To create a prefab, we call `flevar.createPrefab(name, init, options)`:
 
@@ -8,7 +8,7 @@ To create a prefab, we call `flevar.createPrefab(name, init, options)`:
 flevar.createPrefab("first_prefab", function() {});
 ```
 -----
-All [flobtive](Docs-Conventions#Flobtive) **names** must be unique.
+All [flobtive](Docs-Conventions#Flobtive) **names** must be unique to their flobtive.
 
 > *See [documentation](Docs-Conventions#Naming) for detailed naming conventions.*
 

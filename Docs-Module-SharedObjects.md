@@ -7,7 +7,7 @@ To create a **SharedObject**, we do not call the constructor of the object. Inst
 
 ```js
 const SharedObject = flevar.SharedObject;
-const mySharedObject = SharedObject.getLocal("my_so");
+const mySharedObject = SharedObject.getLocal("my_sharedobject");
 ```
 
 All **SharedObjects** have a property called `data` . This property is itself an object and is used to store user data. The variables that we want to save in our application are added as properties of the **SharedObject**'s data container:
@@ -34,3 +34,32 @@ However, to automatically save the **SharedObject** to disk when the page is clo
 Additionally, the `localStorage` driver is automatically used on browsers that do not support `indexedDB`.
 
 ## Deleting a SharedObject:
+The **SharedObject** can be deleted using the `clear()` method. `clear()` purges all the data from the shared object and deletes the shared object from the disk.
+```js
+await mySharedObject.clear();
+//The reference to `mySharedObject` is still active, and `mySharedObject` is now empty.
+```
+> Note: `clear()` is an asynchronous method.
+
+## Manipulating SharedObject data:
+Variables with the same SharedObject instance inherit the same properties and methods:
+
+```js
+const my_so_1 = SharedObject.getLocal("my_so");
+const my_so_2 = SharedObject.getLocal("my_so");
+
+console.log(my_so_1.data === my_so_2.data); //true
+```
+
+Do not assign values directly to the data property of a shared object, as in `my_so.data = someValue;`. FlevaR ignores these assignments.
+
+To delete attributes for local shared objects, use code such as `delete my_so.data.attributeName;`. Setting an attribute to `null` or `undefined` for a local shared object does not delete the attribute.
+
+To create private values for a shared object (values that are available only to the client instance while the object is in use and are not stored with the object when it is flushed) create properties that are not named data to store them, as shown in the following example:
+
+```js
+var my_so:SharedObject = SharedObject.getLocal("superfoo"); my_so.favoriteColor = "blue"; my_so.favoriteNightClub = "The Bluenote Tavern"; my_so.favoriteSong = "My World is Blue"; for (var prop in my_so) {   trace(prop+": "+my_so[prop]); }
+
+The shared object contains the following data:
+
+favoriteSong: My World is Blue favoriteNightClub: The Bluenote Tavern favoriteColor: blue data: [object Object]

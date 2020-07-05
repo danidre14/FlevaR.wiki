@@ -1,25 +1,24 @@
 # Welcome to the FlevaR wiki!
 
-FlevaR is a dynamic game engine for declarative game making, with easily manipulative DOM/UI Elements.
+FlevaR is a dynamic game engine created in JavaScript for declarative game making.
 The engine mainly revolves around:
 - state hooks *(inspired by ReactJS)*
 - call backs *(inspired by ExpressJS, KnexJS)*
 - functionality *(inspired by Flash)*
 
-# Features:
-- Audio
-- Sprites/SpriteSheets
-- Textures
-- Prefabs
-- Scenes
-- Layers
-- Scripts
+# Main Features:
+- Creating canvas based textfields/prefabs
+- Managing textures with Graphics/Paintings/Sprites and SpriteSheets
+- Handling audio with Sound
+- Easy to manage levels with scenes
+- Saving/Loading with SharedObjects
 
 ## Built-in:
 - Pre-loader
 - Collision detection
 - Rendering
-- Reliably accurate loops
+- Custom Runtime/Loop
+- Reusable Scripts
 
 
 # [Get started](Guide-Getting-Started)

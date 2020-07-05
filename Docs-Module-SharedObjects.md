@@ -42,13 +42,15 @@ await mySharedObject.clear();
 > Note: `clear()` is an asynchronous method.
 
 ## Manipulating SharedObject data:
-Variables with the same SharedObject instance inherit the same properties and methods:
+Variables with the same shared object instances inherit the same properties and methods:
 
 ```js
+// both my_so_1 and my_so_2 use the my_so shared object instance.
 const my_so_1 = SharedObject.getLocal("my_so");
 const my_so_2 = SharedObject.getLocal("my_so");
 
-console.log(my_so_1.data === my_so_2.data); //true
+trace(my_so_1.data === my_so_2.data);
+// true
 ```
 
 Do not assign values directly to the data property of a shared object, as in `my_so.data = someValue;`. FlevaR ignores these assignments.
@@ -58,8 +60,11 @@ To delete attributes for local shared objects, use code such as `delete my_so.da
 To create private values for a shared object (values that are available only to the client instance while the object is in use and are not stored with the object when it is flushed) create properties that are not named data to store them, as shown in the following example:
 
 ```js
-var my_so:SharedObject = SharedObject.getLocal("superfoo"); my_so.favoriteColor = "blue"; my_so.favoriteNightClub = "The Bluenote Tavern"; my_so.favoriteSong = "My World is Blue"; for (var prop in my_so) {   trace(prop+": "+my_so[prop]); }
-
-The shared object contains the following data:
-
-favoriteSong: My World is Blue favoriteNightClub: The Bluenote Tavern favoriteColor: blue data: [object Object]
+const my_so = SharedObject.getLocal("foo");
+my_so.color = "green";
+my_so.team = "The Green Machine";
+my_so.artist = "Green Day";
+trace(my_so);
+// { color: "green", team: "The Green Machine", artist: "Green Dat", data: [object Object] }
+```
+> Note: Variables with the same shared object instances do not inherit the same private properties.

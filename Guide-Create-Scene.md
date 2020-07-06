@@ -1,5 +1,5 @@
 # Creating A Scene
-Scenes are to FlevaR as frames are to Flash!
+Scenes are to FlevaR what frames are to Flash!
 
 To create a scene, we call `flevar.createScene(name, init)`:
 ```js
@@ -10,7 +10,7 @@ All [flobtive](Docs-Conventions#Flobtive) **names** must be unique to their flob
 
 > *See [documentation](Docs-Conventions#Naming) for detailed naming conventions.*
 
-**Init** functions define what flobtives exist within that scene, triggered on scene load. The **init** function sends the **Scene Flobtive** as it's first parameter, which can also be accessed with the `this` command, when not using arrow functions:
+**Init** functions define what flobtives exist within that scene, triggered on scene load. The **init** function passes the **Scene Flobtive** as it's first parameter, which can also be accessed with the `this` command, when not using arrow functions:
 ```js
 flevar.createScene("first_scene", function(scene) {
     scene.addPrefab("first_prefab"); // either

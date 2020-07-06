@@ -1,6 +1,24 @@
 **SharedObjects** enable us to write data from our application and to persist the data on the client machine, much in the same way as a cookie behaves.
 > Note: SharedObjects is a wrapper around `indexedDB`, and uses `localStorage` where applicable.
 
+## API Summary:
+Properties of SharedObject Module
+
+| Name | Description |
+| --- | --- |
+| driver | Current driver used by SharedObject |
+| flush() | Immediately writes all locally persistent shared objects to a local file. |
+| getLocal() | Returns a reference to a locally persistent shared object that is available only to the current client. |
+
+Properties inherited by shared object instances
+
+| Name | Description |
+| --- | --- |
+| clear() | Purges all the data from the shared object and deletes the shared object from the disk. |
+| data | A container used to store user data |
+| flush() | Immediately writes a locally persistent shared object to a local file. |
+| getSize() | Gets the current size of the shared object, in bytes. |
+
 ## Creating a SharedObject:
 
 To create a **SharedObject**, we do not call the constructor of the object. Instead we call the `getLocal()` static method. The `getLocal()` method determines if an object exists and if it does, opens it for reading; if it doesn't exist, it creates a new one. Then, a shared object instance is returned.

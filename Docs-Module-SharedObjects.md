@@ -30,7 +30,7 @@ const SharedObject = flevar.SharedObject;
 const mySharedObject = SharedObject.getLocal("my_sharedobject");
 ```
 
-All **SharedObjects** have a property called `data` . This property is itself an object and is used to store user data. The variables that we want to save in our application are added as properties of the **SharedObject**'s data container:
+All **SharedObjects** have a property called `data` . This property is an object, and is used to store user data. The variables that we want to save in our application are added as properties of the **SharedObject**'s data container:
 
 ```js
 mySharedObject.data.username = "Bob";

@@ -16,7 +16,7 @@ Properties inherited by shared object instances
 
 | Name | Description |
 | --- | --- |
-| clear() | Purges all the data from the shared object and deletes the shared object from the disk. |
+| clear() | Purges all the data from the shared object and deletes the shared object from the browser. |
 | data | A container used to store user data |
 | flush() | Immediately writes a locally persistent shared object to a local file. |
 | getSize() | Gets the current size of the shared object, in bytes. |
@@ -41,20 +41,20 @@ mySharedObject.data.hobbies = ["brawling", "building", "reading", "mining"];
 
 ## Saving a SharedObject:
 
-Although the **SharedObject** has been created in the application, it hasn't yet been saved to the browser. You must explicitly choose to save the **SharedObject** to disk using the `flush()` method. 
+Although the **SharedObject** has been created in the application, it hasn't yet been saved to the browser. You must explicitly choose to save the **SharedObject** to the browser using the `flush()` method. 
 
 ```js
 await mySharedObject.flush();
 ```
 > Note: `flush()` is an asynchronous method.
 
-However, to automatically save the **SharedObject** to disk when the page is closed, pass in the `autosave: true` option upon Engine Initializing. Autosave is false by default.
+However, to automatically save the **SharedObject** to the browser when the page is closed, pass in the `autosave: true` option upon Engine Initializing. Autosave is false by default.
 > Caveat: Due to browser limitations, `indexedDB` cannot save upon browser close. Passing `autosave: true` will force the **SharedObject** to use the `localStorage` API, which will inherit all the disadvantages, such as limited space (5MB max).
  If you want to use the `indexedDB` driver, keep autosave false.
 Additionally, the `localStorage` driver is automatically used on browsers that do not support `indexedDB`.
 
 ## Deleting a SharedObject:
-The **SharedObject** can be deleted using the `clear()` method. `clear()` purges all the data from the shared object and deletes the shared object from the disk.
+The **SharedObject** can be deleted using the `clear()` method. `clear()` purges all the data from the shared object and deletes the shared object from the browser.
 ```js
 await mySharedObject.clear();
 //The reference to `mySharedObject` is still active, and `mySharedObject` is now empty.

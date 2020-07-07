@@ -1,6 +1,6 @@
-# Starting the Game
+# Starting the Application
 
-Now that we have everything ready for our first game test, let's go over our code so far:
+Now that we have everything ready for our first test, let's go over our code so far:
 
 ### index.html:
 ```html
@@ -14,6 +14,7 @@ Now that we have everything ready for our first game test, let's go over our cod
     <script defer src="main.js"></script>
 </head>
 <body>
+    <!-- container for our application -->
     <div id="flevaRContainer"></div>
 </body>
 </html>
@@ -25,12 +26,12 @@ const flevaRContainerElement = document.getElementById("flevaRContainer");
 const flevar = new FlevaR(flevaRContainerElement, {});
 
 const load = async function () {
-    await flevar.createSprite("default");
+    await flevar.createSprite("first_sprite");
 
     flevar.createPrefab("first_prefab", function (prefab) {
         prefab._x = 50;
         prefab._y = 100;
-        prefab.useSprite("default");
+        prefab.useSprite("first_sprite");
     });
 
     flevar.createScene("first_scene", function (scene) {
@@ -45,7 +46,7 @@ const load = async function () {
 load();
 ```
 
-As noticed, we wrap the creation within an **asynchronous** function, since browsers do not yet support top-level await.
+As noticed, we wrap the creation within an **asynchronous** function, since browsers do not yet support top-level `await`.
 
 -----
 

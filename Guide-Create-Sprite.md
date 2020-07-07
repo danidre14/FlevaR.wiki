@@ -15,7 +15,7 @@ All [flobtive](Docs-Conventions#Flobtive) **names** must be unique to their flob
 
 For now, leaving the **init** and **options** parameters empty would use a the default FlevaR sprite:
 
-![default_sprite](https://i.imgur.com/RVtyMnm.jpg)
+![default_sprite](https://i.imgur.com/rQIk1oe.png)
 
 ## Using a Sprite
 To use a sprite with our prefab, we call the `prefab.useSprite(name);` method in the prefab's init function:

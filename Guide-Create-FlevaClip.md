@@ -21,7 +21,7 @@ All flevaclip **names** must be unique to their flobtive. No prefab/textfield ca
 
 **Options** is an optional parameter that can be used to directly set the prefab's properties:
 ```js
-flevar.createPrefab("first_prefab", { _x: 50, _y: 100 }, function() {});
+flevar.createPrefab("first_prefab", { _x: 50, _y: 100 }, function onload() {});
 ```
 
 > *See [documentation](Docs-Prefab#Properties) for more prefab properties.*
@@ -29,7 +29,7 @@ flevar.createPrefab("first_prefab", { _x: 50, _y: 100 }, function() {});
 The **init** function defines the functionality of the prefab. When the prefab is loaded, this function will be executed, with the **prefab** itself as the first parameter to allow accessing its properties:
 
 ```js
-flevar.createPrefab("first_prefab", function(prefab) {
+flevar.createPrefab("first_prefab", function onload(prefab) {
     prefab._x = 50;
     prefab._y = 100;
 });

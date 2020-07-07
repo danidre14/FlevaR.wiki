@@ -41,7 +41,19 @@ scene.addPrefab("first_prefab");
 
 This adds the prefab to the scene's hierarchy, which will be loaded when the scene loads.
 
+## Setting an Appearance
+Our prefab has been created...but, it has no appearance! To create an appearance, we call the `prefab.setAppearance()` method. The `setAppearance` method accepts a function that is called on prefab load, and every time the prefab's state changes:
+
+```js
+prefab.setAppearance(function (prefab) {
+    prefab.useSprite("first_sprite");
+});
+```
+> Note: only 5 prefab properties are available in the `setAppearance` method: `state`, `useGraphic`, `usePainting`, `useSprite`, and `useSpriteSheet`.
+
+
 -----
-Our prefab has been created...but, it has no appearance!
+
+But, we *still* won't see anything just yet. We've been calling the `prefab.useSprite` method, but no sprites currently exist yet.
 
 Before we try our game, there's one more thing to do. Let's [create our first sprite](Guide-Create-Sprite)!

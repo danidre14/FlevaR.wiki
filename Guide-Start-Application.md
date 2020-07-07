@@ -9,7 +9,7 @@ Now that we have everything ready for our first test, let's go over our code so 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>First FlevaR Game</title>
+    <title>First FlevaR Application</title>
     <!-- include our engine -->
     <script defer src="FlevaR.js"></script>
     <!-- include main application script -->
@@ -58,13 +58,13 @@ When the engine loads, the application starts, with **30** as the default `fps`.
 Flevar(container, { fps: 60}, init);
 ```
 
-Whenever ready, view your game by opening your **HTML** file via a live server of your choice. *(This example used VSCode and the "Live Server Extension")*
+Whenever ready, view your application by opening your **HTML** file via a live server of your choice. *(This example used VSCode and the "Live Server Extension")*
 
-![first_game](https://i.imgur.com/7XnN1h8.jpg)
+![first_application](https://i.imgur.com/CBnuSZN.png)
 
 -----
 
 # Congratulations!
-You have successfully created your first FlevaR game!
+You have successfully created your first FlevaR Application!
 
-Next, let's make it interact-able! *(Coming soon)*
+Next, let's make it interactable! *(Coming soon)*

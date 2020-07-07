@@ -9,11 +9,11 @@ To begin, we create a `div` element and give it an **id** of your choice:
 </body>
 ```
 
-Next, we initialize the engine in our JavaScript file:
+Next, we initialize the engine in our JavaScript file, using the `FlevaR(container, options*, init*)` method:
 
 ```js
 const flevarContainerElement = document.getElementById("flevarContainer");
-const flevar = new FlevaR(flevarContainerElement);
+FlevaR(flevarContainerElement);
 ```
 
 If using modules, you first need to import **FlevaR**:
@@ -25,12 +25,21 @@ import Flevar from "flevar";
 
 **FlevaR** accepts an element as it's first parameter, which is the container we created in our `html`, with the **id** of "flevarContainer".
 
-## Additional Options
-The second parameter can contain extra options, such as the `width` and `height` of the flevar application:
+## Options
+The second parameter can contain optional properties, such as the `fps`, `width` or `height` of the flevar application:
 ```js
-const flevar = new FlevaR(document.getElementById("flevarContainer"), { width: 500, height: 450 });
+FlevaR(document.getElementById("flevarContainer"), { width: 500, height: 450 });
 ```
-> Note: By default, flevar games are 600 * 500 pixels, and cannot be smaller than 400 * 400 pixels.
+> Note: By default, flevar applications are 600 * 500 pixels, and cannot be smaller than 400 * 400 pixels.
+
+## Init
+The third parameter is the **init** function. All application code goes inside here. When the application is loaded, this function will be executed, with the engine itself as the first parameter to allow accessing its properties and methods:
+```js
+Flevar(container, options, function onload(flevar) {
+    flevar.createScene("first_scene");
+});
+```
+> Note: The flevar engine is also bound to the init function, so `this.createScene("first_scene");` would also work, unless using arrow functions.
 
 -----
 Now that we've initialized our application, let's [create our first scene](Guide-Create-Scene)!

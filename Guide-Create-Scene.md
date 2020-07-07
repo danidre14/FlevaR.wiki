@@ -1,7 +1,7 @@
 # Creating A Scene
 Scenes are to FlevaR what frames are to Flash!
 
-To create a scene, we call `flevar.createScene(name, init)`:
+To create a scene, we call the `flevar.createScene(name, init)` method:
 ```js
 flevar.createScene("first_scene", function() {});
 ```

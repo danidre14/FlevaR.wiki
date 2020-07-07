@@ -55,7 +55,7 @@ As noticed, we wrap the creation within an **asynchronous** function, to `await`
 When the engine loads, the application starts, with **30** as the default `fps`. To change the `fps`, pass the property to the **options** parameter when initializing FlevaR:
 
 ```js
-Flevar(container, { _fps: 60}, init);
+Flevar(container, { fps: 60}, init);
 ```
 
 Whenever ready, view your application by opening your **HTML** file via a live server of your choice. *(This example used VSCode and the "Live Server Extension")*

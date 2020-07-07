@@ -28,7 +28,7 @@ import Flevar from "flevar";
 ## Options
 The second parameter can contain optional properties, such as the `fps`, `width` or `height` of the flevar application:
 ```js
-FlevaR(document.getElementById("flevarContainer"), { width: 500, height: 450 });
+FlevaR(document.getElementById("flevarContainer"), { _width: 500, height: _450 });
 ```
 > Note: By default, flevar applications are 600 * 500 pixels, and cannot be smaller than 400 * 400 pixels.
 

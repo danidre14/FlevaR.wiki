@@ -1,8 +1,9 @@
 # Creating A Sprite
 
-Sprites are the main appearances/graphics behind sprites in FlevaR. They are created separately as their own flobtive, and can be used with prefabs or spritesheets. Sprites are **asynchronously** created.
+Sprites are one of the main visuals/appearances behind prefabs in FlevaR. Other visual flobtives are graphics, spritesheets and paintings.
+> Note: Sprites are **asynchronously** created.
 
-To create a prefab, we call `await flevar.createSprite(name, options*, init*)`:
+To create a prefab, we call the `flevar.createSprite(name, options*, init*)` method:
 
 ```js
 await flevar.createSprite("first_sprite");
@@ -12,19 +13,19 @@ All [flobtive](Docs-Conventions#Flobtive) **names** must be unique to their flob
 
 > *See [documentation](Docs-Conventions#Naming) for detailed naming conventions.*
 
-For now, leaving the **init** and **options** parameters empty would create use the default FlevaR sprite.
+For now, leaving the **init** and **options** parameters empty would use a the default FlevaR sprite:
 
 ![default_sprite](https://i.imgur.com/RVtyMnm.jpg)
 
 ## Using a Sprite
-To add a sprite to our prefab, we call `prefab.useSprite(name);` in the prefab's init function:
+To use a sprite with our prefab, we call the `prefab.useSprite(name);` method in the prefab's init function:
 ```js
 prefab.useSprite("first_sprite");
 ```
 
-This sets the current sprite of the target prefab to `first_sprite`.
+This sets the current visuals of the target prefab to `first_sprite`.
 
 -----
-Everything is finally in place with creating our first game.
+Everything is finally in place with creating our first application.
 
-Since there's nothing else left to do, let's [start the game](Guide-Start-Game)!
+Since there's nothing else left to do, let's [start the application](Guide-Start-Application)!

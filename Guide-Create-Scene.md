@@ -2,9 +2,13 @@
 Scenes are to FlevaR what frames are to Flash!
 
 To create a scene, we call the `flevar.createScene(name, init)` method:
+
 ```js
 flevar.createScene("first_scene", function() {});
 ```
+
+The scene is then added to FlevaR's library.
+
 -----
 All [flobtive](Docs-Conventions#Flobtive) **names** must be unique to their flobtive.
 
@@ -19,7 +23,7 @@ flevar.createScene("first_scene", function(scene) {
     scene.addPrefab("second_prefab");
 });
 ```
-> Note: The scene instance is also bound to the **init** function, so `this.addPrefab("second_prefab");` would also work, unless using arrow functions.
+> Note: The scene instance is also bound to the **init** function, so `this.addPrefab("first_prefab");` would also work, unless using arrow functions.
 
 ## Using Scene
 To use a scene, we call `flevar.useScene(name)`:
@@ -31,6 +35,6 @@ flevar.useScene("first_scene");
 This unloads any current scene and loads `first_scene`, triggering the init function and loading any flobtives defined in it.
 
 -----
-But, we won't see anything just yet. There're two more things to do first.
+But, we won't see anything just yet. We've been calling the `scene.addPrefab` method, but no prefabs currently exist yet.
 
 Let's [create our first flevaclip](Guide-Create-FlevaClip)!

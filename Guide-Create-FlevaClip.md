@@ -11,6 +11,9 @@ To create a prefab, we call the `flevar.createPrefab(name, options*, init*)` met
 ```js
 flevar.createPrefab("first_prefab");
 ```
+
+The prefab is then added to FlevaR's library.
+
 -----
 All flevaclip **names** must be unique to their flobtive. No prefab/textfield can have be created with the same name.
 

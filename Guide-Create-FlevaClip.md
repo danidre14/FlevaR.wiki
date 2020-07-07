@@ -6,7 +6,7 @@ There are two main flevaclips: prefabs, and textfields. By default, prefabs have
 
 ## Creating a Prefab
 
-To create a prefab, we call `flevar.createPrefab(name, options*, init*)`:
+To create a prefab, we call the `flevar.createPrefab(name, options*, init*)` method:
 
 ```js
 flevar.createPrefab("first_prefab");

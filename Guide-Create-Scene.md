@@ -4,7 +4,7 @@ Scenes are to FlevaR what frames are to Flash!
 To create a scene, we call the `flevar.createScene(name, init)` method:
 
 ```js
-flevar.createScene("first_scene", function() {});
+flevar.createScene("first_scene", function onload() {});
 ```
 
 The scene is then added to FlevaR's library.
@@ -18,7 +18,7 @@ The **init** function defines what flobtives exist within that scene.
 When the scene is loaded, this function will be executed, with the scene itself as the first parameter, to allow accessing its properties:
 
 ```js
-flevar.createScene("first_scene", function(scene) {
+flevar.createScene("first_scene", function onload(scene) {
     scene.addPrefab("first_prefab");
     scene.addPrefab("second_prefab");
 });

@@ -4,7 +4,7 @@
 > Note: SharedObjects is a wrapper around `indexedDB`, and uses `localStorage` where applicable.
 
 ## Contents:
-- 
+- ### [API Summary](#api-summary)
 
 ## API Summary:
 ### Properties of SharedObject Module

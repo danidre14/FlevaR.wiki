@@ -1,6 +1,6 @@
 # Starting the Application
 
-Now that we have everything ready for our first test, let's go over our code so far:
+Now that we have everything ready for our first test, let's review our code so far:
 
 ### index.html:
 ```html
@@ -10,8 +10,10 @@ Now that we have everything ready for our first test, let's go over our code so 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>First FlevaR Application</title>
+    
     <!-- include our engine -->
-    <script defer src="FlevaR.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/gh/danidre14/FlevaR/dist/1/FlevaR.1.2.0.js"></script>
+
     <!-- include main application script -->
     <script defer src="main.js"></script>
 </head>
@@ -61,6 +63,7 @@ Flevar(container, { fps: 60}, init);
 Whenever ready, view your application by opening your **HTML** file via a live server of your choice. *(This example used VSCode and the "Live Server Extension")*
 
 ![first_application](https://i.imgur.com/CBnuSZN.png)
+> Tip: use the `flevar.meta.takeScreenShot()` method to capture and download an image of the application at that moment in time.
 
 -----
 

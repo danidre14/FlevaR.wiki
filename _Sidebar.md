@@ -6,6 +6,6 @@
 - [Creating a Scene](Guide-Create-Scene)
 - [Creating a FlevaClip](Guide-Create-FlevaClip)
 - [Creating a Sprite](Guide-Create-Sprite)
-- [Starting the Game](Guide-Start-Game)
+- [Starting the Application](Guide-Start-Application)
 
 # [Documentation](Docs-Overview)

@@ -10,7 +10,9 @@ Now that we have everything ready for our first test, let's go over our code so 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>First FlevaR Game</title>
+    <!-- include our engine -->
     <script defer src="FlevaR.js"></script>
+    <!-- include main application script -->
     <script defer src="main.js"></script>
 </head>
 <body>
@@ -23,9 +25,7 @@ Now that we have everything ready for our first test, let's go over our code so 
 ### main.js:
 ```js
 const flevaRContainerElement = document.getElementById("flevaRContainer");
-const flevar = new FlevaR(flevaRContainerElement, {});
-
-const load = async function () {
+FlevaR(flevaRContainerElement, {}, async function onload(flevar) {
     await flevar.createSprite("first_sprite");
 
     flevar.createPrefab("first_prefab", function (prefab) {
@@ -39,19 +39,19 @@ const load = async function () {
     });
 
     flevar.useScene("first_scene");
-
-    flevar.start(1000/30);
-}
-
-load();
+});
 ```
 
-As noticed, we wrap the creation within an **asynchronous** function, since browsers do not yet support top-level `await`.
+As noticed, we wrap the creation within an **asynchronous** function, to `await` the sprite creation.
 
 -----
 
 ## Running
-To run the engine, we call `flevar.start(interval);` giving the frame rate in milliseconds.
+When the engine loads, the application starts, with **30** as the default `fps`. To change the `fps`, pass the property to the **options** parameter when initializing FlevaR:
+
+```js
+Flevar(container, { fps: 60}, init);
+```
 
 Whenever ready, view your game by opening your **HTML** file via a live server of your choice. *(This example used VSCode and the "Live Server Extension")*
 

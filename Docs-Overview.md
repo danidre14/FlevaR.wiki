@@ -6,7 +6,7 @@
 - ### FlevaClips
   * [Prefabs](Docs-Flobtive-Prefabs)
   * TextFields
-- ### Textures
+- ### Visuals
   * Graphics
   * Paintings
   * Sprites

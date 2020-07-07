@@ -28,7 +28,7 @@ const flevaRContainerElement = document.getElementById("flevaRContainer");
 FlevaR(flevaRContainerElement, {}, async function onload(flevar) {
     await flevar.createSprite("first_sprite");
 
-    flevar.createPrefab("first_prefab", function (prefab) {
+    flevar.createPrefab("first_prefab", function onload(prefab) {
         prefab._x = 50;
         prefab._y = 100;
         prefab.setAppearance(function (prefab) {
@@ -36,15 +36,18 @@ FlevaR(flevaRContainerElement, {}, async function onload(flevar) {
         });
     });
 
-    flevar.createScene("first_scene", function (scene) {
+    flevar.createScene("first_scene", function onload(scene) {
         scene.addPrefab("first_prefab");
     });
 
     flevar.useScene("first_scene");
+
+    flevar.stage._color = "green";
 });
 ```
 
-As noticed, we wrap the creation within an **asynchronous** function, to `await` the sprite creation.
+As noticed, we wrap the creation within an **asynchronous** function, to `await` the sprite creation. Additionally, we've set the application's color to green, by making use of FlevaR's `stage` property.
+> Note: `stage` also holds information such as the `width` and `height` of the application.
 
 -----
 

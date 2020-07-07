@@ -57,6 +57,6 @@ prefab.setAppearance(function (prefab) {
 
 -----
 
-But, we *still* won't see anything just yet. We've been calling the `prefab.useSprite` method, but no sprites currently exist yet.
+But, we *still* won't see anything just yet. We called the `prefab.useSprite` method, but no sprites currently exist yet.
 
 Before we try our game, there's one more thing to do. Let's [create our first sprite](Guide-Create-Sprite)!

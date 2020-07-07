@@ -1,6 +1,6 @@
 # Getting Started
 
-The first step to any FlevaR game is to include it into your HTML/JavaScript project.
+The first step to any FlevaR application is to include it into your HTML/JavaScript project.
 
 ## Installing:
 FlevaR can be imported in one of the following ways:

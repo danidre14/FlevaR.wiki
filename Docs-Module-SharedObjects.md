@@ -4,7 +4,11 @@
 > Note: SharedObjects is a wrapper around `indexedDB`, and uses `localStorage` where applicable.
 
 ## Contents:
-- ### [API Summary](#api-summary)
+- ### [API Summary](#api-summary-1)
+- ### [Creating a SharedObject](#creating-a-sharedobject-1)
+- ### [Saving a SharedObject](#saving-sharedobject-1)
+- ### [Deleting a SharedObject](#deleting-sharedobject-1)
+- ### [Manipulating SharedObject Data](#manipulating-sharedobject-data-1)
 
 ## API Summary:
 ### Properties of SharedObject Module
@@ -68,7 +72,7 @@ await mySharedObject.clear();
 ```
 > Note: `clear()` is an asynchronous method.
 
-## Manipulating SharedObject data:
+## Manipulating SharedObject Data:
 Variables with the same shared object instances inherit the same properties and methods:
 
 ```js

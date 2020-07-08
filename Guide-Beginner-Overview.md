@@ -7,13 +7,18 @@ HTML, JavaScript
 ```
 
 ## Expected Learning
-The beginner guide will give you an introduction of the following:
+The beginner guide will give you an introduction to the following:
 ```
 Scenes, Prefab, Sprites
 ```
 
-## End Code
-You can refer to this code during the guide:
+## End Result
+Here's an idea of what we will be creating in this section:
+
+![first_application](https://i.imgur.com/CBnuSZN.png)
+
+## Code Review
+You can refer to this code while following the guide:
 ### index.html:
 ```html
 <!DOCTYPE html>
@@ -59,3 +64,7 @@ FlevaR(flevaRContainerElement, {}, async function onload(flevar) {
     flevar.stage._color = "green";
 });
 ```
+
+-----
+
+# [Get started](Guide-Getting-Started)

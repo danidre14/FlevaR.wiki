@@ -17,9 +17,9 @@ $ yarn add flevar
 
 Using cdn:
 ```html
-<script src="https://cdn.jsdelivr.net/gh/danidre14/FlevaR/dist/{main_version}/FlevaR.{version}.js"></script>
+<script src="https://unpkg.com/flevar@{version}/dist/flevar.js"></script>
 <!-- OR -->
-<script src="https://cdn.jsdelivr.net/gh/danidre14/FlevaR/dist/FlevaR.latest.js"></script>
+<script src="https://unpkg.com/flevar/dist/flevar.js"></script>
 ```
 > Note: It is **recommended** to always import the package using the version method, to avoid possible breaking changes in any latest versions.
 

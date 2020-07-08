@@ -21,7 +21,7 @@ The engine mainly revolves around:
 - Reusable Scripts
 
 
-# [Get started](Guide-Getting-Started)
+# [Get started](Guide-Introduction)
 Follow a guide to help you set up your first FlevaR game.
 # [Documentation](Documentation-Overview)
 Visit the docs directly to view the syntax and detailed features.

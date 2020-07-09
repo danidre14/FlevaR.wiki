@@ -23,7 +23,7 @@ Method | Description
 **[addScript()](#addscriptscript)** | Adds a copy of the script specified to the flevaclip.
 **[changeState()](#changestatekey-value)** | Modifies the flevaclip's state by creating or replacing the attribute specified. <br/> Triggers a re-appearance.
 **[globalToLocal()](#globaltolocalpoint)** | Converts the point object from stage's global coordinates to the flevaclip's local coordinates.
-**globalToLocalRelative()** | Converts the point object from stage's global coordinates to the flevaclip's local coordinates and rotation.
+**[globalToLocalRelative()](#globaltolocalrelativepoint)** | Converts the point object from stage's global coordinates to the flevaclip's local coordinates and rotation.
 **hitTestFlevaClip()** | Evaluates the flevaclip to see if it overlaps or intersects with the hit area that the target identified.
 **hitTestPoint()** | Evaluates the flevaclip to see if it overlaps or intersects with the hit area that the x and y coordinate parameters identify.
 **localRelativeToGlobal()** | Converts the point object from the flevaclip's local coordinates and rotation to the stage's global coordinates.
@@ -132,8 +132,34 @@ flevar.trace(prefab.state);
 ```
 
 ### `globalToLocal(point)`
-Converts the point object from stage's global coordinates to the flevaclip's local coordinates.
+Converts the point object from stage's global coordinates to the flevaclip's local coordinates. Global coordinates relate to the top-left corner of the stage. Local coordinates relate to the anchor points of the prefab.
 - point
   - Type: `object`
-  - An object with `_x` and `_y` coordinates.
+  - An object with `x` and `y` coordinates.
+
+The flevaclip coordinates are expressed using `_x` and `_y`, because those are the FlevaClip properties that you use to set the x and y values for FlevaClips. However, your generic object uses `x` and `y` without the underscore.
+
+#### Example
+Assuming the prefab is located at `_x: 100` and `_y: 100`:
+```js
+/* Within prefab onload */
+const myPoint = { x: 20, y: 50 };
+
+// convert the point from global coordinates to local coordinates
+prefab.globalToLocal(myPoint);
+
+// trace the coordinates of the myPoint
+flevar.trace(myPoint);
+
+// > { x: -80, y: -50 }
+```
+After you create a point object with global coordinates, you can convert the coordinates to local coordinates. The `globalToLocal()` method doesn't return a value, because it changes the values of `x` and `y` in the generic object that you send as the parameter. It changes them from values relative to the stage (global coordinates) to values relative to a specific flevaclip (local coordinates).
+
+
+### `globalToLocalRelative(point)`
+Converts the point object from stage's global coordinates to the flevaclip's local coordinates and rotation. Global coordinates relate to the top-left corner of the stage. Local coordinates relate to the anchor points of the prefab.
+- point
+  - Type: `object`
+  - An object with `x` and `y` coordinates.
+
 \**(Working Draft)*

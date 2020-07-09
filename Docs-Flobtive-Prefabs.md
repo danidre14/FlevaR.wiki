@@ -22,13 +22,13 @@ Method | Description
 --- | ---
 addScript
 changeState
-globalToLocal
-globalToLocalRelative
-hitTestFlevaClip
-hitTestPoint
-localRelativeToGlobal
-localToGlobal
+globalToLocal | Converts the point object from stage's global coordinates to the flevaclip's local coordinates.
+globalToLocalRelative | Converts the point object from stage's global coordinates to the flevaclip's local coordinates and rotation.
+hitTestFlevaClip | Evaluates the flevaclip to see if it overlaps or intersects with the hit area that the target identified.
+hitTestPoint | Evaluates the flevaclip to see if it overlaps or intersects with the hit area that the x and y coordinate parameters identify.
+localRelativeToGlobal | Converts the point object from the flevaclip's local coordinates and rotation to the stage's global coordinates.
+localToGlobal | Converts the point object from the flevaclip's local coordinates to the stage's global coordinates.
 setAppearance
 setState
-swapDepths
+swapDepths | Swaps the stacking / depth level of this flevaclip with the number specified.
 useState

@@ -4,8 +4,8 @@
 
 Property | Description | Details
 --: | --- | --:
-**state** | An object for storing custom attributes / property values that belongs to that flobtive. | When the state object changes, a re-appearance is triggered.
-**type** | The flobtive's description type
+**state** | An object for storing custom attributes / property values that belongs to that flobtive. <br /> When the state object changes, a re-appearance is triggered. | Cannot be inherited from other flobtives.
+**type** | The flobtive's description type.
 **_alpha** | The alpha transparency value of the flevaclip. | Min: 0 \| Max: 1
 **_anchorX** | The horizontal axis of the flevaclip, in percentage. | Min: "0%": \| Max: "100%"
 **_anchorY** | The vertical axis of the flevaclip, in percentage. | Min: "0%": \| Max: "100%"
@@ -20,9 +20,9 @@ Property | Description | Details
 
 Method | Description
 --: | ---
-**addScript()** | Adds a copy of the script specified to the flevaclip.
-**changeState()** | Modifies the flevaclip's state by creating or replacing the attribute specified. <br/> Triggers a re-appearance.
-**globalToLocal()** | Converts the point object from stage's global coordinates to the flevaclip's local coordinates.
+**[addScript()](#addscriptscript)** | Adds a copy of the script specified to the flevaclip.
+**[changeState()](#changestatekey-value)** | Modifies the flevaclip's state by creating or replacing the attribute specified. <br/> Triggers a re-appearance.
+**[globalToLocal()](#globaltolocalpoint)** | Converts the point object from stage's global coordinates to the flevaclip's local coordinates.
 **globalToLocalRelative()** | Converts the point object from stage's global coordinates to the flevaclip's local coordinates and rotation.
 **hitTestFlevaClip()** | Evaluates the flevaclip to see if it overlaps or intersects with the hit area that the target identified.
 **hitTestPoint()** | Evaluates the flevaclip to see if it overlaps or intersects with the hit area that the x and y coordinate parameters identify.
@@ -85,4 +85,55 @@ Adding a script using a function:
 prefab.addScript(myFunction);
 ```
 
-### `changeState()` \**(Working Draft)*
+### `changeState(key, value)`
+Modifies the flevaclip's state by creating or replacing the attribute specified. Triggers a re-appearance.
+- key
+  - Type: `string`
+  - The name of the state attribute being modified.
+- value
+  - Type: `any`
+  - The value of the state attribute being modified.
+
+#### Example
+Assuming the state was previously set, and already has attributes:
+```js
+/* within prefab's onload */
+
+// trace the attributes of state
+flevar.trace(prefab.state);
+
+// > { baz: 3, foo: "bar", plank: "Descendant of tree" }
+```
+
+Modifying the state to change already existing attribute `baz`:
+```js
+/* within prefab's onload */
+
+// modify `baz` attribute
+prefab.changeState("baz", 8);
+
+// trace the attributes of state
+flevar.trace(prefab.state);
+
+// > { baz: 8, foo: "bar", plank: "Descendant of tree" }
+```
+
+Modifying the state to create new attribute `hue`:
+```js
+/* within prefab's onload */
+
+// create `hue` attribute
+prefab.changeState("hue", "#e44d26");
+
+// trace the attributes of state
+flevar.trace(prefab.state);
+
+// > { baz: 8, foo: "bar", hue: "#e44d26", plank: "Descendant of tree" }
+```
+
+### `globalToLocal(point)`
+Converts the point object from stage's global coordinates to the flevaclip's local coordinates.
+- point
+  - Type: `object`
+  - An object with `_x` and `_y` coordinates.
+\**(Working Draft)*

@@ -23,6 +23,8 @@ Method | Description
 
 ### `addScript(script)`
 Adds a copy of the specified script to the scene.
+
+#### Parameters
 - script
   - Types: `string` | `Script` | `function`
      - `string`: A label to identify the name of a script existing in the engine's library.
@@ -77,6 +79,8 @@ scene.addScript(myFunction);
 
 ### `changeState(key, value)`
 Modifies the scene's state by creating or replacing the attribute specified. Triggers a re-appearance.
+
+#### Parameters
 - key
   - Type: `string`
   - The name of the state attribute being modified.

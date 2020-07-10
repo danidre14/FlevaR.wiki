@@ -32,13 +32,69 @@ Property | Description | Key Code | Shortcut Identifier
 Method | Description
 --: | ---
 **[isDown()](#isdowncode)** | Checks if the key specified is down or not.
-**isPressed()** | Checks if the key specified is pressed or not.
-**isReleased()** | Checks if the key specified is released or not.
-**isUp()** | Checks if the key specified is up or not.
+**[isPressed()](#ispressedcode)** | Checks if the key specified is pressed or not.
+**[isReleased()](#isreleasedcode)** | Checks if the key specified is released or not.
+**[isUp()](#isupcode)** | Checks if the key specified is up or not.
 
 ## Methods
 
 ### `isDown(code)`
+Checks if the key specified is down or not.
+
+#### Parameters
+- code
+  - Types: `number` | `string`
+    - `number`: The key code value assigned to a specific key or a `Key` module property associated with a specific key.
+    - `string`: The `Key` module property's shortcut identifier associated with a specific key.
+
+#### Returns
+- Type: `boolean`
+  - `true` if the key specified is down; `false` otherwise.
+
+#### Notes
+- A FlevaR application can only monitor keyboard events that occur within its focus. A FlevaR application cannot detect keyboard events in another application.
+
+#### Example
+Assuming `const Key = flevar.Key;`
+
+Using the key code:
+```js
+/* Within a script or function added to a prefab */
+
+// check if the left arrow key is down
+if(Key.isDown(37)) {
+    // move the prefab to the left
+    prefab._x -= 8;
+}
+```
+
+Using a `Key` module property:
+```js
+/* Within a script or function added to a prefab */
+
+// check if the left arrow key is down
+if(Key.isDown(Key.LEFT)) {
+    // move the prefab to the left
+    prefab._x -= 8;
+}
+```
+
+Using a `Key` module property's shortcut identifier:
+```js
+/* Within a script or function added to a prefab */
+
+// check if the left arrow key is down
+if(Key.isDown("left")) {
+    // move the prefab to the left
+    prefab._x -= 8;
+}
+```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
+### `isPressed(code)`
 Checks if the key specified is pressed or not.
 
 #### Parameters
@@ -53,6 +109,7 @@ Checks if the key specified is pressed or not.
 
 #### Notes
 - A FlevaR application can only monitor keyboard events that occur within its focus. A FlevaR application cannot detect keyboard events in another application.
+- When a key is pressed and captured in the script, the key must be released before `isPressed` is true again.
 
 #### Example
 Assuming `const Key = flevar.Key;`
@@ -61,9 +118,9 @@ Using the key code:
 ```js
 /* Within a script or function */
 
-// check if the left arrow key is pressed
-if(Key.isDown(37)) {
-    flevar.trace(`"Left Arrow" key is down!`);
+// check if enter is pressed
+if(Key.isPressed(13)) {
+    flevar.trace(`"Enter" key is pressed!`);
 }
 ```
 
@@ -71,9 +128,9 @@ Using a `Key` module property:
 ```js
 /* Within a script or function */
 
-// check if the left arrow key is pressed
-if(Key.isDown(Key.LEFT)) {
-    flevar.trace(`"Left Arrow" key is down!`);
+// check if enter is pressed
+if(Key.isPressed(Key.ENTER)) {
+    flevar.trace(`"Enter" key is pressed!`);
 }
 ```
 
@@ -81,10 +138,120 @@ Using a `Key` module property's shortcut identifier:
 ```js
 /* Within a script or function */
 
-// check if the left arrow key is pressed
-if(Key.isDown("left")) {
-    flevar.trace(`"Left Arrow" key is down!`);
+// check if enter is pressed
+if(Key.isPressed("enter")) {
+    flevar.trace(`"Enter" key is pressed!`);
 }
 ```
 
-\**(Working Draft)*
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
+### `isReleased(code)`
+Checks if the key specified is released or not.
+
+#### Parameters
+- code
+  - Types: `number` | `string`
+    - `number`: The key code value assigned to a specific key or a `Key` module property associated with a specific key.
+    - `string`: The `Key` module property's shortcut identifier associated with a specific key.
+
+#### Returns
+- Type: `boolean`
+  - `true` if the key specified is released; `false` otherwise.
+
+#### Notes
+- A FlevaR application can only monitor keyboard events that occur within its focus. A FlevaR application cannot detect keyboard events in another application.
+- When a key is released and captured in the script, the key must be pressed before `isReleased` is true again.
+
+#### Example
+Assuming `const Key = flevar.Key;`
+
+Using the key code:
+```js
+/* Within a script or function */
+
+// check if spacebar is released
+if(Key.isReleased(32)) {
+    // takes screenshot of application
+    flevar.meta.takeScreenShot();
+}
+```
+
+Using a `Key` module property:
+```js
+/* Within a script or function */
+
+// check if spacebar is released
+if(Key.isReleased(Key.SPACE)) {
+    // takes screenshot of application
+    flevar.meta.takeScreenShot();
+}
+```
+
+Using a `Key` module property's shortcut identifier:
+```js
+/* Within a script or function */
+
+// check if spacebar is released
+if(Key.isReleased("space")) {
+    // takes screenshot of application
+    flevar.meta.takeScreenShot();
+}
+```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
+### `isUp(code)`
+Checks if the key specified is up or not.
+
+#### Parameters
+- code
+  - Types: `number` | `string`
+    - `number`: The key code value assigned to a specific key or a `Key` module property associated with a specific key.
+    - `string`: The `Key` module property's shortcut identifier associated with a specific key.
+
+#### Returns
+- Type: `boolean`
+  - `true` if the key specified is up; `false` otherwise.
+
+#### Notes
+- A FlevaR application can only monitor keyboard events that occur within its focus. A FlevaR application cannot detect keyboard events in another application.
+
+#### Example
+Assuming `const Key = flevar.Key;`
+
+Using the key code:
+```js
+/* Within a script or function */
+
+// check if z key is up
+if(Key.isUp(90)) {
+    flevar.trace(`Not holding "Z"`);
+}
+```
+
+Using a `Key` module property:
+```js
+/* Within a script or function */
+
+// check if z key is up
+if(Key.isUp(Key.Z)) {
+    flevar.trace(`Not holding "Z"`);
+}
+```
+
+Using a `Key` module property's shortcut identifier:
+```js
+/* Within a script or function */
+
+// check if z key is up
+if(Key.isUp("z")) {
+    flevar.trace(`Not holding "Z"`);
+}
+```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>

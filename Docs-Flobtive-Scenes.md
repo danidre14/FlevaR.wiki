@@ -71,6 +71,8 @@ Adding a script using a function:
 scene.addScript(myFunction);
 ```
 
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
 -----
 
 ### `changeState(key, value)`
@@ -118,5 +120,9 @@ flevar.trace(scene.state);
 
 // > { baz: 8, foo: "bar", hue: "#e44d26", plank: "Descendant of tree" }
 ```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
 
 \**(Working Draft)*

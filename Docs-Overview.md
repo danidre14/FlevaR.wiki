@@ -16,4 +16,5 @@
 - ### Scripts
 
 ## Modules:
-- [SharedObjects](Docs-Module-SharedObjects)
+- [SharedObject](Docs-Module-SharedObject)*
+- [Sound](Docs-Module-Sound)

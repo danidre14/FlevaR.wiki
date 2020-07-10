@@ -22,7 +22,7 @@ Method | Description
 --: | ---
 **[addScript()](#addscriptscript)** | Adds a copy of the script specified to the flevaclip.
 **[changeState()](#changestatekey-value)** | Modifies the flevaclip's state by creating or replacing the attribute specified. <br/> Triggers a re-appearance.
-**[globalToLocal()](#globaltolocalpoint)** | Converts the point object from stage's global coordinates to the flevaclip's local coordinates.
+**[globalToLocal()](#globaltolocalpoint-relative)** | Converts the point object from stage's global coordinates to the flevaclip's local coordinates.
 **hitTestFlevaClip()** | Evaluates the flevaclip to see if it overlaps or intersects with the hit area that the target identified.
 **hitTestPoint()** | Evaluates the flevaclip to see if it overlaps or intersects with the hit area that the x and y coordinate parameters identify.
 **localRelativeToGlobal()** | Converts the point object from the flevaclip's local coordinates and rotation to the stage's global coordinates.

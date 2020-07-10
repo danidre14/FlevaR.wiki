@@ -84,6 +84,10 @@ Adding a script using a function:
 prefab.addScript(myFunction);
 ```
 
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
 ### `changeState(key, value)`
 Modifies the flevaclip's state by creating or replacing the attribute specified. Triggers a re-appearance.
 - key
@@ -129,6 +133,10 @@ flevar.trace(prefab.state);
 
 // > { baz: 8, foo: "bar", hue: "#e44d26", plank: "Descendant of tree" }
 ```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
 
 ### `globalToLocal(point, relative)`
 Converts the point object from stage's global coordinates to the flevaclip's local coordinates. Global coordinates relate to the top-left corner of the stage. Local coordinates relate to the anchor points of the prefab.
@@ -179,5 +187,9 @@ flevar.trace(myPoint);
 The local point `(-80, -50)` is rotated relatively to the flevaclip's `_rotation`, becoming `(-50, 80)`.
 
 The `globalToLocal()` method doesn't return a value, because it changes the values of `x` and `y` in the generic object that you send as the parameter. It changes them from values relative to the stage (global coordinates) to values relative to a specific flevaclip (local coordinates).
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
 
 \**(Working Draft)*

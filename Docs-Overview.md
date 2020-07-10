@@ -17,3 +17,4 @@
 ## Modules:
 - [SharedObject](Docs-Module-SharedObject)*
 - [Sound](Docs-Module-Sound)
+- [Key](Docs-Module-Key)

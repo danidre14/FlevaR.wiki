@@ -1,257 +1,200 @@
-# Key
+# Prefabs
 
 ## Properties
 
-Property | Description | Key Code | Shortcut Identifier
---: | --- | --- | ---
+Property | Description | Details
+--: | --- | --:
+**state** | An object for storing custom attributes / property values that belongs to that flobtive. <br /> When the state object changes, a re-appearance is triggered. | Cannot be inherited from other flobtives.
 **type** | The flobtive's description type.
-**A** - **Z** | The key code properties for the alphabet keys | `65` - `90` | `"a"` - `"z"`
-**ZERO** - **NINE** | The key code properties for the digit keys | `48` - `57` | `"zero"` - `"nine"`
-**ALT** | The key code property for the Alt key | `18` | `"alt"`
-**BACKSPACE** | The key code property for the Backspace key | `8` | `"backspace"`
-**CAPSLOCK** | The key code property for the Caps Lock key | `20`  | `"capslock"`
-**CONTROL** | The key code property for the Control key | `17`  | `"control"`
-**DELETE** | The key code property for the Delete key | `46`  | `"delete"`
-**DOWN** | The key code property for the Down Arrow key | `40`  | `"down"`
-**END** | The key code property for the End key | `35`  | `"end"`
-**ENTER** | The key code property for the Enter key | `13`  | `"enter"`
-**ESCAPE** | The key code property for the Escape key | `27`  | `"escape"`
-**HOME** | The key code property for the Home key | `36`  | `"home"`
-**INSERT** | The key code property for the Insert key | `45`  | `"insert"`
-**LEFT** | The key code property for the Left Arrow key | `37`  | `"left"`
-**PGDN** | The key code property for the Page Down key | `34`  | `"pgdn"`
-**PGUP** | The key code property for the Page Up key | `33`  | `"pgup"`
-**RIGHT** | The key code property for the Right Arrow key | `39`  | `"right"`
-**SHIFT** | The key code property for the Shift key | `16`  | `"shift"`
-**SPACE** | The key code property for the Spacebar | `32`  | `"space"`
-**TAB** | The key code property for the Tab key | `9`  | `"tab"`
-**UP** | The key code property for the Up Arrow key | `38`  | `"up"`
+**_alpha** | The alpha transparency value of the prefab. | Min: 0 \| Max: 1
+**_anchorX** | The horizontal axis of the prefab, in percentage. | Min: "0%": \| Max: "100%"
+**_anchorY** | The vertical axis of the prefab, in percentage. | Min: "0%": \| Max: "100%"
+**_height** | The vertical dimension of the prefab, in pixels.
+**_rotation** | The rotation of the prefab, in degrees, from its original orientation. | Min: -179 \| Max: 180
+**_visible** | A value that indicates whether the prefab is visible.
+**_width** | The horizontal dimension of the prefab, in pixels.
+**_x** | The horizontal position / x coordinate of a prefab relative to the coordinates of the stage. | Smaller values to the left, larger values to the right.
+**_y** | The vertical position / y coordinate of a prefab relative to the coordinates of the stage. | Smaller values to the top, larger values to the bottom.
 
 ## Method Summary
 
 Method | Description
 --: | ---
-**[isDown()](#isdowncode)** | Checks if the key specified is down or not.
-**[isPressed()](#ispressedcode)** | Checks if the key specified is pressed or not.
-**[isReleased()](#isreleasedcode)** | Checks if the key specified is released or not.
-**[isUp()](#isupcode)** | Checks if the key specified is up or not.
+**[addScript()](#addscriptscript)** | Adds a copy of the script specified to the prefab.
+**[changeState()](#changestatekey-value)** | Modifies the prefab's state by creating or replacing the attribute specified. <br/> Triggers a re-appearance.
+**[globalToLocal()](#globaltolocalpoint-relative)** | Converts the point object from stage's global coordinates to the prefab's local coordinates.
+**hitTestFlevaClip()** | Evaluates the prefab to see if it overlaps or intersects with the hit area that the target identified.
+**hitTestPoint()** | Evaluates the prefab to see if it overlaps or intersects with the hit area that the x and y coordinate parameters identify.
+**localRelativeToGlobal()** | Converts the point object from the prefab's local coordinates and rotation to the stage's global coordinates.
+**localToGlobal()** | Converts the point object from the prefab's local coordinates to the stage's global coordinates.
+**setAppearance()** | Sets the appearance function of the prefab, modifiable by state.
+**setState()** | Merges the prefab's current state with the object specified or evaluated from any functions specified. <br/> Triggers a re-appearance.
+**swapDepths()** | Swaps the stacking / depth level of this prefab with the number specified.
+**useState()** | Overwrites the prefab's current state with the object specified or evaluated from any functions specified. <br/> Triggers a re-appearance.
 
 ## Methods
 
-### `isDown(code)`
-Checks if the key specified is down or not.
+### `addScript(script)`
+Adds a copy of the specified script to the prefab.
 
 #### Parameters
-- code
-  - Types: `number` | `string`
-    - `number`: The key code value assigned to a specific key or a `Key` module property associated with a specific key.
-    - `string`: The `Key` module property's shortcut identifier associated with a specific key.
-
-#### Returns
-- Type: `boolean`
-  - `true` if the key specified is down; `false` otherwise.
-
-#### Notes
-- A FlevaR application can only monitor keyboard events that occur within its focus. A FlevaR application cannot detect keyboard events in another application.
+- script
+  - Types: `string` | `Script` | `function`
+     - `string`: A label to identify the name of a script existing in the engine's library.
+     - `Script`: A reference to an existing script in the engine's library.
+     - `function`: A custom function to act directly upon the prefab.
+  - The script is then bound to the prefab, and executed in every game loop for the life-cycle of the prefab.
 
 #### Example
-Assuming `const Key = flevar.Key;`
-
-Using the key code:
+Assuming the script is originally created:
 ```js
-/* Within a script or function added to a prefab */
+/* Within flevar's onload */
 
-// check if the left arrow key is down
-if(Key.isDown(37)) {
-    // move the prefab to the left
-    prefab._x -= 8;
+// create function to turn into script
+const myFunction = function() {
+    flevar.trace("Hello World!");
 }
+
+// create script and add to flevar's library
+flevar.createScript("my_script", myFunction);
 ```
 
-Using a `Key` module property:
+Adding a script by its label:
 ```js
-/* Within a script or function added to a prefab */
+/* within prefab's onload */
 
-// check if the left arrow key is down
-if(Key.isDown(Key.LEFT)) {
-    // move the prefab to the left
-    prefab._x -= 8;
-}
+// add script to prefab from library with label "my_script"
+prefab.addScript("my_script");
 ```
 
-Using a `Key` module property's shortcut identifier:
+Adding a script by its reference:
 ```js
-/* Within a script or function added to a prefab */
+/* within prefab's onload */
 
-// check if the left arrow key is down
-if(Key.isDown("left")) {
-    // move the prefab to the left
-    prefab._x -= 8;
-}
+// create a reference of the script
+const myScript = flevar.getScript("my_script");
+// add script to prefab from its reference
+prefab.addScript(myScript);
+```
+
+Adding a script using a function:
+```js
+/* within prefab's onload */
+
+// add script to prefab from function created earlier
+prefab.addScript(myFunction);
 ```
 
 <div align="right"><a href="#method-summary"><i>go to top</i></a></div>
 
 -----
 
-### `isPressed(code)`
-Checks if the key specified is pressed or not.
+### `changeState(key, value)`
+Modifies the prefab's state by creating or replacing the attribute specified. Triggers a re-appearance.
 
 #### Parameters
-- code
-  - Types: `number` | `string`
-    - `number`: The key code value assigned to a specific key or a `Key` module property associated with a specific key.
-    - `string`: The `Key` module property's shortcut identifier associated with a specific key.
-
-#### Returns
-- Type: `boolean`
-  - `true` if the key specified is pressed; `false` otherwise.
-
-#### Notes
-- A FlevaR application can only monitor keyboard events that occur within its focus. A FlevaR application cannot detect keyboard events in another application.
-- When a key is pressed and captured in the script, the key must be released before `isPressed` is true again.
+- key
+  - Type: `string`
+  - The name of the state attribute being modified.
+- value
+  - Type: `any`
+  - The value of the state attribute being modified.
 
 #### Example
-Assuming `const Key = flevar.Key;`
-
-Using the key code:
+Assuming the state was previously set, and already has attributes:
 ```js
-/* Within a script or function */
+/* within prefab's onload */
 
-// check if enter is pressed
-if(Key.isPressed(13)) {
-    flevar.trace(`"Enter" key is pressed!`);
-}
+// trace the attributes of state
+flevar.trace(prefab.state);
+
+// > { baz: 3, foo: "bar", plank: "Descendant of tree" }
 ```
 
-Using a `Key` module property:
+Modifying the state to change already existing attribute `baz`:
 ```js
-/* Within a script or function */
+/* within prefab's onload */
 
-// check if enter is pressed
-if(Key.isPressed(Key.ENTER)) {
-    flevar.trace(`"Enter" key is pressed!`);
-}
+// modify `baz` attribute
+prefab.changeState("baz", 8);
+
+// trace the attributes of state
+flevar.trace(prefab.state);
+
+// > { baz: 8, foo: "bar", plank: "Descendant of tree" }
 ```
 
-Using a `Key` module property's shortcut identifier:
+Modifying the state to create new attribute `hue`:
 ```js
-/* Within a script or function */
+/* within prefab's onload */
 
-// check if enter is pressed
-if(Key.isPressed("enter")) {
-    flevar.trace(`"Enter" key is pressed!`);
-}
+// create `hue` attribute
+prefab.changeState("hue", "#e44d26");
+
+// trace the attributes of state
+flevar.trace(prefab.state);
+
+// > { baz: 8, foo: "bar", hue: "#e44d26", plank: "Descendant of tree" }
 ```
 
 <div align="right"><a href="#method-summary"><i>go to top</i></a></div>
 
 -----
 
-### `isReleased(code)`
-Checks if the key specified is released or not.
+### `globalToLocal(point, relative)`
+Converts the point object from stage's global coordinates to the prefab's local coordinates. Global coordinates relate to the top-left corner of the stage. Local coordinates relate to the anchor points of the prefab.
 
 #### Parameters
-- code
-  - Types: `number` | `string`
-    - `number`: The key code value assigned to a specific key or a `Key` module property associated with a specific key.
-    - `string`: The `Key` module property's shortcut identifier associated with a specific key.
-
-#### Returns
-- Type: `boolean`
-  - `true` if the key specified is released; `false` otherwise.
+- point
+  - Type: `object`
+  - An object with `x` and `y` coordinates.
+- relative
+  - Type: `boolean`
+  - Default: `false`
+  - Determines whether the local point is rotated relatively to the prefab's `_rotation` property or not
 
 #### Notes
-- A FlevaR application can only monitor keyboard events that occur within its focus. A FlevaR application cannot detect keyboard events in another application.
-- When a key is released and captured in the script, the key must be pressed before `isReleased` is true again.
+- The prefab coordinates are expressed using `_x` and `_y`, because those are the prefab properties that you use to set the x and y values for FlevaClips. However, your generic object uses `x` and `y` without the underscore.
+- The `globalToLocal()` method doesn't return a value, because it changes the values of `x` and `y` in the generic object that you send as the parameter. It changes them from values relative to the stage (global coordinates) to values relative to a specific prefab (local coordinates).
 
 #### Example
-Assuming `const Key = flevar.Key;`
+After you create a point object with global coordinates, you can convert the coordinates to local coordinates.
 
-Using the key code:
+Assuming the prefab is located at `_x: 100` and `_y: 100`:
 ```js
-/* Within a script or function */
+/* Within prefab onload */
+const myPoint = { x: 20, y: 50 };
 
-// check if spacebar is released
-if(Key.isReleased(32)) {
-    // takes screenshot of application
-    flevar.meta.takeScreenShot();
-}
+// convert the point from global coordinates to local coordinates
+prefab.globalToLocal(myPoint);
+
+// trace the coordinates of the myPoint
+flevar.trace(myPoint);
+
+// > { x: -80, y: -50 }
 ```
 
-Using a `Key` module property:
+The global point `(20, 50)` became `(-80, -50)` when converted to a local point.
+
+Assuming the prefab has `_rotation: 90`:
 ```js
-/* Within a script or function */
+/* Within prefab onload */
+const myPoint = { x: 20, y: 50 };
 
-// check if spacebar is released
-if(Key.isReleased(Key.SPACE)) {
-    // takes screenshot of application
-    flevar.meta.takeScreenShot();
-}
+// convert the point from global coordinates to local coordinates relative to the prefab's rotation
+prefab.globalToLocal(myPoint, true);
+
+// trace the coordinates of the myPoint
+flevar.trace(myPoint);
+
+// > { x: -50, y: 80 }
 ```
+> Note: The above example may yield `{ x: 50.00000000000001, y: 80 }` <br /> JavaScript's rounding behavior means that either coordinate could still be a float, and should be expected as such. <br /> You can convert them to integers using `Math.round()`, `Math.ceil()`, or `Math.floor()` as needed.
 
-Using a `Key` module property's shortcut identifier:
-```js
-/* Within a script or function */
-
-// check if spacebar is released
-if(Key.isReleased("space")) {
-    // takes screenshot of application
-    flevar.meta.takeScreenShot();
-}
-```
+The local point `(-80, -50)` is rotated relatively to the prefab's `_rotation`, becoming `(-50, 80)`.
 
 <div align="right"><a href="#method-summary"><i>go to top</i></a></div>
 
 -----
 
-### `isUp(code)`
-Checks if the key specified is up or not.
-
-#### Parameters
-- code
-  - Types: `number` | `string`
-    - `number`: The key code value assigned to a specific key or a `Key` module property associated with a specific key.
-    - `string`: The `Key` module property's shortcut identifier associated with a specific key.
-
-#### Returns
-- Type: `boolean`
-  - `true` if the key specified is up; `false` otherwise.
-
-#### Notes
-- A FlevaR application can only monitor keyboard events that occur within its focus. A FlevaR application cannot detect keyboard events in another application.
-
-#### Example
-Assuming `const Key = flevar.Key;`
-
-Using the key code:
-```js
-/* Within a script or function */
-
-// check if z key is up
-if(Key.isUp(90)) {
-    flevar.trace(`Not holding "Z"`);
-}
-```
-
-Using a `Key` module property:
-```js
-/* Within a script or function */
-
-// check if z key is up
-if(Key.isUp(Key.Z)) {
-    flevar.trace(`Not holding "Z"`);
-}
-```
-
-Using a `Key` module property's shortcut identifier:
-```js
-/* Within a script or function */
-
-// check if z key is up
-if(Key.isUp("z")) {
-    flevar.trace(`Not holding "Z"`);
-}
-```
-
-<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+\**(Working Draft)*

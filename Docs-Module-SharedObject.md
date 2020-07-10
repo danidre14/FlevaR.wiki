@@ -1,4 +1,4 @@
-# SharedObjects
+# SharedObject
 
 **SharedObjects** enable us to write data from our application and to persist the data on the client machine, much in the same way as a cookie behaves.
 > Note: SharedObjects is a wrapper around `indexedDB`, and uses `localStorage` where applicable.

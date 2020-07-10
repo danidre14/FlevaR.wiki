@@ -11,7 +11,6 @@
   * Paintings
   * Sprites
   * SpriteSheets
-- ### Sounds
 - ### [Scenes](Docs-Flobtive-Scenes)
 - ### Scripts
 

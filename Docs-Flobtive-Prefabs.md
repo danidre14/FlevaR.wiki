@@ -240,6 +240,7 @@ if(prefab.hitTest("flevaclip2")) {
   flevar.trace("Hitting!");
 }
 ```
+<br />
 
 Assuming `const stage = flevar.stage;`
 

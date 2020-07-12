@@ -229,14 +229,11 @@ Evaluates the prefab to see if it overlaps or intersects with the hit area that 
 - The bounded rotation refers to the actual rectangle around the flevaclip, at any given rotation.
 
 #### Example
-Assuming 2 prefabs exist, with `instanceName: "flevaclip1"` and `instanceName: "flevaclip2"`, and both prefabs have appearances:
+Assuming `const _root = flevar._root;`, and 2 prefabs exist, with `instanceName: "flevaclip1"` and `instanceName: "flevaclip2"`, and both prefabs have appearances:
 
 To see if both prefabs' bounding boxes collide:
 ```js
 /* within flevaclip1's added script */
-
-// get reference to main lifecycle of application
-const _root = flevar._root;
 
 // either evaluate collision by reference
 if(prefab.hitTest(_root.flevaclip2)) {
@@ -249,14 +246,13 @@ if(prefab.hitTest("flevaclip2")) {
 }
 ```
 
-Assuming `const stage = flevar.stage;`
 
 To test if mouse is over a prefab's bounding box:
 ```js
 /* within either prefab's added script */
 
 // evaluate mouse points collision
-if(prefab.hitTest(stage._xmouse, stage._ymouse)) {
+if(prefab.hitTest(_root._xmouse, _root._ymouse)) {
   flevar.trace("Mouse is hovering");
 }
 ```
@@ -266,7 +262,7 @@ To test if mouse is over a prefab's bounded rotation:
 /* within either prefab's added script */
 
 // evaluate mouse points collision
-if(prefab.hitTest(stage._xmouse, stage._ymouse, true)) {
+if(prefab.hitTest(_root._xmouse, _root._ymouse, true)) {
   flevar.trace("Mouse is hovering");
 }
 ```

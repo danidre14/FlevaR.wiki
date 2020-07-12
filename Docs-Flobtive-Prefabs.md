@@ -23,8 +23,7 @@ Method | Description
 **[addScript()](#addscriptscript)** | Adds a copy of the script specified to the prefab.
 **[changeState()](#changestatekey-value)** | Modifies the prefab's state by creating or replacing the attribute specified. <br/> Triggers a re-appearance.
 **[globalToLocal()](#globaltolocalpoint-relative)** | Converts the point object from stage's global coordinates to the prefab's local coordinates.
-**hitTestFlevaClip()** | Evaluates the prefab to see if it overlaps or intersects with the hit area that the target identified.
-**hitTestPoint()** | Evaluates the prefab to see if it overlaps or intersects with the hit area that the x and y coordinate parameters identify.
+**[hitTest()](#hittest)** | Evaluates the prefab to see if a point is in a flevaclip or if two flevaclips intersect.
 **localRelativeToGlobal()** | Converts the point object from the prefab's local coordinates and rotation to the stage's global coordinates.
 **localToGlobal()** | Converts the point object from the prefab's local coordinates to the stage's global coordinates.
 **setAppearance()** | Sets the appearance function of the prefab, modifiable by state.
@@ -192,6 +191,78 @@ flevar.trace(myPoint);
 > Note: The above example may yield `{ x: 50.00000000000001, y: 80 }` <br /> JavaScript's rounding behavior means that either coordinate could still be a float, and should be expected as such. <br /> You can convert them to integers using `Math.round()`, `Math.ceil()`, or `Math.floor()` as needed.
 
 The local point `(-80, -50)` is rotated relatively to the prefab's `_rotation`, becoming `(-50, 80)`.
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
+### `hitTest()`
+Evaluates the prefab to see if it overlaps or intersects with the hit area that the `target` or `x` and `y` coordinate parameters identify.
+
+#### Usages
+- `hitTest(target)`
+- `hitTest(x, y, shapeFlag)`
+
+### Parameters
+- x
+  - Type: `number`
+  - The horizontal coordinate of the point to test.
+- y
+  - Type: `number`
+  - The vertical coordinate of the point to test.
+- shapeFlag
+  - Type: `boolean`
+  - Default: `false`
+  - Determines whether the collision test should detect against the bounding box of the flevaclip (`false`) or the actual pixels of the flevaclip, taking rotation into account (`true`).
+- target
+  - Types: `string` | `FlevaClip`
+    - `string`: The `instanceName` of the flevaclip to test for the collision.
+    - `FlevaClip`: The flevaclip reference in which to test for the collision.
+
+#### Returns
+- Type: `boolean`
+  - `true` if the collision test is true; `false` otherwise.
+
+#### Notes
+- `shapeFlag` may be used only with the `x` and `y` parameters, not the `target` parameter. It only uses actual pixels of flevaclips with sprites or spritesheets; any other appearances simply take the bounded rotation into account. <br /> Additionally, if that sprite or spritesheet was created with `_canHit: false`, only the bounded rotation would be taken into account.
+- The bounding box refers to the smallest rectangle that can encompass every occupied pixel of that flevaclip.
+- The bounded rotation refers to the actual rectangle around the flevaclip, at any given rotation.
+
+#### Example
+Assuming 2 prefabs exist, with `instanceName: "flevaclip1"` and `instanceName: "flevaclip2"`, and both prefabs have appearances:
+
+To see if both prefabs' bounding boxes collide:
+```js
+/* within flevaclip1's added script */
+
+// evaluate collision
+if(prefab.hitTest("flevaclip2")) {
+  flevar.trace("Hitting!");
+}
+```
+
+Assuming `const stage = flevar.stage;`
+
+To test if mouse is over a prefab's bounding box:
+```js
+/* within either prefab's added script */
+
+// evaluate mouse points collision
+if(prefab.hitTest(stage._xmouse, stage._ymouse)) {
+  flevar.trace("Mouse is hovering");
+}
+```
+
+To test if mouse is over a prefab's bounded rotation:
+```js
+/* within either prefab's added script */
+
+// evaluate mouse points collision
+if(prefab.hitTest(stage._xmouse, stage._ymouse, true)) {
+  flevar.trace("Mouse is hovering");
+}
+```
+> Note: if the prefab uses a sprite or spritesheet with `_canHit: true` upon creation, the actual pixels of that sprite or spritesheet will also be evaluated.
 
 <div align="right"><a href="#method-summary"><i>go to top</i></a></div>
 

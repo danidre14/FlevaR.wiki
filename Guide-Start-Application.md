@@ -27,7 +27,7 @@ Now that we have everything ready for our first test, let's review our code so f
 ### main.js:
 ```js
 const flevaRContainerElement = document.getElementById("flevaRContainer");
-FlevaR(flevaRContainerElement, {}, async function onload(flevar) {
+FlevaR(flevaRContainerElement, async function onload(flevar) {
     const _root = flevar._root;
 
     await flevar.createSprite("first_sprite");

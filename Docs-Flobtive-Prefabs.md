@@ -235,12 +235,19 @@ To see if both prefabs' bounding boxes collide:
 ```js
 /* within flevaclip1's added script */
 
-// evaluate collision
+// get reference to main lifecycle of application
+const _root = flevar._root;
+
+// either evaluate collision by reference
+if(prefab.hitTest(_root.flevaclip2)) {
+  flevar.trace("Hitting!");
+}
+
+// or evaluate collision by instanceName label
 if(prefab.hitTest("flevaclip2")) {
   flevar.trace("Hitting!");
 }
 ```
-<br />
 
 Assuming `const stage = flevar.stage;`
 

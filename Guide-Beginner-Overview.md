@@ -45,6 +45,8 @@ You can refer to this code while following the guide:
 ```js
 const flevaRContainerElement = document.getElementById("flevaRContainer");
 FlevaR(flevaRContainerElement, {}, async function onload(flevar) {
+    const _root = flevar._root;
+
     await flevar.createSprite("first_sprite");
 
     flevar.createPrefab("first_prefab", function onload(prefab) {
@@ -61,7 +63,7 @@ FlevaR(flevaRContainerElement, {}, async function onload(flevar) {
 
     flevar.useScene("first_scene");
 
-    flevar.stage._color = "green";
+    _root._color = "green";
 });
 ```
 

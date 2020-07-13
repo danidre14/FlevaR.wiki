@@ -5,7 +5,7 @@
 Property | Description | Details
 --: | --- | --:
 **state** | An object for storing custom attributes / property values that belongs to that flobtive. <br /> When the state object changes, a re-appearance is triggered. | Cannot be inherited from other flobtives.
-**type** | The flobtive's description type.
+**type** | The flobtive's description type. | **readonly**
 **_alpha** | The alpha transparency value of the prefab. | Min: 0 \| Max: 1
 **_anchorX** | The horizontal axis of the prefab, in percentage. | Min: "0%": \| Max: "100%"
 **_anchorY** | The vertical axis of the prefab, in percentage. | Min: "0%": \| Max: "100%"

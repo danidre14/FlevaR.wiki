@@ -1,6 +1,13 @@
 # Conventions
 All common/standard ways of developing with **FlevaR**, and general definitions of **FlevaR** terminologies.
 
+## Contents:
+- [Flobtive](#flobtive)
+- [Modules](#modules)
+- [Naming](#naming)
+- [_root](#root)
+- [Lifecycle](#lifecycle)
+
 ## Flobtive
 Flobtives are the built-in object types, native to FlevaR. Such flobtives include [Prefabs](Docs-Flobtive-Prefabs), TextFields, Scripts, [Scenes](Docs-Flobtive-Scenes), Sprites, SpriteSheets, Graphics, Paintings, Sounds.
 
@@ -14,7 +21,7 @@ All flobtives must be named with the following rules:
 - Flobtive of the same type must have unique names. *(i.e. Two prefabs cannot have the same name, but a scene and a prefab may have the same name)*
 
 ## _root
-A reference to the main lifecycle of the application. `_root` is used to invoke methods on the stage or to retrieve and set the stage’s properties.
+A reference to the main [lifecycle](#lifecycle) of the application. `_root` is used to invoke methods on the stage or to retrieve and set the stage’s properties.
 
 ### Order Priority
 - **FlevaClips**
@@ -60,3 +67,11 @@ flevar.trace(_root._color);
 
 // > [type Prefab]
 ```
+
+## Lifecycle
+
+Refers to the main timeline of the application.
+
+A scene's lifecycle starts from the moment it's loaded onto the stage, to the moment it's unloaded. Anything added to that scene is a part of it's lifecycle when that scene is being used.
+
+A flevaclip's lifecycle starts from the moment it's loaded onto the stage, to the moment it's unloaded. i.e. When a scene loads a flevaclip or it is attached to stage, its lifecycle begins; when the scene changes and unloads the flevaclip or it is removed from stage, its lifecycle ends.

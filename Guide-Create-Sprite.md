@@ -3,7 +3,7 @@
 Sprites are one of the main visuals/appearances behind prefabs in FlevaR. Other visual flobtives are graphics, spritesheets and paintings.
 > Note: Sprites are **asynchronously** created.
 
-To create a sprite, we call the `flevar.createSprite(name, options*, init*)` method:
+To create a sprite, we call the `flevar.createSprite(name, props*, definition*)` method:
 
 ```js
 await flevar.createSprite("first_sprite");
@@ -16,7 +16,7 @@ All [flobtive](Docs-Conventions#Flobtive) **names** must be unique to their flob
 
 > *See [documentation](Docs-Conventions#Naming) for detailed naming conventions.*
 
-For now, leaving the **init** and **options** parameters empty would use a the default FlevaR sprite:
+For now, leaving the **definition** and **props** parameters empty would use a the default FlevaR sprite:
 
 ![default_sprite](https://i.imgur.com/rQIk1oe.png)
 

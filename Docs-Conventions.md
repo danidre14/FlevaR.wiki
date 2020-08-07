@@ -17,7 +17,8 @@ FlevaR Modules are top-level classes whose properties and methods are accessible
 All flobtives must be named with the following rules:
 - Flobtive names can **only** have letters `(A-Za-z)`, numbers `(0-9)` and/or underscore `(_)`
 - Flobtive names can only begin with **letters** or **underscore**.
-- Flobtive of the same type must have unique names. *(i.e. Two prefabs cannot have the same name, but a scene and a prefab may have the same name)*
+- Flobtive of the same type must have unique names. <br /> *(i.e. Two prefabs cannot have the same name, but a scene and a prefab may have the same name; Since they are separate flobtives, there's no comflict)*
+- Flobtive names *usually* use `"snake_case"` or `"pascalCase"`. While suggested, this convention is not enforced.
 
 ## Lifecycle
 

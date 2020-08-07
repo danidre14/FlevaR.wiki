@@ -213,7 +213,7 @@ Evaluates the prefab to see if it overlaps or intersects with the hit area that 
 - shapeFlag
   - Type: `boolean`
   - Default: `false`
-  - Determines whether the collision test should detect against the bounding box of the flevaclip (`false`) or the actual pixels of the flevaclip, taking rotation into account (`true`).
+  - Determines whether the collision test should detect against the bounding box of the flevaclip (`false`) or the actual pixels of the rotated box of the flevaclip (`true`).
 - target
   - Types: `string` | `FlevaClip`
     - `string`: The `instanceName` of the flevaclip to test for the collision.
@@ -224,12 +224,12 @@ Evaluates the prefab to see if it overlaps or intersects with the hit area that 
   - `true` if the collision test is true; `false` otherwise.
 
 #### Notes
-- `shapeFlag` may be used only with the `x` and `y` parameters, not the `target` parameter. It only uses actual pixels of flevaclips with sprites or spritesheets; any other appearances simply take the bounded rotation into account. <br /> Additionally, if that sprite or spritesheet was created with `_canHit: false`, only the bounded rotation would be taken into account.
+- `shapeFlag` may be used only with the `x` and `y` parameters, not the `target` parameter. It only uses actual pixels of flevaclips with sprites, spritesheets or graphics; paintings and textfields simply take the rotated box into account.
 - The bounding box refers to the smallest rectangle that can encompass every occupied pixel of that flevaclip.
-- The bounded rotation refers to the actual rectangle around the flevaclip, at any given rotation.
+- The rotated box refers to the actual rectangle around the flevaclip, at any given rotation.
 
 #### Example
-Assuming `const _root = flevar._root;`, and 2 prefabs exist, with `instanceName: "flevaclip1"` and `instanceName: "flevaclip2"`, and both prefabs have appearances:
+Assuming `const _root = flevar._root;`, 2 prefabs exist with `instanceName: "flevaclip1"` and `instanceName: "flevaclip2"`, and both prefabs have appearances:
 
 To see if both prefabs' bounding boxes collide:
 ```js
@@ -257,7 +257,7 @@ if(prefab.hitTest(_root._xmouse, _root._ymouse)) {
 }
 ```
 
-To test if mouse is over a prefab's bounded rotation:
+To test if mouse is over a prefab's rotated box:
 ```js
 /* within either prefab's added script */
 
@@ -266,7 +266,6 @@ if(prefab.hitTest(_root._xmouse, _root._ymouse, true)) {
   flevar.trace("Mouse is hovering");
 }
 ```
-> Note: if the prefab uses a sprite or spritesheet with `_canHit: true` upon creation, the actual pixels of that sprite or spritesheet will also be evaluated.
 
 <div align="right"><a href="#method-summary"><i>go to top</i></a></div>
 

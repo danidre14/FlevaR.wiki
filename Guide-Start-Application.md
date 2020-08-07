@@ -64,7 +64,7 @@ Flevar(container, { fps: 60}, init);
 Whenever ready, view your application by opening your **HTML** file via a live server of your choice. *(This example used VSCode and the "Live Server Extension")*
 
 ![first_application](https://i.imgur.com/CBnuSZN.png)
-> Tip: use the `flevar.meta.takeScreenShot()` method to capture and download an image of the application at that moment in time.
+> Tip: use the `flevar.Meta.takeScreenShot()` method to capture and download an image of the application at that moment in time.
 
 -----
 

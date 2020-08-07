@@ -27,7 +27,7 @@ Method | Description
 **createScene()** | Create a scene and add it to engine's library.
 **createScript()** | Create a script and add it to engine's library.
 **createSound()** | Create a sound and add it to engine's library.
-**[createSprite()](#createspritename-props-decoration)** | Create a sprite and add it to engine's library.
+**[createSprite()](#createspritename-props-definition)** | Create a sprite and add it to engine's library.
 **createSpriteSheet()** | Create a spritesheet and add it to engine's library.
 **createTextField()** | Create a graphic and add it to engine's library.
 **createTimeout()** | Calls a function or evaluates an expression after a specified number of milliseconds.
@@ -131,7 +131,7 @@ flevar.trace(_root._color);
 ## Methods
 
 ### `addScript(script)`
-Adds a copy of the specified script to the engine.
+Adds a copy of the specified script to the engine's heirarchy.
 
 #### Parameters
 - script
@@ -231,6 +231,95 @@ flevar.changeState("hue", "#e44d26");
 flevar.trace(flevar.state);
 
 // > { baz: 8, foo: "bar", hue: "#e44d26", plank: "Descendant of tree" }
+```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+### `createSprite(name, props, definition)`
+Create a sprite and add it to engine's library.
+
+#### Parameters
+- name
+  - Type: `string`
+  - The name of the sprite being created. Must be unique to other sprite names.
+- props
+  - Type: `object`
+  - Extra options to assist in sprite creation.
+  - Values:
+    - `_width`:
+      - Type: `number`
+      - Default: `100`
+      - The width to be used for the sprite.
+    - `_height`:
+      - Type: `number`
+      - Default: `100`
+      - The height to be used for the sprite.
+- definition
+  - Types: `Script` | `function` | `Graphic` | `Painting` | `Sprite` | `string`
+    - `Script`: A reference to an existing script in the engine's library.
+    - `function`: A custom function to act directly upon the Sprite.
+    - `Graphic`: A reference to an existing Graphic, or signature of a potential Graphic.
+    - `Painting`: A reference to an existing Painting, or signature of a potential Painting.
+    - `Sprite`: A reference to an existing Sprite, or signature of a potential Sprite.
+    - `string`: A label to identify the name of a sprite existing in the engine's library.
+  - Default: ![default_sprite](https://i.imgur.com/rQIk1oe.png)
+  - The function, script, or appearance flobtive that is used for the sprite's visuals.
+    
+
+#### Notes
+- Scripts and functions use canvas' 2D context for the sprite's visuals.
+- `(context, {_x, _y, _width, _height})` parameters are passed to Scripts and functions. <br /> `_x` and `_y` parameters are always `0` when defining sprites.
+- options parameter is optional, and can be ommitted. <br />`createSprite(name, definition)` also works, instead of sending an empty options object.
+
+#### Example
+Create a sprite using function:
+```js
+/* within engine's onload */
+
+// create sprite
+flevar.createSprite("my_sprite", function(ctx, {_x, _y, _width, _height}) {
+    // set color to yellow
+    ctx.fillStyle = "yellow";
+
+    // fill sprite dimensions as yellow box
+    ctx.fillRect(_x, _y, _width, _height);
+
+    // set color to orange
+    ctx.fillStyle = "orange";
+
+    // fill sprite center with orange circle
+    ctx.fillEllipse(_x + _width / 4, _y + _height / 4, _width / 2, _height / 2);
+});
+```
+
+Assuming a Script was previously created:
+```js
+flevar.createScript("black_box_sprite_definition", function(ctx, {_x, _y, _width, _height}) {
+    ctx.fillStyle = "black";
+    ctx.fillRect(_x, _y, _width, _height);
+});
+```
+
+Create sprite using Script:
+```js
+/* within engine's onload */
+
+// create sprite
+flevar.createSprite("my_sprite", flevar.getScript("black_box_sprite_definition"));
+```
+
+Assuming a Graphic was previously created:
+```js
+flevar.createScript("my_graphic");
+```
+
+Create sprite using Graphic:
+```js
+/* within engine's onload */
+
+// create sprite
+flevar.createSprite("my_sprite", flevar.getGraphic("my_graphic"));
 ```
 
 <div align="right"><a href="#method-summary"><i>go to top</i></a></div>

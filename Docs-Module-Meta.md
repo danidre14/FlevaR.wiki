@@ -16,4 +16,4 @@ Property | Description | Details
 Method | Description
 --: | ---
 **takeScreenShot()** | Captures and downloads an image of the application at that moment in time.
-**setFullscreen()** | Opens / closes fullscreen for the application, based on the boolean passed (`true | false`), or toggles fullscreen mode if no value is passed.
+**setFullscreen()** | Opens / closes fullscreen for the application, based on the boolean passed (`true \| false`), or toggles fullscreen mode if no value is passed.

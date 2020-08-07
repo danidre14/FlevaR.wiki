@@ -26,7 +26,7 @@ Event | Description
 
 Method | Description
 --: | ---
-**[addScript()](#addscriptscript)** | Adds a copy of the script specified to the prefab.
+**[addScript()](#addscriptscript)** | Adds a copy of the script specified to the prefab's heirarchy.
 **[changeState()](#changestatekey-value)** | Modifies the prefab's state by creating or replacing the attribute specified. <br/> Triggers a re-appearance.
 **[globalToLocal()](#globaltolocalpoint-relative)** | Converts the point object from stage's global coordinates to the prefab's local coordinates.
 **[hitTest()](#hittest)** | Evaluates the prefab to see if a point is in a flevaclip or if two flevaclips intersect.
@@ -40,7 +40,7 @@ Method | Description
 ## Methods
 
 ### `addScript(script)`
-Adds a copy of the specified script to the prefab.
+Adds a copy of the specified script to the prefab's heirarchy.
 
 #### Parameters
 - script

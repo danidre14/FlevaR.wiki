@@ -311,7 +311,7 @@ flevar.createSprite("my_sprite", flevar.getScript("black_box_sprite_definition")
 
 Assuming a Graphic was previously created:
 ```js
-flevar.createScript("my_graphic");
+flevar.createGraphic("my_graphic");
 ```
 
 Create sprite using Graphic:

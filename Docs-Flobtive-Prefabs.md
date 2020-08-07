@@ -16,6 +16,12 @@ Property | Description | Details
 **_x** | The horizontal position / x coordinate of a prefab relative to the coordinates of the stage. | Smaller values to the left, larger values to the right.
 **_y** | The vertical position / y coordinate of a prefab relative to the coordinates of the stage. | Smaller values to the top, larger values to the bottom.
 
+## Event Summary
+
+Event | Description
+--: | ---
+**onClick()** | Handler for when prefab is clicked.
+
 ## Method Summary
 
 Method | Description

@@ -27,5 +27,5 @@ FlevaR is a declarative JavaScript game engine for creating browser games and ap
 # [Guide](Guide-Introduction)
 Follow a guide to help you get started on your first FlevaR application.
 
-# [Documentation](Documentation-Overview)
+# [Documentation](Docs-Overview)
 Visit the docs directly to view the syntax and detailed features.

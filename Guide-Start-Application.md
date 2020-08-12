@@ -27,10 +27,10 @@ Now that we have everything ready for our first test, let's review our code so f
 ### main.js:
 ```js
 const flevaRContainerElement = document.getElementById("flevaRContainer");
-FlevaR(flevaRContainerElement, async function onload(flevar) {
+FlevaR(flevaRContainerElement, function onload(flevar) {
     const _root = flevar._root;
 
-    await flevar.createSprite("first_sprite");
+    flevar.createSprite("first_sprite");
 
     flevar.createPrefab("first_prefab", function onload(prefab) {
         prefab._x = 50;
@@ -50,7 +50,7 @@ FlevaR(flevaRContainerElement, async function onload(flevar) {
 });
 ```
 
-As noticed, we wrap the creation within an **asynchronous** function, to `await` the sprite creation. Additionally, we've set the application's color to green, by making use of FlevaR's `_root` property.
+As noticed, we've set the application's color to green, by making use of FlevaR's `_root` property.
 
 -----
 
@@ -61,7 +61,7 @@ When the engine loads, the application starts, with **30** as the default `fps`.
 Flevar(container, { fps: 60}, init);
 ```
 
-Whenever ready, view your application by opening your **HTML** file via a live server of your choice. *(This example used VSCode and the "Live Server Extension")*
+When ready, view your application by opening your **HTML** file via a live server of your choice. *(This example used VSCode and the "Live Server Extension")*
 
 ![first_application](https://i.imgur.com/CBnuSZN.png)
 > Tip: use the `flevar.Meta.takeScreenShot()` method to capture and download an image of the application at that moment in time.
@@ -71,4 +71,4 @@ Whenever ready, view your application by opening your **HTML** file via a live s
 # Congratulations!
 You have successfully created your first FlevaR Application!
 
-Next, let's make it interactable! *(Coming soon)*
+Next, let's add some input and it interactable! *(Coming soon)*

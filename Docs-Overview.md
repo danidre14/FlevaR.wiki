@@ -19,7 +19,8 @@
 - #### Scripts
 
 ### Modules:
-- [SharedObject](Docs-Module-SharedObject)*
-- [Sound](Docs-Module-Sound)*
 - [Key](Docs-Module-Key)
 - [Meta](Docs-Module-Meta)
+- [Mouse](Docs-Module-Mouse)
+- [SharedObject](Docs-Module-SharedObject)*
+- [Sound](Docs-Module-Sound)*

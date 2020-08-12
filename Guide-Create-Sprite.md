@@ -1,12 +1,11 @@
 # Creating A Sprite
 
 Sprites are one of the main visuals/appearances behind prefabs in FlevaR. Other visual flobtives are graphics, spritesheets and paintings.
-> Note: Sprites are **asynchronously** created.
 
 To create a sprite, we call the `flevar.createSprite(name, props*, definition*)` method:
 
 ```js
-await flevar.createSprite("first_sprite");
+flevar.createSprite("first_sprite");
 ```
 
 The sprite is then added to FlevaR's library.

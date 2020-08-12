@@ -4,7 +4,7 @@
 
 Property | Description | Key Code | Shortcut Identifier
 --: | --- | --- | ---
-**type** | The flobtive's description type.
+**type** | The flobtive's description type. | **readonly**
 **A** - **Z** | The key code properties for the alphabet keys | `65` - `90` | `"a"` - `"z"`
 **ZERO** - **NINE** | The key code properties for the digit keys | `48` - `57` | `"zero"` - `"nine"`
 **ALT** | The key code property for the Alt key | `18` | `"alt"`

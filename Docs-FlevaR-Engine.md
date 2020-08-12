@@ -4,15 +4,14 @@
 
 Property | Description | Details
 --: | --- | --:
-**[_root](#_root)** | The engine's stage, used to reference stage properties and methods, or flevaclips within the main lifecycle of the application.
-**[Meta](Docs-Module-Meta)** | The engine's Meta module. | **readonly**
 **state** | An object for storing custom attributes / property values that belongs to the engine. | Cannot be inherited from other flobtives.
 **type** | The engine's description type. | **readonly**
 **[Key](Docs-Module-Key)** | The engine's Key Module.
-**Mouse** | The engine's Mouse Module.
+**[Meta](Docs-Module-Meta)** | The engine's Meta module. | **readonly**
+**[Mouse](Docs-Module-Mouse)** | The engine's Mouse Module.
 **[SharedObject](Docs-Module-SharedObject)** | The engine's SharedObject Module.
 **[Sound](Docs-Module-Sound)** | The engine's Sound Module.
-**SPF** | The engine's seconds per frame. | **readonly**
+**[_root](#_root)** | The engine's stage, used to reference stage properties and methods, or flevaclips within the main lifecycle of the application.
 
 ## Method Summary
 
@@ -35,6 +34,8 @@ Method | Description
 **deleteTimeout()** | Prevents function in existing timeout from executing.
 **getGraphic()** | Get signature of the graphic specified.
 **getPainting()** | Get signature of the painting specified.
+**getRawGraphic()** | Gets raw visual of a graphic with the specified name, if it has been loaded. <br /> *Useful when drawing images in paintings.*
+**getRawSprite()** | Gets raw visual of a sprite with the specified name, if it has been loaded. <br /> *Useful when drawing images in paintings.*
 **getScript()** | Get signature of the script specified.
 **getSound()** | Get signature of the sound specified.
 **getSprite()** | Get signature of the sprite specified.

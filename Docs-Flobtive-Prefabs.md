@@ -28,10 +28,9 @@ Method | Description
 --: | ---
 **[addScript()](#addscriptscript)** | Adds a copy of the script specified to the prefab's heirarchy.
 **[changeState()](#changestatekey-value)** | Modifies the prefab's state by creating or replacing the attribute specified. <br/> Triggers a re-appearance.
-**[globalToLocal()](#globaltolocalpoint-relative)** | Converts the point object from stage's global coordinates to the prefab's local coordinates.
+**[globalToLocal()](#globaltolocalpoint-relative)** | Converts the point object from the stage's global coordinates to the prefab's local coordinates.
 **[hitTest()](#hittest)** | Evaluates the prefab to see if a point is in a flevaclip or if two flevaclips intersect.
-**localRelativeToGlobal()** | Converts the point object from the prefab's local coordinates and rotation to the stage's global coordinates.
-**localToGlobal()** | Converts the point object from the prefab's local coordinates to the stage's global coordinates.
+**[localToGlobal()](#localtoglobalpoint-relative)** | Converts the point object from the prefab's local coordinates to the stage's global coordinates.
 **setAppearance()** | Sets the appearance function of the prefab, modifiable by state.
 **[setState()](#setstatestate)** | Merges the prefab's current state with the object specified or evaluated from any functions specified. <br/> Triggers a re-appearance.
 **[swapDepths()](#swapdepthsdepth)** | Swaps the stacking / depth level of this prefab with the number specified.
@@ -147,7 +146,7 @@ flevar.trace(prefab.state);
 -----
 
 ### `globalToLocal(point, relative)`
-Converts the point object from stage's global coordinates to the prefab's local coordinates. Global coordinates relate to the top-left corner of the stage. Local coordinates relate to the anchor points of the prefab.
+Converts the point object from the stage's global coordinates to the prefab's local coordinates. Global coordinates relate to the top-left corner of the stage. Local coordinates relate to the anchor points of the prefab.
 
 #### Parameters
 - point
@@ -156,7 +155,7 @@ Converts the point object from stage's global coordinates to the prefab's local 
 - relative
   - Type: `boolean`
   - Default: `false`
-  - Determines whether the local point is rotated relatively to the prefab's `_rotation` property or not
+  - Determines whether the local point is rotated relatively to the prefab's `_rotation` property or not.
 
 #### Notes
 - The prefab coordinates are expressed using `_x` and `_y`, because those are the prefab properties that you use to set the x and y values for FlevaClips. However, your generic object uses `x` and `y` without the underscore.
@@ -272,6 +271,64 @@ if(prefab.hitTest(_root._xmouse, _root._ymouse, true)) {
   flevar.trace("Mouse is hovering");
 }
 ```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
+### `localToGlobal(point, relative)`
+Converts the point object from the stage's global coordinates to the prefab's local coordinates. Global coordinates relate to the top-left corner of the stage. Local coordinates relate to the anchor points of the prefab.
+
+Converts the point object from the prefab's local coordinates to the stage's global coordinates. Local coordinates relate to the anchor points of the prefab. Global coordinates relate to the top-left corner of the stage.
+
+#### Parameters
+- point
+  - Type: `object`
+  - An object with `x` and `y` coordinates.
+- relative
+  - Type: `boolean`
+  - Default: `false`
+  - Determines whether the local point is rotated relatively from the prefab's `_rotation` property or not.
+
+#### Notes
+- The prefab coordinates are expressed using `_x` and `_y`, because those are the prefab properties that you use to set the x and y values for FlevaClips. However, your generic object uses `x` and `y` without the underscore.
+- The `localToGlobal()` method doesn't return a value, because it changes the values of `x` and `y` in the generic object that you send as the parameter. It changes them from values relative to a specific prefab (local coordinates) to values relative to the stage (global coordinates).
+
+#### Example
+After you create a point object with local coordinates, you can convert the coordinates to global coordinates.
+
+Assuming the prefab is located at `_x: 100` and `_y: 100`:
+```js
+/* Within prefab onload */
+const myPoint = { x: -50, y: 80 };
+
+// convert the point from local coordinates to global coordinates
+prefab.localToGlobal(myPoint);
+
+// trace the coordinates of the myPoint
+flevar.trace(myPoint);
+
+// > { x: 50, y: 180 }
+```
+
+The local point `(-50, 80)` became `(50, 180)` when converted to a global point.
+
+Assuming the prefab has `_rotation: 90`:
+```js
+/* Within prefab onload */
+const myPoint = { x: -50, y: 80 };
+
+// convert the point from global coordinates to local coordinates relative to the prefab's rotation
+prefab.localToGlobal(myPoint, true);
+
+// trace the coordinates of the myPoint
+flevar.trace(myPoint);
+
+// > { x: 20, y: 50 }
+```
+> Note: The above example may yield `{ x: 20, y: 50.00000000000001 }` <br /> JavaScript's rounding behavior means that either coordinate could still be a float, and should be expected as such. <br /> You can convert them to integers using `Math.round()`, `Math.ceil()`, or `Math.floor()` as needed.
+
+The local point `(-50, 80)` is rotated relatively from the prefab's `_rotation`, then mapped relative to the stage, becoming the global point `(20, 50)`.
 
 <div align="right"><a href="#method-summary"><i>go to top</i></a></div>
 

@@ -12,7 +12,7 @@ Property | Description | Details
 
 Method | Description
 --: | ---
-**addPrefab** | Adds a copy of the prefab flevaclip specified to the scene's heirarchy.
+**[addPrefab](#addprefab)** | Adds a copy of the prefab flevaclip specified to the scene's heirarchy.
 **[addScript()](#addscriptscript)** | Adds a copy of the script specified to the scene's heirarchy.
 **addTextField** | Adds a copy of the textfield flevaclip specified to the scene's heirarchy.
 **[changeState()](#changestatekey-value)** | Modifies the scene's state by creating or replacing the attribute specified. <br/> Triggers a re-appearance.
@@ -21,6 +21,147 @@ Method | Description
 **[useState()](#usestatestate)** | Overwrites the scene's current state with the object specified or evaluated from any functions specified. <br/> Triggers a re-appearance.
 
 ## Methods
+
+### `addPrefab()`
+Adds a copy of the [prefab](docs-flobtive-prefabs) flevaclip specified to the scene's heirarchy.
+
+#### Usages
+- `addPrefab(name, props, onload)`
+- `addPrefab(name, props)`
+- `addPrefab(name, onload)`
+- `addPrefab(name)`
+- `addPrefab(props, onload)`
+- `addPrefab(props)`
+- `addPrefab(onload)`
+
+#### Parameters
+- name
+  - Types: `string` | `array`
+    `string`: A label to identify the name of a prefab existing in the engine's library.
+    `array`: A list of labels to identify the names of prefabs existing in the engine's library.
+  The prefab(s) by which to inherit properties from, when added to stage.
+- props
+  - Type: `object`
+  - Default prefab properties.
+  - Values:
+    Property | Description | Type | Default
+    --: | --- | --- | ---
+    **instanceName** | The prefab's reference name. | `string`
+    **preserve** | A value that indicates whether or not to reset (unload/load) the prefab when the engine changes to another scene and back, or the current scene resets. | `boolean`
+    **_alpha** | The prefab's alpha transparency value. | `number` | `1`
+    **_anchorX** | The prefab's horizontal axis. | `number` | `0`
+    **_anchorY** | The prefab's vertical axis. | `number` | `0`
+    **_height** | The prefab's vertical dimension. | `number` | `100`
+    **_rotation** | The prefab's rotation. | `number` | `0`
+    **_visible** | The prefab's visibility. | `boolean` | `true`
+    **_width** | The prefab's horizontal dimension. | `number` | `100`
+    **_x** | The prefab's horizontal position. | `number` | `0`
+    **_y** | The prefab's vertical position. | `number` | `0`
+  - > For more information, see [Prefab Properties](docs-flobtive-prefabs#properties)
+- onload
+  - Types: `function` | `Script`
+    - `function`: The onload function which is called when the prefab is loaded.
+    - `Script`: The script reference which is called when the prefab is loaded.
+  - > The `function` or `Script` returned is used as the prefab's `onunload`.
+
+#### Notes
+- Props are merged by the order written. i.e. Props declared earlier are overwritten by props declared later.
+- Props are merged by the order inherited. i.e. Props inherited from prefabs earlier are overwritten by similar props inherited from prefabs later.
+- Prefab onloads are called in the order defined and inherited. i.e. Onloads inherited earlier are called before onloads inherited later; Onloads written earlier are called before onloads inherited later.
+- Onloads are only called when the prefab's parent scene has loaded.
+- Onunloads are only called when the prefab's parent scene has unloaded.
+
+#### Example
+Adding a random prefab to the scene:
+```js
+/* Within scene's onload */
+scene.addPrefab({ _x: 50 }, function onload(prefab) {
+  /* Within prefab's onload */
+
+  flevar.trace(prefab._x);
+  flevar.trace(prefab._y);
+  flevar.trace(prefab._width);
+  flevar.trace(prefab._height);
+});
+
+/* Output when scene loads */
+// > "Hello World"
+// > 50
+// > 0
+// > 100
+// > 100
+```
+
+Assuming a prefab is already in the engine's library called `"myPrefab"`:
+```js
+/* Within engine's onload */
+flevar.createPrefab("myPrefab", { _x : 40, _y: 20, _width: 300 }, function onload(prefab) {
+  /* Within prefab's onload */
+
+  flevar.trace("Hello World");
+})
+```
+
+Adding a prefab to the scene, inheriting from `myPrefab` in the library:
+```js
+/* Within scene's onload */
+scene.addPrefab("myPrefab", { _x: 50 }, function onload(prefab) {
+  /* Within prefab's onload */
+
+  flevar.trace(prefab._x);
+  flevar.trace(prefab._y);
+  flevar.trace(prefab._width);
+  flevar.trace(prefab._height);
+});
+
+/* Output when scene loads */
+// > "Hello World"
+// > 50
+// > 20
+// > 300
+// > 100
+```
+
+Assuming another prefab is already in the engine's library called `"myPrefab2"`:
+```js
+/* Within engine's onload */
+flevar.createPrefab("myPrefab2", { _height: 250 }, function onload(prefab) {
+  /* Within prefab's onload */
+
+  flevar.trace("My 1st onload");
+}, function onload(prefab) {
+  /* Within prefab's onload */
+
+  flevar.trace("My 2nd onload");
+})
+```
+
+Adding a prefab to the scene, inheriting multiple prefabs from the library:
+```js
+/* Within scene's onload */
+scene.addPrefab(["myPrefab", "myPrefab2", "myPrefab"], { _width: 50 }, function onload(prefab) {
+  /* Within prefab's onload */
+
+  flevar.trace(prefab._x);
+  flevar.trace(prefab._y);
+  flevar.trace(prefab._width);
+  flevar.trace(prefab._height);
+});
+
+/* Output when scene loads */
+// > "Hello World"
+// > "My 1st onload"
+// > "My 2nd onload"
+// > "Hello World"
+// > 40
+// > 20
+// > 50
+// > 250
+```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
 
 ### `addScript(script)`
 Adds a copy of the specified script to the scene's heirarchy.
@@ -49,7 +190,7 @@ flevar.createScript("my_script", myFunction);
 
 Adding a script by its label:
 ```js
-/* within scene's onload */
+/* Within scene's onload */
 
 // add script to scene from library with label "my_script"
 scene.addScript("my_script");
@@ -57,7 +198,7 @@ scene.addScript("my_script");
 
 Adding a script by its reference:
 ```js
-/* within scene's onload */
+/* Within scene's onload */
 
 // create a reference of the script
 const myScript = flevar.getScript("my_script");
@@ -68,7 +209,7 @@ scene.addScript(myScript);
 
 Adding a script using a function:
 ```js
-/* within scene's onload */
+/* Within scene's onload */
 
 // add script to scene from function created earlier
 scene.addScript(myFunction);
@@ -92,7 +233,7 @@ Modifies the scene's state by creating or replacing the attribute specified. Tri
 #### Example
 Assuming the state was previously set, and already has attributes:
 ```js
-/* within scene's onload */
+/* Within scene's onload */
 
 // trace the attributes of state
 flevar.trace(scene.state);
@@ -102,7 +243,7 @@ flevar.trace(scene.state);
 
 Modifying the state to change already existing attribute `baz`:
 ```js
-/* within scene's onload */
+/* Within scene's onload */
 
 // modify `baz` attribute
 scene.changeState("baz", 8);
@@ -115,7 +256,7 @@ flevar.trace(scene.state);
 
 Modifying the state to create new attribute `hue`:
 ```js
-/* within scene's onload */
+/* Within scene's onload */
 
 // create `hue` attribute
 scene.changeState("hue", "#e44d26");

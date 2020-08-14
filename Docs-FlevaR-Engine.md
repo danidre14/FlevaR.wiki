@@ -11,7 +11,7 @@ Property | Description | Details
 **[Mouse](Docs-Module-Mouse)** | The engine's Mouse Module.
 **[SharedObject](Docs-Module-SharedObject)** | The engine's SharedObject Module.
 **[Sound](Docs-Module-Sound)** | The engine's Sound Module.
-**[_root](#_root)** | The engine's stage, used to reference stage properties and methods, or flevaclips within the main lifecycle of the application.
+**[_root](#root)** | The engine's stage, used to reference stage properties and methods, or flevaclips within the main lifecycle of the application.
 
 ## Method Summary
 
@@ -76,9 +76,9 @@ Property | Description | Details
 
 Method | Description
 --: | ---
-**attachPrefab()** | Adds the specified prefab to the stage.
+**[attachPrefab()](#attachprefab)** | Adds a copy of the prefab flevaclip specified to the stage's heirarchy.
 **attachTextField()** | Adds the specified textfield to the stage.
-**removePrefab()** | Removes the specified prefab from the stage.
+**[removePrefab()](#removeprefabattachedname)** | Removes the prefab flevaclip specified by the attachedName from the stage.
 **removeTextField()** | Removes the specified textfield from the stage.
 
 #### Order Priority
@@ -89,7 +89,7 @@ Method | Description
 #### Example
 Assuming `const _root = flevar._root;`:
 ```js
-/* within a script added to engine */
+/* Within a script added to engine */
 // Attach a prefab to the stage
 _root.attachPrefab("my_prefab", { _x: 45, _y: 60, instanceName: "myAttachedClip" });
 
@@ -112,7 +112,7 @@ flevar.trace(_root.myAttachedClip._y);
 Due to [order priority](#order-priority), giving flevaclips instanceNames that conflict with stage properties/methods causes the _root accessor to reference the flevaclips instead.
 Assuming a flevaclip on stage has `instanceName: "_color"`:
 ```js
-/* within a scene's onload */
+/* Within a scene's onload */
 
 // add flevaclip to scene
 scene.addPrefab("my_prefab", { _x: 150, instanceName: "_color" });
@@ -126,10 +126,173 @@ flevar.trace(_root._color);
 // > [type Prefab]
 ```
 
+<div align="right"><a href="#root"><i>go to _root</i></a></div>
+
 -----
 
+#### _root Methods
 
-## Methods
+### `attachPrefab()`
+Adds a copy of the [prefab](docs-flobtive-prefabs) flevaclip specified to the stage's heirarchy.
+
+#### Usages
+- `attachPrefab(name, props, onload)`
+- `attachPrefab(name, props)`
+- `attachPrefab(name, onload)`
+- `attachPrefab(name)`
+- `attachPrefab(props, onload)`
+- `attachPrefab(props)`
+- `attachPrefab(onload)`
+
+#### Parameters
+- name
+  - Types: `string` | `array`
+    `string`: A label to identify the name of a prefab existing in the engine's library.
+    `array`: A list of labels to identify the names of prefabs existing in the engine's library.
+  The prefab(s) by which to inherit properties from, when added to stage.
+- props
+  - Type: `object`
+  - Default prefab properties.
+  - Values:
+    Property | Description | Type | Default
+    --: | --- | --- | ---
+    **attachedName** | The prefab's attached name. | `string`
+    **instanceName** | The prefab's reference name. | `string`
+    **_alpha** | The prefab's alpha transparency value. | `number` | `1`
+    **_anchorX** | The prefab's horizontal axis. | `number` | `0`
+    **_anchorY** | The prefab's vertical axis. | `number` | `0`
+    **_height** | The prefab's vertical dimension. | `number` | `100`
+    **_rotation** | The prefab's rotation. | `number` | `0`
+    **_visible** | The prefab's visibility. | `boolean` | `true`
+    **_width** | The prefab's horizontal dimension. | `number` | `100`
+    **_x** | The prefab's horizontal position. | `number` | `0`
+    **_y** | The prefab's vertical position. | `number` | `0`
+  - > For more information, see [Prefab Properties](docs-flobtive-prefabs#properties)
+- onload
+  - Types: `function` | `Script`
+    - `function`: The onload function which is called when the prefab is loaded.
+    - `Script`: The script reference which is called when the prefab is loaded.
+  - > The `function` or `Script` returned is used as the prefab's `onunload`.
+
+#### Notes
+- Props are merged by the order written. i.e. Props declared earlier are overwritten by props declared later.
+- Props are merged by the order inherited. i.e. Props inherited from prefabs earlier are overwritten by similar props inherited from prefabs later.
+- Prefab onloads are called in the order defined and inherited. i.e. Onloads inherited earlier are called before onloads inherited later; Onloads written earlier are called before onloads inherited later.
+- Attached prefabs persist throughout the [lifecycle](docs-conventions#lifecycle) of the application, until explicitly removed.
+- Attaching a prefab with an `attachedName` already assigned to another prefab causes the old prefab's attached reference to be overwritten. i.e. It can no longer be removed, since it can no longer be detected.
+- Onloads on attached prefabs are called right away.
+- Onunloads on attached prefabs are called when the prefab is removed.
+
+#### Example
+Adding a random prefab to the stage:
+```js
+/* Within engine's onload */
+_root.attachPrefab({ _x: 50 }, function onload(prefab) {
+  /* Within prefab's onload */
+
+  flevar.trace(prefab._x);
+  flevar.trace(prefab._y);
+  flevar.trace(prefab._width);
+  flevar.trace(prefab._height);
+});
+
+/* Output when engine loads */
+// > "Hello World"
+// > 50
+// > 0
+// > 100
+// > 100
+```
+
+Assuming a prefab is already in the engine's library called `"myPrefab"`:
+```js
+/* Within engine's onload */
+flevar.createPrefab("myPrefab", { _x : 40, _y: 20, _width: 300 }, function onload(prefab) {
+  /* Within prefab's onload */
+
+  flevar.trace("Hello World");
+})
+```
+
+Adding a prefab to the engine, inheriting from `myPrefab` in the library:
+```js
+/* Within engine's onload */
+_root.attachPrefab("myPrefab", { _x: 50, attachedName: "myAttachedPrefab" }, function onload(prefab) {
+  /* Within prefab's onload */
+
+  flevar.trace(prefab._x);
+  flevar.trace(prefab._y);
+  flevar.trace(prefab._width);
+  flevar.trace(prefab._height);
+});
+
+/* Output when engine loads */
+// > "Hello World"
+// > 50
+// > 20
+// > 300
+// > 100
+```
+
+Assuming another prefab is already in the engine's library called `"myPrefab2"`:
+```js
+/* Within engine's onload */
+flevar.createPrefab("myPrefab2", { _height: 250 }, function onload(prefab) {
+  /* Within prefab's onload */
+
+  flevar.trace("My 1st onload");
+}, function onload(prefab) {
+  /* Within prefab's onload */
+
+  flevar.trace("My 2nd onload");
+})
+```
+
+Adding a prefab to the engine, inheriting multiple prefabs from the library:
+```js
+/* Within engine's onload */
+_root.attachPrefab(["myPrefab", "myPrefab2", "myPrefab"], { _width: 50 }, function onload(prefab) {
+  /* Within prefab's onload */
+
+  flevar.trace(prefab._x);
+  flevar.trace(prefab._y);
+  flevar.trace(prefab._width);
+  flevar.trace(prefab._height);
+});
+
+/* Output when engine loads */
+// > "Hello World"
+// > "My 1st onload"
+// > "My 2nd onload"
+// > "Hello World"
+// > 40
+// > 20
+// > 50
+// > 250
+```
+
+<div align="right"><a href="#methods"><i>go to top</i></a></div>
+
+-----
+
+### `removePrefab(attachedName)`
+Removes the prefab flevaclip specified by the attachedName from the stage.
+
+#### Parameters
+- attachedName
+  - Type: `string`
+  - A label to identify the attached prefab existing in the stage's heirarchy.
+
+#### Example
+```js
+_root.removePrefab("myAttachedPrefab");
+```
+
+<div align="right"><a href="#methods"><i>go to top</i></a></div>
+
+-----
+
+## Engine Methods
 
 ### `addScript(script)`
 Adds a copy of the specified script to the engine's heirarchy.
@@ -158,7 +321,7 @@ flevar.createScript("my_script", myFunction);
 
 Adding a script by its label:
 ```js
-/* within engine's onload */
+/* Within engine's onload */
 
 // add script to engine from library with label "my_script"
 flevar.addScript("my_script");
@@ -166,7 +329,7 @@ flevar.addScript("my_script");
 
 Adding a script by its reference:
 ```js
-/* within engine's onload */
+/* Within engine's onload */
 
 // create a reference of the script
 const myScript = flevar.getScript("my_script");
@@ -176,7 +339,7 @@ flevar.addScript(myScript);
 
 Adding a script using a function:
 ```js
-/* within engine's onload */
+/* Within engine's onload */
 
 // add script to engine from function created earlier
 flevar.addScript(myFunction);
@@ -200,7 +363,7 @@ Modifies the engine's state by creating or replacing the attribute specified.
 #### Example
 Assuming the state was previously set, and already has attributes:
 ```js
-/* within engine's onload */
+/* Within engine's onload */
 
 // output the attributes of state
 flevar.trace(flevar.state);
@@ -210,7 +373,7 @@ flevar.trace(flevar.state);
 
 Modifying the state to change already existing attribute `baz`:
 ```js
-/* within engine's onload */
+/* Within engine's onload */
 
 // modify `baz` attribute
 flevar.changeState("baz", 8);
@@ -223,7 +386,7 @@ flevar.trace(flevar.state);
 
 Modifying the state to create new attribute `hue`:
 ```js
-/* within engine's onload */
+/* Within engine's onload */
 
 // create `hue` attribute
 flevar.changeState("hue", "#e44d26");
@@ -248,14 +411,10 @@ Create a sprite and add it to engine's library.
   - Type: `object`
   - Extra options to assist in sprite creation.
   - Values:
-    - `_width`:
-      - Type: `number`
-      - Default: `100`
-      - The width to be used for the sprite.
-    - `_height`:
-      - Type: `number`
-      - Default: `100`
-      - The height to be used for the sprite.
+    Property | Description | Type | Default
+    --: | --- | --- | ---
+    **_height** | The height to be used for the sprite. | `number` | `100`
+    **_width** | The width to be used for the sprite. | `number` | `100`
 - definition
   - Types: `Script` | `function` | `Graphic` | `Painting` | `Sprite` | `string`
     - `Script`: A reference to an existing script in the engine's library.
@@ -276,7 +435,7 @@ Create a sprite and add it to engine's library.
 #### Example
 Create a sprite using function:
 ```js
-/* within engine's onload */
+/* Within engine's onload */
 
 // create sprite
 flevar.createSprite("my_sprite", function(ctx, {_x, _y, _width, _height}) {
@@ -304,7 +463,7 @@ flevar.createScript("black_box_sprite_definition", function(ctx, {_x, _y, _width
 
 Create sprite using Script:
 ```js
-/* within engine's onload */
+/* Within engine's onload */
 
 // create sprite
 flevar.createSprite("my_sprite", flevar.getScript("black_box_sprite_definition"));
@@ -317,7 +476,7 @@ flevar.createGraphic("my_graphic");
 
 Create sprite using Graphic:
 ```js
-/* within engine's onload */
+/* Within engine's onload */
 
 // create sprite
 flevar.createSprite("my_sprite", flevar.getGraphic("my_graphic"));

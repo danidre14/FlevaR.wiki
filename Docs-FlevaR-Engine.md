@@ -43,14 +43,14 @@ Method | Description
 **pauseLoop()** | Pauses existing loop with the specified id.
 **playLoop()** | Resumes existing loop with the specified id.
 **resetScene()** | Requests scene reload. Reloads the active scene.
-**setState()** | Merges the prefab's current state with the object specified or evaluated from any functions specified.
+**[setState()](#setstatestate)** | Merges the prefab's current state with the object specified or evaluated from any functions specified.
 **sleep()** | Halts the runtime for the amount of seconds specified.
 **start()** | Starts the application runtime with the fps specified.
 **stop()** | Stops the application runtime.
 **[trace()](#tracevalue)** | Display a value in the output panel.
 **useLoader()** | Loads all flobtives and assets specified before engine starts.
 **useScene()** | Requests scene change. Unloads active scene and loads specified scene. <br /> Ignored if specified scene is active scene.
-**useState()** | Overwrites the prefab's current state with the object specified or evaluated from any functions specified.
+**[useState()](#usestatestate)** | Overwrites the prefab's current state with the object specified or evaluated from any functions specified.
 **utils()** | Utility functions.
 
 ## Properties
@@ -145,7 +145,7 @@ Adds a copy of the specified script to the engine's heirarchy.
 #### Example
 Assuming the script is originally created:
 ```js
-/* Within flevar's onload */
+/* Within engine's onload */
 
 // create function to turn into script
 const myFunction = function() {
@@ -326,6 +326,116 @@ flevar.createSprite("my_sprite", flevar.getGraphic("my_graphic"));
 <div align="right"><a href="#method-summary"><i>go to top</i></a></div>
 
 -----
+
+### `setState(state)`
+Merges the engine's current state with the object specified or evaluated from any functions specified. Triggers a re-appearance.
+
+#### Parameters
+- state
+  - Types: `object` | `function` | `Script`
+    - `object`: The new state object by which to merge.
+    - `function`: The new state function which is evaluated, and the returned object merged.
+    - `Script`: The script reference which is evaluated, and the returned object merged.
+
+#### Notes
+- FlevaR's setState works similar to React's setState:
+  - `object`s passed are merged with the state object.
+  - `function`s or `Script`s passed are evaluated with a copy of the flobtive's state passed as its first parameter. The returned object is then merged with the state object.
+- A re-appearance is only triggered when the values of state have changed. i.e. If setState passes values that all already exist in the flobtive's state, no re-appearance is triggered.
+
+#### Example
+Assuming `const trace = flevar.trace;`, and `const utils = flevar.utils;`.
+
+Using `setState` with an `object`:
+```js
+/* Within engine's onload */
+
+// trace the state value
+trace(flevar.state);
+
+// > { }
+
+// modify the state
+flevar.setState({ name: "Bob", currency: 200 });
+
+// trace the state value
+trace(flevar.state);
+
+// > { name: "Bob", currency: 200 }
+```
+
+Assuming engine's state is as modified above.
+
+Using `setState` with a `function`:
+```js
+/* Within engine's onload */
+
+// trace the state value
+trace(flevar.state);
+
+// > { name: "Bob", currency: 200 }
+
+// modify the state
+flevar.setState(function(stateCopy) {
+  // create a new state object intended to modify engine's state
+  const newState = { color: "red", number: 24 };
+
+  // loop through existing state attributes, using the copy of engine's state, so as to not alter it mistakenly
+  for(const attributeName of Object.keys(stateCopy)) {
+    // check if attribute is a number
+    if(utils.isNumber(stateCopy[attributeName])) {
+      // double the number value in the newState object
+      newState[attributeName] = stateCopy[attributeName] * 2;
+    }
+  }
+
+  // trace the newState value
+  trace(newState);
+
+  // > { color: "red", number: 24, currency: 400 }
+
+  // return the newState object to be merged with the engine's state
+  return newState;
+});
+
+// trace the state value
+trace(flevar.state);
+
+// > { name: "Bob", currency: 400, color: "red", number: 24 }
+```
+
+Assuming a script has been created:
+```js
+/* Within engine's onload */
+
+flevar.createScript("stateFunc", function(stateCopy) {
+  return { message: "Hello World!" };
+});
+```
+
+Using `setState` with `Script` reference:
+```js
+/* Within engine's onload */
+
+// trace the state value
+trace(flevar.state);
+
+// > { }
+
+// modify the state
+flevar.setState(flevar.getScript("stateFunc"));
+
+// trace the state value
+trace(flevar.state);
+
+// > { message: "Hello World!" }
+```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
+
 ### `trace(value)`
 Display a value in the output panel.
 
@@ -355,6 +465,114 @@ trace(_root.myflevaclip._x);
 trace("hello" + " there");
 
 // > "hello there"
+```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
+### `useState(state)`
+Overwrites the engine's current state with the object specified or evaluated from any functions specified. Triggers a re-appearance.
+
+#### Parameters
+- state
+  - Types: `object` | `function` | `Script`
+    - `object`: The new state object by which to use.
+    - `function`: The new state function which is evaluated, and the returned object used.
+    - `Script`: The script reference which is evaluated, and the returned object used.
+
+#### Notes
+- FlevaR's useState works similar to React's useState:
+  - `object`s passed are used as the new state object.
+  - `function`s or `Script`s passed are evaluated with a copy of the flobtive's state passed as its first parameter. The returned object is then used as the new the state object.
+- A re-appearance is always triggered with useState, since even if the overwritten object has the same attributes and values, the object is new.
+
+#### Example
+Assuming `const trace = flevar.trace;`, and `const utils = flevar.utils;`.
+
+Using `useState` with an `object`:
+```js
+/* Within engine's onload */
+
+// trace the state value
+trace(flevar.state);
+
+// > { }
+
+// modify the state
+flevar.useState({ name: "Bob", currency: 200 });
+
+// trace the state value
+trace(flevar.state);
+
+// > { name: "Bob", currency: 200 }
+```
+
+Assuming engine's state is as modified above.
+
+Using `useState` with a `function`:
+```js
+/* Within engine's onload */
+
+// trace the state value
+trace(flevar.state);
+
+// > { name: "Bob", currency: 200 }
+
+// modify the state
+flevar.useState(function(stateCopy) {
+  // create a new state object intended to modify engine's state
+  const newState = { color: "red", number: 24 };
+
+  // loop through existing state attributes, using the copy of engine's state, so as to not alter it mistakenly
+  for(const attributeName of Object.keys(stateCopy)) {
+    // check if attribute is a number
+    if(utils.isNumber(stateCopy[attributeName])) {
+      // double the number value in the newState object
+      newState[attributeName] = stateCopy[attributeName] * 2;
+    }
+  }
+
+  // trace the newState value
+  trace(newState);
+
+  // > { color: "red", number: 24, currency: 400 }
+
+  // return the newState object to be used as the new engine's state
+  return newState;
+});
+
+// trace the state value
+trace(flevar.state);
+
+// > { color: "red", number: 24, currency: 400 }
+```
+
+Assuming a script has been created:
+```js
+/* Within engine's onload */
+
+flevar.createScript("stateFunc", function(stateCopy) {
+  return { message: "Hello World!" };
+});
+```
+
+Using `useState` with `Script` reference:
+```js
+/* Within engine's onload */
+
+// trace the state value
+trace(flevar.state);
+
+// > { }
+
+// modify the state
+flevar.useState(flevar.getScript("stateFunc"));
+
+// trace the state value
+trace(flevar.state);
+
+// > { message: "Hello World!" }
 ```
 
 <div align="right"><a href="#method-summary"><i>go to top</i></a></div>

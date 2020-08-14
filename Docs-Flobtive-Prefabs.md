@@ -33,9 +33,9 @@ Method | Description
 **localRelativeToGlobal()** | Converts the point object from the prefab's local coordinates and rotation to the stage's global coordinates.
 **localToGlobal()** | Converts the point object from the prefab's local coordinates to the stage's global coordinates.
 **setAppearance()** | Sets the appearance function of the prefab, modifiable by state.
-**setState()** | Merges the prefab's current state with the object specified or evaluated from any functions specified. <br/> Triggers a re-appearance.
-**swapDepths()** | Swaps the stacking / depth level of this prefab with the number specified.
-**useState()** | Overwrites the prefab's current state with the object specified or evaluated from any functions specified. <br/> Triggers a re-appearance.
+**[setState()](#setstatestate)** | Merges the prefab's current state with the object specified or evaluated from any functions specified. <br/> Triggers a re-appearance.
+**[swapDepths()](#swapdepthsdepth)** | Swaps the stacking / depth level of this prefab with the number specified.
+**[useState()](#usestatestate)** | Overwrites the prefab's current state with the object specified or evaluated from any functions specified. <br/> Triggers a re-appearance.
 
 ## Methods
 
@@ -53,7 +53,7 @@ Adds a copy of the specified script to the prefab's heirarchy.
 #### Example
 Assuming the script is originally created:
 ```js
-/* Within flevar's onload */
+/* Within engine's onload */
 
 // create function to turn into script
 const myFunction = function() {
@@ -66,7 +66,7 @@ flevar.createScript("my_script", myFunction);
 
 Adding a script by its label:
 ```js
-/* within prefab's onload */
+/* Within prefab's onload */
 
 // add script to prefab from library with label "my_script"
 prefab.addScript("my_script");
@@ -74,7 +74,7 @@ prefab.addScript("my_script");
 
 Adding a script by its reference:
 ```js
-/* within prefab's onload */
+/* Within prefab's onload */
 
 // create a reference of the script
 const myScript = flevar.getScript("my_script");
@@ -84,7 +84,7 @@ prefab.addScript(myScript);
 
 Adding a script using a function:
 ```js
-/* within prefab's onload */
+/* Within prefab's onload */
 
 // add script to prefab from function created earlier
 prefab.addScript(myFunction);
@@ -108,7 +108,7 @@ Modifies the prefab's state by creating or replacing the attribute specified. Tr
 #### Example
 Assuming the state was previously set, and already has attributes:
 ```js
-/* within prefab's onload */
+/* Within prefab's onload */
 
 // trace the attributes of state
 flevar.trace(prefab.state);
@@ -118,7 +118,7 @@ flevar.trace(prefab.state);
 
 Modifying the state to change already existing attribute `baz`:
 ```js
-/* within prefab's onload */
+/* Within prefab's onload */
 
 // modify `baz` attribute
 prefab.changeState("baz", 8);
@@ -131,7 +131,7 @@ flevar.trace(prefab.state);
 
 Modifying the state to create new attribute `hue`:
 ```js
-/* within prefab's onload */
+/* Within prefab's onload */
 
 // create `hue` attribute
 prefab.changeState("hue", "#e44d26");
@@ -209,7 +209,7 @@ Evaluates the prefab to see if it overlaps or intersects with the hit area that 
 - `hitTest(target)`
 - `hitTest(x, y, shapeFlag)`
 
-### Parameters
+#### Parameters
 - x
   - Type: `number`
   - The horizontal coordinate of the point to test.
@@ -239,7 +239,7 @@ Assuming `const _root = flevar._root;`, 2 prefabs exist with `instanceName: "fle
 
 To see if both prefabs' bounding boxes collide:
 ```js
-/* within flevaclip1's added script */
+/* Within flevaclip1's added script */
 
 // either evaluate collision by reference
 if(prefab.hitTest(_root.flevaclip2)) {
@@ -255,7 +255,7 @@ if(prefab.hitTest("flevaclip2")) {
 
 To test if mouse is over a prefab's bounding box:
 ```js
-/* within either prefab's added script */
+/* Within either prefab's added script */
 
 // evaluate mouse points collision
 if(prefab.hitTest(_root._xmouse, _root._ymouse)) {
@@ -265,7 +265,7 @@ if(prefab.hitTest(_root._xmouse, _root._ymouse)) {
 
 To test if mouse is over a prefab's rotated box:
 ```js
-/* within either prefab's added script */
+/* Within either prefab's added script */
 
 // evaluate mouse points collision
 if(prefab.hitTest(_root._xmouse, _root._ymouse, true)) {
@@ -277,4 +277,238 @@ if(prefab.hitTest(_root._xmouse, _root._ymouse, true)) {
 
 -----
 
-\**(Working Draft)*
+### `setState(state)`
+Merges the prefab's current state with the object specified or evaluated from any functions specified. Triggers a re-appearance.
+
+#### Parameters
+- state
+  - Types: `object` | `function` | `Script`
+    - `object`: The new state object by which to merge.
+    - `function`: The new state function which is evaluated, and the returned object merged.
+    - `Script`: The script reference which is evaluated, and the returned object merged.
+
+#### Notes
+- FlevaR's setState works similar to React's setState:
+  - `object`s passed are merged with the state object.
+  - `function`s or `Script`s passed are evaluated with a copy of the flobtive's state passed as its first parameter. The returned object is then merged with the state object.
+- A re-appearance is only triggered when the values of state have changed. i.e. If setState passes values that all already exist in the flobtive's state, no re-appearance is triggered.
+
+#### Example
+Assuming `const trace = flevar.trace;`, and `const utils = flevar.utils;`.
+
+Using `setState` with an `object`:
+```js
+/* Within prefab's onload */
+
+// trace the state value
+trace(prefab.state);
+
+// > { }
+
+// modify the state
+prefab.setState({ name: "Bob", currency: 200 });
+
+// trace the state value
+trace(prefab.state);
+
+// > { name: "Bob", currency: 200 }
+```
+
+Assuming prefab's state is as modified above.
+
+Using `setState` with a `function`:
+```js
+/* Within prefab's onload */
+
+// trace the state value
+trace(prefab.state);
+
+// > { name: "Bob", currency: 200 }
+
+// modify the state
+prefab.setState(function(stateCopy) {
+  // create a new state object intended to modify prefab's state
+  const newState = { color: "red", number: 24 };
+
+  // loop through existing state attributes, using the copy of prefab's state, so as to not alter it mistakenly
+  for(const attributeName of Object.keys(stateCopy)) {
+    // check if attribute is a number
+    if(utils.isNumber(stateCopy[attributeName])) {
+      // double the number value in the newState object
+      newState[attributeName] = stateCopy[attributeName] * 2;
+    }
+  }
+
+  // trace the newState value
+  trace(newState);
+
+  // > { color: "red", number: 24, currency: 400 }
+
+  // return the newState object to be merged with the prefab's state
+  return newState;
+});
+
+// trace the state value
+trace(prefab.state);
+
+// > { name: "Bob", currency: 400, color: "red", number: 24 }
+```
+
+Assuming a script has been created:
+```js
+/* Within engine's onload */
+
+flevar.createScript("stateFunc", function(stateCopy) {
+  return { message: "Hello World!" };
+});
+```
+
+Using `setState` with `Script` reference:
+```js
+/* Within prefab's onload */
+
+// trace the state value
+trace(prefab.state);
+
+// > { }
+
+// modify the state
+prefab.setState(flevar.getScript("stateFunc"));
+
+// trace the state value
+trace(prefab.state);
+
+// > { message: "Hello World!" }
+```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
+
+### `swapDepths(depth)`
+Swaps the stacking / depth level of this prefab with the number specified.
+
+#### Parameters
+- depth
+  - Type: `number`
+  - The depth number to swap to.
+
+#### Notes
+- FlevaClips with higher depth values appear above those with lower values.
+- FlevaClips with the same depth value appear by the order which they were added. i.e. FlevaClips added first would be below clips added after, if they share the same depth value.
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
+### `useState(state)`
+Overwrites the prefab's current state with the object specified or evaluated from any functions specified. Triggers a re-appearance.
+
+#### Parameters
+- state
+  - Types: `object` | `function` | `Script`
+    - `object`: The new state object by which to use.
+    - `function`: The new state function which is evaluated, and the returned object used.
+    - `Script`: The script reference which is evaluated, and the returned object used.
+
+#### Notes
+- FlevaR's useState works similar to React's useState:
+  - `object`s passed are used as the new state object.
+  - `function`s or `Script`s passed are evaluated with a copy of the flobtive's state passed as its first parameter. The returned object is then used as the new the state object.
+- A re-appearance is always triggered with useState, since even if the overwritten object has the same attributes and values, the object is new.
+
+#### Example
+Assuming `const trace = flevar.trace;`, and `const utils = flevar.utils;`.
+
+Using `useState` with an `object`:
+```js
+/* Within prefab's onload */
+
+// trace the state value
+trace(prefab.state);
+
+// > { }
+
+// modify the state
+prefab.useState({ name: "Bob", currency: 200 });
+
+// trace the state value
+trace(prefab.state);
+
+// > { name: "Bob", currency: 200 }
+```
+
+Assuming prefab's state is as modified above.
+
+Using `useState` with a `function`:
+```js
+/* Within prefab's onload */
+
+// trace the state value
+trace(prefab.state);
+
+// > { name: "Bob", currency: 200 }
+
+// modify the state
+prefab.useState(function(stateCopy) {
+  // create a new state object intended to modify prefab's state
+  const newState = { color: "red", number: 24 };
+
+  // loop through existing state attributes, using the copy of prefab's state, so as to not alter it mistakenly
+  for(const attributeName of Object.keys(stateCopy)) {
+    // check if attribute is a number
+    if(utils.isNumber(stateCopy[attributeName])) {
+      // double the number value in the newState object
+      newState[attributeName] = stateCopy[attributeName] * 2;
+    }
+  }
+
+  // trace the newState value
+  trace(newState);
+
+  // > { color: "red", number: 24, currency: 400 }
+
+  // return the newState object to be used as the new prefab's state
+  return newState;
+});
+
+// trace the state value
+trace(prefab.state);
+
+// > { color: "red", number: 24, currency: 400 }
+```
+
+Assuming a script has been created:
+```js
+/* Within engine's onload */
+
+flevar.createScript("stateFunc", function(stateCopy) {
+  return { message: "Hello World!" };
+});
+```
+
+Using `useState` with `Script` reference:
+```js
+/* Within prefab's onload */
+
+// trace the state value
+trace(prefab.state);
+
+// > { }
+
+// modify the state
+prefab.useState(flevar.getScript("stateFunc"));
+
+// trace the state value
+trace(prefab.state);
+
+// > { message: "Hello World!" }
+```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
+
+# \**(Working Draft)*

@@ -17,8 +17,8 @@ Method | Description
 **addTextField** | Adds a copy of the textfield flevaclip specified to the scene's heirarchy.
 **[changeState()](#changestatekey-value)** | Modifies the scene's state by creating or replacing the attribute specified. <br/> Triggers a re-appearance.
 **setAppearance()** | Sets the appearance function of the scene, modifiable by state.
-**setState()** | Merges the scene's current state with the object specified or evaluated from any functions specified. <br/> Triggers a re-appearance.
-**useState()** | Overwrites the scene's current state with the object specified or evaluated from any functions specified. <br/> Triggers a re-appearance.
+**[setState()](#setstatestate)** | Merges the scene's current state with the object specified or evaluated from any functions specified. <br/> Triggers a re-appearance.
+**[useState()](#usestatestate)** | Overwrites the scene's current state with the object specified or evaluated from any functions specified. <br/> Triggers a re-appearance.
 
 ## Methods
 
@@ -36,7 +36,7 @@ Adds a copy of the specified script to the scene's heirarchy.
 #### Example
 Assuming the script is originally created:
 ```js
-/* Within flevar's onload */
+/* Within engine's onload */
 
 // create function to turn into script
 const myFunction = function() {
@@ -130,4 +130,220 @@ flevar.trace(scene.state);
 
 -----
 
-\**(Working Draft)*
+### `setState(state)`
+Merges the scene's current state with the object specified or evaluated from any functions specified. Triggers a re-appearance.
+
+#### Parameters
+- state
+  - Types: `object` | `function` | `Script`
+    - `object`: The new state object by which to merge.
+    - `function`: The new state function which is evaluated, and the returned object merged.
+    - `Script`: The script reference which is evaluated, and the returned object merged.
+
+#### Notes
+- FlevaR's setState works similar to React's setState:
+  - `object`s passed are merged with the state object.
+  - `function`s or `Script`s passed are evaluated with a copy of the flobtive's state passed as its first parameter. The returned object is then merged with the state object.
+- A re-appearance is only triggered when the values of state have changed. i.e. If setState passes values that all already exist in the flobtive's state, no re-appearance is triggered.
+
+#### Example
+Assuming `const trace = flevar.trace;`, and `const utils = flevar.utils;`.
+
+Using `setState` with an `object`:
+```js
+/* Within scene's onload */
+
+// trace the state value
+trace(scene.state);
+
+// > { }
+
+// modify the state
+scene.setState({ name: "Bob", currency: 200 });
+
+// trace the state value
+trace(scene.state);
+
+// > { name: "Bob", currency: 200 }
+```
+
+Assuming scene's state is as modified above.
+
+Using `setState` with a `function`:
+```js
+/* Within scene's onload */
+
+// trace the state value
+trace(scene.state);
+
+// > { name: "Bob", currency: 200 }
+
+// modify the state
+scene.setState(function(stateCopy) {
+  // create a new state object intended to modify scene's state
+  const newState = { color: "red", number: 24 };
+
+  // loop through existing state attributes, using the copy of scene's state, so as to not alter it mistakenly
+  for(const attributeName of Object.keys(stateCopy)) {
+    // check if attribute is a number
+    if(utils.isNumber(stateCopy[attributeName])) {
+      // double the number value in the newState object
+      newState[attributeName] = stateCopy[attributeName] * 2;
+    }
+  }
+
+  // trace the newState value
+  trace(newState);
+
+  // > { color: "red", number: 24, currency: 400 }
+
+  // return the newState object to be merged with the scene's state
+  return newState;
+});
+
+// trace the state value
+trace(scene.state);
+
+// > { name: "Bob", currency: 400, color: "red", number: 24 }
+```
+
+Assuming a script has been created:
+```js
+/* Within engine's onload */
+
+flevar.createScript("stateFunc", function(stateCopy) {
+  return { message: "Hello World!" };
+});
+```
+
+Using `setState` with `Script` reference:
+```js
+/* Within scene's onload */
+
+// trace the state value
+trace(scene.state);
+
+// > { }
+
+// modify the state
+scene.setState(flevar.getScript("stateFunc"));
+
+// trace the state value
+trace(scene.state);
+
+// > { message: "Hello World!" }
+```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
+### `useState(state)`
+Overwrites the scene's current state with the object specified or evaluated from any functions specified. Triggers a re-appearance.
+
+#### Parameters
+- state
+  - Types: `object` | `function` | `Script`
+    - `object`: The new state object by which to use.
+    - `function`: The new state function which is evaluated, and the returned object used.
+    - `Script`: The script reference which is evaluated, and the returned object used.
+
+#### Notes
+- FlevaR's useState works similar to React's useState:
+  - `object`s passed are used as the new state object.
+  - `function`s or `Script`s passed are evaluated with a copy of the flobtive's state passed as its first parameter. The returned object is then used as the new the state object.
+- A re-appearance is always triggered with useState, since even if the overwritten object has the same attributes and values, the object is new.
+
+#### Example
+Assuming `const trace = flevar.trace;`, and `const utils = flevar.utils;`.
+
+Using `useState` with an `object`:
+```js
+/* Within scene's onload */
+
+// trace the state value
+trace(scene.state);
+
+// > { }
+
+// modify the state
+scene.useState({ name: "Bob", currency: 200 });
+
+// trace the state value
+trace(scene.state);
+
+// > { name: "Bob", currency: 200 }
+```
+
+Assuming scene's state is as modified above.
+
+Using `useState` with a `function`:
+```js
+/* Within scene's onload */
+
+// trace the state value
+trace(scene.state);
+
+// > { name: "Bob", currency: 200 }
+
+// modify the state
+scene.useState(function(stateCopy) {
+  // create a new state object intended to modify scene's state
+  const newState = { color: "red", number: 24 };
+
+  // loop through existing state attributes, using the copy of scene's state, so as to not alter it mistakenly
+  for(const attributeName of Object.keys(stateCopy)) {
+    // check if attribute is a number
+    if(utils.isNumber(stateCopy[attributeName])) {
+      // double the number value in the newState object
+      newState[attributeName] = stateCopy[attributeName] * 2;
+    }
+  }
+
+  // trace the newState value
+  trace(newState);
+
+  // > { color: "red", number: 24, currency: 400 }
+
+  // return the newState object to be used as the new scene's state
+  return newState;
+});
+
+// trace the state value
+trace(scene.state);
+
+// > { color: "red", number: 24, currency: 400 }
+```
+
+Assuming a script has been created:
+```js
+/* Within engine's onload */
+
+flevar.createScript("stateFunc", function(stateCopy) {
+  return { message: "Hello World!" };
+});
+```
+
+Using `useState` with `Script` reference:
+```js
+/* Within scene's onload */
+
+// trace the state value
+trace(scene.state);
+
+// > { }
+
+// modify the state
+scene.useState(flevar.getScript("stateFunc"));
+
+// trace the state value
+trace(scene.state);
+
+// > { message: "Hello World!" }
+```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
+# \**(Working Draft)*

@@ -16,7 +16,7 @@ Method | Description
 **[addScript()](#addscriptscript)** | Adds a copy of the script specified to the scene's heirarchy.
 **addTextField** | Adds a copy of the textfield flevaclip specified to the scene's heirarchy.
 **[changeState()](#changestatekey-value)** | Modifies the scene's state by creating or replacing the attribute specified. <br/> Triggers a re-appearance.
-**setAppearance()** | Sets the appearance function of the scene, modifiable by state.
+**[setAppearance()](#setappearanceappearance)** | Sets the appearance function of the scene, modifiable by state.
 **[setState()](#setstatestate)** | Merges the scene's current state with the object specified or evaluated from any functions specified. <br/> Triggers a re-appearance.
 **[useState()](#usestatestate)** | Overwrites the scene's current state with the object specified or evaluated from any functions specified. <br/> Triggers a re-appearance.
 
@@ -266,6 +266,73 @@ flevar.trace(scene.state);
 
 // > { baz: 8, foo: "bar", hue: "#e44d26", plank: "Descendant of tree" }
 ```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
+### `setAppearance(appearance)`
+Sets the appearance / visuals of the scene, modifiable by state.
+
+#### Parameters
+- appearance
+  - Types: `function` | `Script`
+    - `function`: The appearance function invoked every time state changes.
+    - `Script`: The script reference, invoked every time state changes.
+
+#### Notes
+- The appearance scription is called every time state changes, and a re-appearance is triggered.
+- The appearance scription passes an appearance object (usually referred to in `setAppearance` examples as `app`), which holds 4 methods and 1 property:
+  - Properties:
+    Property | Description | Type
+    --: | --- | ---
+    **state** | A copy of the scene's state, at that point of re-appearance trigger. | `object`
+  - Methods:
+    Method | Description | Usage
+    --: | --- | ---
+    **useGraphic** | Use the speficied graphic. | Accepts a label to identify an existing graphic with that same name.
+    **usePainting** | Use the speficied painting. | Accepts a label to identify an existing painting with that same name.
+    **useSprite** | Use the speficied sprite. | Accepts a label to identify an existing sprite with that same name.
+    **useSpriteSheet** | Use the speficied spritesheet. | Accepts a label to identify an existing spritesheet with that same name.
+- All methods accept a `string` as the label to identify that appearance type, existing in the engine's library.
+- `usePainting` also accepts a custom [scription](Docs-Conventions#scription) instead of a label of an existing painting.
+
+#### Example
+Assuming a default sprite has been created:
+```js
+/* Within engine's onload */
+
+flevar.createSprite("default");
+```
+
+Use sprite on scene:
+```js
+/* Within scene's onload */
+
+scene.setAppearance(function(app) {
+  // set the scene's appearance to that default sprite
+  app.useSprite("default");
+});
+```
+
+Assuming 3 graphics exist (`"dayBackground"`, `"middayBackground"` and `"nightBackground"`).
+
+Choose a certain graphic based on an attribute in state:
+```js
+/* Within scene's onload */
+
+scene.setAppearance(function(app) {
+  const state = app.state;
+  if(state.time === "lunchTime") {
+    useGraphic("middayBackground");
+  } else if(state.time === "nightTime") {
+    useGraphic("nightBackground");
+  } else { // assumes otherwise, it's dayTime
+    useGraphic("dayBackground");
+  }
+});
+```
+> Note: The assumption is that, somewhere in the scene's script, they do `setState({ time: "lunchTime" })` as intended, to trigger the re-appearance, and give the effect that the scene's background reflects that specific time of day in the application.
 
 <div align="right"><a href="#method-summary"><i>go to top</i></a></div>
 

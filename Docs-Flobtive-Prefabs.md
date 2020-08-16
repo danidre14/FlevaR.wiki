@@ -31,7 +31,7 @@ Method | Description
 **[globalToLocal()](#globaltolocalpoint-relative)** | Converts the point object from the stage's global coordinates to the prefab's local coordinates.
 **[hitTest()](#hittest)** | Evaluates the prefab to see if a point is in a flevaclip or if two flevaclips intersect.
 **[localToGlobal()](#localtoglobalpoint-relative)** | Converts the point object from the prefab's local coordinates to the stage's global coordinates.
-**setAppearance()** | Sets the appearance function of the prefab, modifiable by state.
+**[setAppearance()](#setappearanceappearance)** | Sets the appearance / visuals of the prefab, modifiable by state.
 **[setState()](#setstatestate)** | Merges the prefab's current state with the object specified or evaluated from any functions specified. <br/> Triggers a re-appearance.
 **[swapDepths()](#swapdepthsdepth)** | Swaps the stacking / depth level of this prefab with the number specified.
 **[useState()](#usestatestate)** | Overwrites the prefab's current state with the object specified or evaluated from any functions specified. <br/> Triggers a re-appearance.
@@ -329,6 +329,73 @@ flevar.trace(myPoint);
 > Note: The above example may yield `{ x: 20, y: 50.00000000000001 }` <br /> JavaScript's rounding behavior means that either coordinate could still be a float, and should be expected as such. <br /> You can convert them to integers using `Math.round()`, `Math.ceil()`, or `Math.floor()` as needed.
 
 The local point `(-50, 80)` is rotated relatively from the prefab's `_rotation`, then mapped relative to the stage, becoming the global point `(20, 50)`.
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
+### `setAppearance(appearance)`
+Sets the appearance / visuals of the prefab, modifiable by state.
+
+#### Parameters
+- appearance
+  - Types: `function` | `Script`
+    - `function`: The appearance function invoked every time state changes.
+    - `Script`: The script reference, invoked every time state changes.
+
+#### Notes
+- The appearance scription is called every time state changes, and a re-appearance is triggered.
+- The appearance scription passes an appearance object (usually referred to in `setAppearance` examples as `app`), which holds 4 methods and 1 property:
+  - Properties:
+    Property | Description | Type
+    --: | --- | ---
+    **state** | A copy of the prefab's state, at that point of re-appearance trigger. | `object`
+  - Methods:
+    Method | Description | Usage
+    --: | --- | ---
+    **useGraphic** | Use the speficied graphic. | Accepts a label to identify an existing graphic with that same name.
+    **usePainting** | Use the speficied painting. | Accepts a label to identify an existing painting with that same name.
+    **useSprite** | Use the speficied sprite. | Accepts a label to identify an existing sprite with that same name.
+    **useSpriteSheet** | Use the speficied spritesheet. | Accepts a label to identify an existing spritesheet with that same name.
+- All methods accept a `string` as the label to identify that appearance type, existing in the engine's library.
+- `usePainting` also accepts a custom [scription](Docs-Conventions#scription) instead of a label of an existing painting.
+
+#### Example
+Assuming a default sprite has been created:
+```js
+/* Within engine's onload */
+
+flevar.createSprite("default");
+```
+
+Use sprite on prefab:
+```js
+/* Within prefab's onload */
+
+prefab.setAppearance(function(app) {
+  // set the prefab's appearance to that default sprite
+  app.useSprite("default");
+});
+```
+
+Assuming 3 graphics exist (`"facingFront"`, `"facingLeft"` and `"facingRight"`).
+
+Choose a certain graphic based on an attribute in state:
+```js
+/* Within prefab's onload */
+
+prefab.setAppearance(function(app) {
+  const state = app.state;
+  if(state.dir === "left") {
+    useGraphic("facingLeft");
+  } else if(state.dir === "right") {
+    useGraphic("facingRight");
+  } else { // assumes otherwise, it's facing forwards
+    useGraphic("facingFront");
+  }
+});
+```
+> Note: The assumption is that, somewhere in the prefab's script, they do `setState({ dir: "left" })` as intended, to trigger the re-appearance, and give the effect that the prefab is facing that direction.
 
 <div align="right"><a href="#method-summary"><i>go to top</i></a></div>
 

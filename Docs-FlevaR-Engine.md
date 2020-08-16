@@ -1,5 +1,16 @@
 # Flevar Engine
 
+## Config Props
+Prop | Description | Type | Default
+--: | --- | --- | ---
+**fps** | The application's fps. | `number` | `30`
+**height** | The vertical dimension of the application, in pixels | `number` | `500`
+**name** | The application's name. | `string` | `"flevar_application"`
+**useEditor** | A value that indicates whether or not to use a helper tool that assists in app testing, such as showing bounds. | `boolean` | `false`
+**useLoader** | A value that indicates whether the assets are preloaded or not. | `boolean` | `true`
+**useFlevaScript** | A value that indicates whether the application is run with JavaScript (`false`), or FlevaScript (`true`). | `boolean` | `false`
+**width** | The horizontal dimension of the application, in pixels | `number` | `600`
+
 ## Property Summary
 
 Property | Description | Details
@@ -20,7 +31,7 @@ Method | Description
 **[addScript()](#addscriptscript)** | Adds a copy of the script specified to the engine's heirarchy.
 **[changeState()](#changestatekey-value)** | Modifies the engine's state by creating or replacing the attribute specified.
 **createGraphic()** | Create a graphic and add it to engine's library.
-**createLoop()** | Creates a loop that executes a specified function or evaluates an expression multiple times, at set time intervals specified in milliseconds.
+**[createLoop()](#createloop)** | Creates a loop that executes a specified scription or evaluates an expression multiple times, at set time intervals specified in milliseconds.
 **createPainting()** | Create a painting and add it to engine's library.
 **createPrefab()** | Create a prefab and add it to engine's library.
 **createScene()** | Create a scene and add it to engine's library.
@@ -29,9 +40,9 @@ Method | Description
 **[createSprite()](#createspritename-props-definition)** | Create a sprite and add it to engine's library.
 **createSpriteSheet()** | Create a spritesheet and add it to engine's library.
 **createTextField()** | Create a graphic and add it to engine's library.
-**createTimeout()** | Calls a function or evaluates an expression after a specified number of milliseconds.
-**deleteLoop()** | Deletes existing loop with the speficied id.
-**deleteTimeout()** | Prevents function in existing timeout from executing.
+**[createTimeout()](#createtimeoutscription-milliseconds-args)** | Calls a scription or evaluates an expression after a specified number of milliseconds.
+**[deleteLoop()](#deleteloopid)** | Deletes existing loop with the speficied id.
+**[deleteTimeout()](#deletetimeoutid)** | Prevents scription in existing timeout from executing.
 **getGraphic()** | Get signature of the graphic specified.
 **getPainting()** | Get signature of the painting specified.
 **getRawGraphic()** | Gets raw visual of a graphic with the specified name, if it has been loaded. <br /> *Useful when drawing images in paintings.*
@@ -45,10 +56,7 @@ Method | Description
 **resetScene()** | Requests scene reload. Reloads the active scene.
 **[setState()](#setstatestate)** | Merges the prefab's current state with the object specified or evaluated from any functions specified.
 **sleep()** | Halts the runtime for the amount of seconds specified.
-**start()** | Starts the application runtime with the fps specified.
-**stop()** | Stops the application runtime.
 **[trace()](#tracevalue)** | Display a value in the output panel.
-**useLoader()** | Loads all flobtives and assets specified before engine starts.
 **useScene()** | Requests scene change. Unloads active scene and loads specified scene. <br /> Ignored if specified scene is active scene.
 **[useState()](#usestatestate)** | Overwrites the prefab's current state with the object specified or evaluated from any functions specified.
 **utils()** | Utility functions.
@@ -400,6 +408,86 @@ flevar.trace(flevar.state);
 <div align="right"><a href="#method-summary"><i>go to top</i></a></div>
 
 -----
+
+### `createLoop()`
+Creates a loop that executes a specified [scription](Docs-Conventions#scription) or evaluates an expression multiple times, at set time intervals specified in milliseconds.
+
+#### Usages
+- `createLoop(scription, milliseconds, ...args)`
+- `createLoop(scription, options, ...args)`
+
+#### Parameters
+- scription
+  - Types: `function` | `Script`
+    - `function`: The function to be executed every interval.
+    - `Script`: A reference to an existing script in the engine's library, to be executed every interval.
+- milliseconds
+  - Type: `number`
+  - The intervals (in milliseconds) on how often to execute the code. <br /> *If the value is less than 10, the value 10 is used.*
+  - Default: `1000`
+- options
+  - Type: `object`
+  - Additional loop options.
+  - Values:
+    Property | Description | Type | Default
+    --: | --- | --- | ---
+    **ms** | The intervals (in milliseconds) on how often to execute the code. <br /> *If the value is less than 10, the value 10 is used.* | `number` | `1000`
+    **loops** | The amount of times to execute the code. <br /> *If the value is 0, the loop runs until deleted.* | `number` | `0`
+    **startNow** | A value that indicates whether the loop starts immediately, or after the milliseconds declared. | `boolean` | `false`
+    **skipOlds** | A value that indicates whether the loops queue up if executed asynchronously, or if they are skipped | `boolean` | `false`
+- args
+  - Optional
+  - Additional parameters to pass to the scription.
+
+#### Returns
+- Type: `string`
+  - A string representing the `ID` value of the loop that is set. <br /> *Use this value with the [deleteLoop()](#deleteloopid) method to cancel the loop.*
+
+#### Example
+Assuming `const createLoop = flevar.createLoop;`
+
+Using a plain function:
+```js
+// create plain "Hello world!" function
+const myFunction = function() {
+  trace("Hello world!");
+}
+
+// call function every 3 seconds
+createLoop(myFunction, 3000);
+
+/* Output expected */
+// > "Hello world!"
+// > "Hello world!"
+// > "Hello world!"
+// > "Hello world!"
+// ...
+```
+
+Assuming Script exists within engine's library:
+```js
+flevar.createScript("myScript", function() {
+  trace("Hello world!");
+});
+```
+
+Using an existing Script:
+```js
+// call "Hello world!" script 5 times, every 2 seconds.
+createLoop(flevar.getScript("myScript"), { ms: 2000, loops: 5 });
+
+/* Output expected */
+// > "Hello world!"
+// > "Hello world!"
+// > "Hello world!"
+// > "Hello world!"
+// > "Hello world!"
+```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
 ### `createSprite(name, props, definition)`
 Create a sprite and add it to engine's library.
 
@@ -480,6 +568,97 @@ Create sprite using Graphic:
 
 // create sprite
 flevar.createSprite("my_sprite", flevar.getGraphic("my_graphic"));
+```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
+### `createTimeout(scription, milliseconds, ...args)`
+Calls a [scription](Docs-Conventions#scription) or evaluates an expression after a specified number of milliseconds.
+
+#### Parameters
+- scription
+  - Types: `function` | `Script`
+    - `function`: The function that will be executed.
+    - `Script`: A reference to an existing script that will be executed.
+- milliseconds
+  - Type: `number`
+  - The number of milliseconds to wait before executing the code. <br /> *If omitted, the value 0 is used.*
+  - Default: `0`
+- args
+  - Optional
+  - Additional parameters to pass to the scription.
+
+#### Returns
+- Type: `string`
+  - A string representing the `ID` value of the timer that is set. <br /> *Use this value with the [deleteTimeout()](#deletetimeoutid) method to cancel the timer.*
+
+#### Example
+Assuming `const createTimeout = flevar.createTimeout;`
+
+Using a plain function:
+```js
+// create plain "Hello world!" function
+const myFunction = function(a, b) {
+  trace(`${a} + ${b} = ${a + b}`);
+}
+
+// call function after 3 seconds
+createTimeout(myFunction, 3000, 20, 45);
+
+/* Output expected */
+// > "20 + 45 = 65"
+```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
+### `deleteLoop(id)`
+Deletes existing loop with the speficied id.
+
+#### Parameters
+- id
+  - Type: `string`
+  - The name of the loop returned by the [createLoop()](#createloop) method.
+
+#### Example
+Assuming `const deleteLoop = flevar.deleteLoop;` and a previous loop exists:
+```js
+const myLoop = flevar.createLoop(function() {
+  trace("Hello world");
+}, 3000);
+```
+
+Delete `myLoop`:
+```js
+deleteLoop(myLoop);
+```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
+### `deleteTimeout(id)`
+Prevents [scription](Docs-Conventions#scription) in existing timeout from executing.
+
+#### Parameters
+- id
+  - Type: `string`
+  - The name of the timer returned by the [createTimeout()](#createtimeoutscription-milliseconds-args) method.
+
+#### Example
+Assuming `const deleteTimeout = flevar.deleteTimeout;` and a previous loop exists:
+```js
+const myTimeout = flevar.createTimeout(function() {
+  trace("Hello world");
+}, 3000);
+```
+
+Delete `myTimeout`:
+```js
+deleteTimeout(myTimeout);
 ```
 
 <div align="right"><a href="#method-summary"><i>go to top</i></a></div>

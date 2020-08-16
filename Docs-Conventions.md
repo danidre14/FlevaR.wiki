@@ -29,3 +29,6 @@ The stage's lifecycle begins the moment the engine loads, and ends when the appl
 A scene's lifecycle starts from the moment it's loaded onto the stage, to the moment it's unloaded. Anything added to that scene is a part of it's lifecycle when that scene is being used.
 
 A flevaclip's lifecycle starts from the moment it's loaded onto the stage, to the moment it's unloaded. i.e. When a scene loads a flevaclip or it is attached to stage, its lifecycle begins; when the scene changes and unloads the flevaclip or it is removed from stage, its lifecycle ends.
+
+## Scription
+Scriptions are either `function`s or `Scripts`. All FlevaR methods that use functions also use Scripts.

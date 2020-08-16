@@ -6,11 +6,11 @@ Property | Description | Type | Default
 --: | --- | --- | ---
 **state** | An object for storing custom attributes / property values that belongs to that flobtive. <br /> When the state object changes, a re-appearance is triggered. <br /> *Cannot be inherited from other flobtives.* | `object` | `{ }`
 **type** | The flobtive's description type. | `readonly`
-**_alpha** | The alpha transparency value of the prefab. <br /> `Min: 0 | Max: 1` | `number` | `1`
-**_anchorX** | The horizontal axis of the prefab, in percentage. <br /> `Min: 0 | Max: 100` | `number` | `0`
-**_anchorY** | The vertical axis of the prefab, in percentage.  <br /> `Min: 0 | Max: 100` | `number` | `0`
+**_alpha** | The alpha transparency value of the prefab. <br /> `Min: 0 \| Max: 1` | `number` | `1`
+**_anchorX** | The horizontal axis of the prefab, in percentage. <br /> `Min: 0 \| Max: 100` | `number` | `0`
+**_anchorY** | The vertical axis of the prefab, in percentage.  <br /> `Min: 0 \| Max: 100` | `number` | `0`
 **_height** | The vertical dimension of the prefab, in pixels. | `number` | `100`
-**_rotation** | The rotation of the prefab, in degrees, from its original orientation. <br /> `Min: -179 | Max: 180` | `number` | `0`
+**_rotation** | The rotation of the prefab, in degrees, from its original orientation. <br /> `Min: -179 \| Max: 180` | `number` | `0`
 **_visible** | A value that indicates whether the prefab is visible. | `boolean` | `true`
 **_width** | The horizontal dimension of the prefab, in pixels. | `number` | `100`
 **_x** | The horizontal position / x coordinate of a prefab relative to the coordinates of the stage. <br /> *Smaller values to the left, larger values to the right.* | `number` | `0`
@@ -20,7 +20,7 @@ Property | Description | Type | Default
 
 Event | Description
 --: | ---
-**onClick()** | Handler for when prefab is clicked.
+**onClick()** | Handler for when prefab is clicked. | Binds the prefab and passes the prefab in it's first parameter.
 
 ## Method Summary
 

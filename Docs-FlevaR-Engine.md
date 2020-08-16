@@ -34,7 +34,7 @@ Method | Description
 **[createLoop()](#createloop)** | Creates a loop that executes a specified scription or evaluates an expression multiple times, at set time intervals specified in milliseconds.
 **createPainting()** | Create a painting and add it to engine's library.
 **createPrefab()** | Create a prefab and add it to engine's library.
-**createScene()** | Create a scene and add it to engine's library.
+**[createScene()](#createscenename-onload)** | Create a scene and add it to engine's library.
 **[createScript()](#createscriptname-scription)** | Create a script and add it to engine's library.
 **createSound()** | Create a sound and add it to engine's library.
 **[createSprite()](#createspritename-props-definition)** | Create a sprite and add it to engine's library.
@@ -57,7 +57,7 @@ Method | Description
 **[setState()](#setstatestate)** | Merges the prefab's current state with the object specified or evaluated from any functions specified.
 **sleep()** | Halts the runtime for the amount of seconds specified.
 **[trace()](#tracevalue)** | Display a value in the output panel.
-**useScene()** | Requests scene change. Unloads active scene and loads specified scene. <br /> Ignored if specified scene is active scene.
+**[useScene()](#usescenename)** | Requests scene change. Unloads current active scene and loads specified scene. <br /> *Ignored if specified scene is already the current active scene.*
 **[useState()](#usestatestate)** | Overwrites the prefab's current state with the object specified or evaluated from any functions specified.
 **utils()** | Utility functions.
 
@@ -488,6 +488,37 @@ createLoop(flevar.getScript("myScript"), { ms: 2000, loops: 5 });
 
 -----
 
+### `createScene(name, onload)`
+ Create a scene and add it to engine's library.
+
+#### Parameters
+- name
+  - Type: `string`
+  The name of the scene being created. Must be unique to other scene names.
+- onload
+  - Types: `function` | `Script`
+    - `function`: The onload function which is called when the scene is loaded.
+    - `Script`: The script reference which is called when the scene is loaded.
+  - > The `function` or `Script` returned is used as the scene's `onunload`.
+
+#### Example
+Assuming `const createScene = flevar.createScene;`, and a prefab called `"myPrefab"` exists in the engine's library.
+
+Create scene and give it an onload [scription](Docs-Conventions#scription):
+```js
+/* Within engine's onload */
+createScene("myScene", function onload(scene) {
+  flevar.trace("myScene has been loaded");
+
+  // add a prefab that will also be loaded when the scene loads
+  scene.addPrefab("myPrefab");
+})
+```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
 ### `createScript(name, scription)`
 Create a script and add it to engine's library.
 
@@ -833,6 +864,38 @@ trace(_root.myflevaclip._x);
 trace("hello" + " there");
 
 // > "hello there"
+```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
+### `useScene(name)`
+Requests scene change. Unloads current active scene and loads specified scene. Ignored if specified scene is already the current active scene.
+
+#### Parameters
+- name
+  - Type: `string`
+  - A label to identify the name of a scne existing in the engine's library.
+
+#### Example
+Assuming `const useScene = flevar.useScene;`, and a scene called `"myScene"` exists in the engine's library.
+
+Use current scene:
+```js
+/* Within engine's onload */
+
+useScene("myScene");
+```
+
+Assuming a current (`"menu"`) scene is active, and clicking a button goes to another scene:
+```js
+/* Within prefab's onload */
+
+prefab.onClick = function() {
+  // go to game scene
+  useScene("level1");
+}
 ```
 
 <div align="right"><a href="#method-summary"><i>go to top</i></a></div>

@@ -35,7 +35,7 @@ Method | Description
 **createPainting()** | Create a painting and add it to engine's library.
 **createPrefab()** | Create a prefab and add it to engine's library.
 **createScene()** | Create a scene and add it to engine's library.
-**createScript()** | Create a script and add it to engine's library.
+**[createScript()](#createscriptname-scription)** | Create a script and add it to engine's library.
 **createSound()** | Create a sound and add it to engine's library.
 **[createSprite()](#createspritename-props-definition)** | Create a sprite and add it to engine's library.
 **createSpriteSheet()** | Create a spritesheet and add it to engine's library.
@@ -309,7 +309,7 @@ Adds a copy of the specified script to the engine's heirarchy.
 - script
   - Types: `string` | `Script` | `function`
      - `string`: A label to identify the name of a script existing in the engine's library.
-     - `Script`: A reference to an existing script in the engine's library.
+     - `Script`: A reference to an existing Script in the engine's library.
      - `function`: A custom function to act directly upon the engine.
   - The script is then bound to the engine, and executed in every game loop for the life-cycle of the engine.
 
@@ -420,7 +420,7 @@ Creates a loop that executes a specified [scription](Docs-Conventions#scription)
 - scription
   - Types: `function` | `Script`
     - `function`: The function to be executed every interval.
-    - `Script`: A reference to an existing script in the engine's library, to be executed every interval.
+    - `Script`: A reference to an existing Script in the engine's library, to be executed every interval.
 - milliseconds
   - Type: `number`
   - The intervals (in milliseconds) on how often to execute the code. <br /> *If the value is less than 10, the value 10 is used.*
@@ -482,6 +482,36 @@ createLoop(flevar.getScript("myScript"), { ms: 2000, loops: 5 });
 // > "Hello world!"
 // > "Hello world!"
 // > "Hello world!"
+```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
+### `createScript(name, scription)`
+Create a script and add it to engine's library.
+
+#### Parameters
+- name
+  - Type: `string`
+  The name of the script being created. Must be unique to other script names.
+- scription
+  - Type: `function` | `Script`
+    - `function`: The function that will be added as a Script.
+    - `Script`: A reference to an existing script that will be added as a Script.
+
+#### Example
+Assuming `const createScript = flevar.createScript;` and a function exists:
+```js
+const myFunction = function() {
+  trace("Hello world!");
+}
+```
+
+Create Script using `myFunction`:
+```js
+/* Within engine's onload */
+createScript("myScript", myFunction);
 ```
 
 <div align="right"><a href="#method-summary"><i>go to top</i></a></div>
@@ -581,7 +611,7 @@ Calls a [scription](Docs-Conventions#scription) or evaluates an expression after
 - scription
   - Types: `function` | `Script`
     - `function`: The function that will be executed.
-    - `Script`: A reference to an existing script that will be executed.
+    - `Script`: A reference to an existing Script that will be executed.
 - milliseconds
   - Type: `number`
   - The number of milliseconds to wait before executing the code. <br /> *If omitted, the value 0 is used.*

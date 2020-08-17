@@ -30,16 +30,16 @@ Method | Description
 --: | ---
 **[addScript()](#addscriptscript)** | Adds a copy of the script specified to the engine's heirarchy.
 **[changeState()](#changestatekey-value)** | Modifies the engine's state by creating or replacing the attribute specified.
-**createGraphic()** | Create a graphic and add it to engine's library.
+**createGraphic()** | Create a graphic and add it to the engine's library.
 **[createLoop()](#createloop)** | Creates a loop that executes a specified scription or evaluates an expression multiple times, at set time intervals specified in milliseconds.
-**createPainting()** | Create a painting and add it to engine's library.
-**createPrefab()** | Create a prefab and add it to engine's library.
-**[createScene()](#createscenename-onload)** | Create a scene and add it to engine's library.
-**[createScript()](#createscriptname-scription)** | Create a script and add it to engine's library.
-**createSound()** | Create a sound and add it to engine's library.
-**[createSprite()](#createspritename-props-definition)** | Create a sprite and add it to engine's library.
-**createSpriteSheet()** | Create a spritesheet and add it to engine's library.
-**createTextField()** | Create a graphic and add it to engine's library.
+**[createPainting()](#createpaintingname-formula)** | Create a painting and add it to the engine's library.
+**createPrefab()** | Create a prefab and add it to the engine's library.
+**[createScene()](#createscenename-onload)** | Create a scene and add it to the engine's library.
+**[createScript()](#createscriptname-scription)** | Create a script and add it to the engine's library.
+**createSound()** | Create a sound and add it to the engine's library.
+**[createSprite()](#createspritename-props-definition)** | Create a sprite and add it to the engine's library.
+**createSpriteSheet()** | Create a spritesheet and add it to the engine's library.
+**createTextField()** | Create a graphic and add it to the engine's library.
 **[createTimeout()](#createtimeoutscription-milliseconds-args)** | Calls a scription or evaluates an expression after a specified number of milliseconds.
 **[deleteLoop()](#deleteloopid)** | Deletes existing loop with the speficied id.
 **[deleteTimeout()](#deletetimeoutid)** | Prevents scription in existing timeout from executing.
@@ -488,8 +488,69 @@ createLoop(flevar.getScript("myScript"), { ms: 2000, loops: 5 });
 
 -----
 
+### `createPainting(name, formula)`
+Create a painting and add it to the engine's library.
+
+#### Parameters
+- name
+  - Type: `string`
+  The name of the painting being created. Must be unique to other painting names.
+- formula
+  - Types: `function` | `Script`
+    - `function`: The painting function which is used as the appearance.
+    - `Script`: The script reference which is used as the appearance.
+
+#### Notes
+- Paintings are formulas of what the inherited flobtive's appearance may look like.
+- Canvas [context2d](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D) is used for rendering, so its methods are available for the painting.
+- The painting's [scription](Docs-Conventions#scription) receives canvas [context2d](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D) as its first parameter (`ctx`), and the dimension properties of the inherited flobtive, as well as a copy of the particular flobtive's state as its second parameter  (`{ _x, _y, _width, _height, state }`).
+- Canvas [context2d](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D) is also bound to the painting's scription. i.e. The `this` property refers to the [context2d](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D) in non-arrow functions.
+
+#### Example
+Assuming `const createPainting = flevar.createPainting;`.
+
+Create a painting formula to draw a red box:
+```js
+/* Within engine's onload */
+
+createPainting("myPainting", function(ctx, props) {
+  const { _x, _y, _width, _height } = props;
+
+  // change fill color to red
+  ctx.fillStyle = "red";
+
+  // draw red box with dimensions
+  ctx.fillRect(_x, _y, _width, _height);
+});
+```
+> Note: As noticed, `_x, _y, _width, _height` obtain the values of `props._x, props._y, props._width, props._height` respectfully. <br /><br /> If the syntax is foreign to you, take a look at [object descructuring](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment#Object_destructuring).
+
+Assuming a graphic has been created, called `"myGraphic"`:
+
+Create a painting formula that either draws a red box, or `myGraphic`, based on a value in state:
+```js
+/* Within engine's onload */
+
+createPainting("myPainting", function(ctx, { _x, _y, _width, _height, state }) {
+  if(state.foo === "value") {
+    // draw graphic using dimensions
+    ctx.drawImage(flevar.getRawGraphic("myGraphic"), _x, _y, _width, _height);
+  } else {
+    // change fill color to red
+    ctx.fillStyle = "red";
+
+    // draw red box with dimensions
+    ctx.fillRect(_x, _y, _width, _height);
+  }
+});
+```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
 ### `createScene(name, onload)`
- Create a scene and add it to engine's library.
+ Create a scene and add it to the engine's library.
 
 #### Parameters
 - name
@@ -520,7 +581,7 @@ createScene("myScene", function onload(scene) {
 -----
 
 ### `createScript(name, scription)`
-Create a script and add it to engine's library.
+Create a script and add it to the engine's library.
 
 #### Parameters
 - name
@@ -550,7 +611,7 @@ createScript("myScript", myFunction);
 -----
 
 ### `createSprite(name, props, definition)`
-Create a sprite and add it to engine's library.
+Create a sprite and add it to the engine's library.
 
 #### Parameters
 - name

@@ -53,11 +53,11 @@ Method | Description
 **getSpriteSheet()** | Get signature of the spritesheet specified.
 **pauseLoop()** | Pauses existing loop with the specified id.
 **playLoop()** | Resumes existing loop with the specified id.
-**resetScene()** | Requests scene reload. Reloads the active scene.
+**[resetScene()](#resetscene)** | Reloads the current active scene.
 **[setState()](#setstatestate)** | Merges the prefab's current state with the object specified or evaluated from any functions specified.
 **sleep()** | Halts the runtime for the amount of seconds specified.
 **[trace()](#tracevalue)** | Display a value in the output panel.
-**[useScene()](#usescenename)** | Requests scene change. Unloads current active scene and loads specified scene. <br /> *Ignored if specified scene is already the current active scene.*
+**[useScene()](#usescenename)** | Unloads the current active scene and loads the specified scene. <br /> *Ignored if specified scene is already the current active scene.*
 **[useState()](#usestatestate)** | Overwrites the prefab's current state with the object specified or evaluated from any functions specified.
 **utils()** | Utility functions.
 
@@ -726,6 +726,29 @@ deleteTimeout(myTimeout);
 
 -----
 
+### `resetScene()`
+Reloads the current active scene.
+
+#### Notes
+- `resetScene` requests the scene reload. i.e. All scripts in the current runtime cycle will be completed before the scene is reloaded.
+
+#### Example
+Assuming `const resetScene = flevar.resetScene;`, and the current scene is a scene called `"myScene"`.
+
+Reset the current active scene:
+```js
+/* Within "myScene"s scripts */
+
+if(flevar.Key.isReleased("R")) {
+  resetScene();
+}
+```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
+
 ### `setState(state)`
 Merges the engine's current state with the object specified or evaluated from any functions specified. Triggers a re-appearance.
 
@@ -871,12 +894,15 @@ trace("hello" + " there");
 -----
 
 ### `useScene(name)`
-Requests scene change. Unloads current active scene and loads specified scene. Ignored if specified scene is already the current active scene.
+Unloads the current active scene and loads the specified scene. Ignored if specified scene is already the current active scene.
 
 #### Parameters
 - name
   - Type: `string`
   - A label to identify the name of a scne existing in the engine's library.
+
+#### Notes
+- `useScene` requests the scene change. i.e. All scripts in the current runtime cycle will be completed before the scene is changed.
 
 #### Example
 Assuming `const useScene = flevar.useScene;`, and a scene called `"myScene"` exists in the engine's library.

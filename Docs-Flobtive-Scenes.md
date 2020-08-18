@@ -70,6 +70,7 @@ Adds a copy of the [prefab](docs-flobtive-prefabs) flevaclip specified to the sc
 - Prefab onloads are called in the order defined and inherited. i.e. Onloads inherited earlier are called before onloads inherited later; Onloads written earlier are called before onloads inherited later.
 - Onloads are only called when the prefab's parent scene has loaded.
 - Onunloads are only called when the prefab's parent scene has unloaded.
+- Additional parameters passed as [scriptions](Docs-Conventions#scription) are also stored as additional prefab onloads.
 
 #### Example
 Adding a random prefab to the scene:

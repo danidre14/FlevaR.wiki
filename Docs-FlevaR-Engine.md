@@ -16,9 +16,9 @@ Prop | Description | Type | Default
 Property | Description | Details
 --: | --- | --:
 **state** | An object for storing custom attributes / property values that belongs to the engine. | Cannot be inherited from other flobtives.
-**type** | The engine's description type. | **readonly**
+**type** | The engine's description type. | `readonly`
 **[Key](Docs-Module-Key)** | The engine's Key Module.
-**[Meta](Docs-Module-Meta)** | The engine's Meta module. | **readonly**
+**[Meta](Docs-Module-Meta)** | The engine's Meta module. | `readonly`
 **[Mouse](Docs-Module-Mouse)** | The engine's Mouse Module.
 **[SharedObject](Docs-Module-SharedObject)** | The engine's SharedObject Module.
 **[Sound](Docs-Module-Sound)** | The engine's Sound Module.
@@ -36,6 +36,7 @@ Method | Description
 **[createPrefab()](#createprefab)** | Create a prefab and add it to the engine's library.
 **[createScene()](#createscenename-onload)** | Create a scene and add it to the engine's library.
 **[createScript()](#createscriptname-scription)** | Create a script and add it to the engine's library.
+**[createSound()](#createsound)** | Create a sound clip and add it to the engine's library.
 **[createSprite()](#createspritename-props-definition)** | Create a sprite and add it to the engine's library.
 **createSpriteSheet()** | Create a spritesheet and add it to the engine's library.
 **createTextField()** | Create a textfield and add it to the engine's library.
@@ -50,8 +51,8 @@ Method | Description
 **getSound()** | Get signature of the sound specified.
 **getSprite()** | Get signature of the sprite specified.
 **getSpriteSheet()** | Get signature of the spritesheet specified.
-**pauseLoop()** | Pauses existing loop with the specified id.
-**playLoop()** | Resumes existing loop with the specified id.
+**pauseLoop()** | Pauses an existing loop with the specified id.
+**playLoop()** | Resumes an existing loop with the specified id.
 **[resetScene()](#resetscene)** | Reloads the current active scene.
 **[setState()](#setstatestate)** | Merges the prefab's current state with the object specified or evaluated from any functions specified.
 **sleep()** | Halts the runtime for the amount of seconds specified.
@@ -69,15 +70,15 @@ The engine's stage, used to reference stage properties and methods, or flevaclip
 
 Property | Description | Details
 --: | --- | --:
-**type** | The stage's description type. | **readonly**
+**type** | The stage's description type. | `readonly`
 **_color** | The background color of the stage.
-**_height** | The vertical dimension of the stage, in pixels. | **readonly**
-**_scene** | The current scene being used. | **readonly**
-**_width** | The horizontal dimension of the stage, in pixels. | **readonly**
-**_xmouse** | The horizontal position / x coordinate of the mouse relative to the coordinates of the stage, in pixels. | Smaller values to the left, larger values to the right. | **readonly**
-**_ymouse** | The vertical position / y coordinate of the mouse relative to the coordinates of the stage, in pixels. | Smaller values to the top, larger values to the bottom. | **readonly**
-**_xmouseMov** | The horizontal movement of the mouse coordinates, in pixels. | Negative values when moved left, positive values when moved right. | **readonly**
-**_ymouseMov** | The vertical movement of the mouse coordinates, in pixels. | Negative values when moved up, positive values when moved down. | **readonly**
+**_height** | The vertical dimension of the stage, in pixels. | `readonly`
+**_scene** | The current scene being used. | `readonly`
+**_width** | The horizontal dimension of the stage, in pixels. | `readonly`
+**_xmouse** | The horizontal position / x coordinate of the mouse relative to the coordinates of the stage, in pixels. | Smaller values to the left, larger values to the right. | `readonly`
+**_ymouse** | The vertical position / y coordinate of the mouse relative to the coordinates of the stage, in pixels. | Smaller values to the top, larger values to the bottom. | `readonly`
+**_xmouseMov** | The horizontal movement of the mouse coordinates, in pixels. | Negative values when moved left, positive values when moved right. | `readonly`
+**_ymouseMov** | The vertical movement of the mouse coordinates, in pixels. | Negative values when moved up, positive values when moved down. | `readonly`
 
 #### Methods
 
@@ -734,6 +735,68 @@ Create Script using `myFunction`:
 ```js
 /* Within engine's onload */
 createScript("myScript", myFunction);
+```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
+### `createSound()`
+Create a sound clip and add it to the engine's library.
+
+#### Usages
+- `createSound(name, config)`
+- `createSound(name)`
+
+#### Parameters
+- name
+  - Type: `string`
+  The name of the sound clip being created. Must be unique to other sound names.
+- config
+  - Type: `object`
+  - Sound configurations.
+  - Values:
+    Property | Description | Type | Default
+    --: | --- | --- | ---
+    **_path** | The audio clip's directory location. | `string` | `"assets"`
+    **_type** | The audio clip's format/extension/type. | `string` | `"mp3"`
+    **_name** | The audio clip's directory name. | `string` | `name`
+    **_src** | The audio clip's full directory string. | `string` | `_path + "/" + name + "." + _type`
+    **_volume** | The audio clip's default volume. | `number` | `100`
+    **_loop** | The audio clip's loop property. | `boolean` | `false`
+
+#### Notes
+- By default, `FlevaR` looks for audio clips in an `assets` folder, in the same directory path as the main `html` file.
+- If the `config` object is ommitted, the audio clip is found using the string generated by `_src`.
+- If the `_src` property is included in the config, other config properties are ignored.
+- If the name of the audio clip is different from the intended name of the sound clip, send the audio clip's name with the config's `_name` property.
+- Supported audio types include: `mp3`, `wav`, `ogg`.
+
+#### Examples
+Assuming `const createSound = flevar.createSound;`.
+
+Create a sound clip, using an `mp3` audio clip called `mySound` from an `assets` folder in the same directory as the `html` file:
+```js
+/* Within engine's onload */
+
+createSound("mySound", { _name: "mySound", _type: "mp3", _path: "assets" }); // <- either 
+
+createSound("mySound"); // <- or
+```
+> Note: The `config` object can be ommited, since the default source string generated would already be the defaults.
+
+Create a sound clip, using a `wav` audio clip called `meow_sfx` from an `audios` folder in the same directory as the `html` file:
+```js
+/* Within engine's onload */
+
+createSound("mySound", { _name: "meow_sfx", _type: "wav", _path: "audios" });
+```
+
+Create a sound clip, using an free image from another website/url:
+```js
+/* Within engine's onload */
+
+createSound("mySound", { _src: "https://a.fakeaudiourl.com/rQIk1oe.mp3" });
 ```
 
 <div align="right"><a href="#method-summary"><i>go to top</i></a></div>

@@ -4,11 +4,11 @@
 
 Property | Description | Mouse Code | Shortcut Identifier
 --: | --- | --- | ---
-**type** | The flobtive's description type. <br /> **readonly**
+**type** | The flobtive's description type. <br /> `readonly`
 **LEFT** | The mouse code property for the left mouse button | `0` | `"left"`
 **MIDDLE** | The mouse code property for the scroll wheel button | `1` | `"middle"`
 **RIGHT** | The mouse code property for the right mouse button | `2` | `"right"`
-**_visible** | A value that indicates whether the mouse's cursor is visible. <br /> **readonly**
+**_visible** | A value that indicates whether the mouse's cursor is visible. <br /> `readonly`
 
 ## Method Summary
 

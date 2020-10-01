@@ -4,12 +4,12 @@
 
 Property | Description | Details
 --: | --- | --:
-**clipboard** | The engine's clipboard. | Used with textfields. <br /> **readonly**
-**FPS** | The engine's frames per second. | **readonly**
-**loops** | Number of active loops. | **readonly**
-**SPF** | The engine's seconds per frame. | **readonly**
-**type** | The flobtive's description type. | **readonly**
-**version** | FlevaR's current version. | **readonly**
+**clipboard** | The engine's clipboard. | Used with textfields. <br /> `readonly`
+**FPS** | The engine's frames per second. | `readonly`
+**loops** | Number of active loops. | `readonly`
+**SPF** | The engine's seconds per frame. | `readonly`
+**type** | The flobtive's description type. | `readonly`
+**version** | FlevaR's current version. | `readonly`
 
 ## Method Summary
 

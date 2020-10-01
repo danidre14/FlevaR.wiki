@@ -6,7 +6,7 @@ Property | Description | Details
 --: | --- | --:
 **name** | The scene's name.
 **state** | An object for storing custom attributes / property values that belongs to that flobtive. <br /> When the state object changes, a re-appearance is triggered. | Cannot be inherited from other flobtives.
-**type** | The flobtive's description type. | **readonly**
+**type** | The flobtive's description type. | `readonly`
 
 ## Method Summary
 

@@ -1,107 +1,179 @@
 # Sound
+Handles sound clips and gets sound instances from the engine's library.
+
 
 ## Properties
 
-Property | Description
---: | ---
-**type** | The flobtive's description type. | **readonly**
+Property | Description | Type | Default
+--: | --- | --- | ---
+**type** | The flobtive's description type. | `readonly`
+**_volume** | The master volume of all sound clips. | `number` | `100`
+
 
 ## Event Summary
 
 Event | Description
 --: | ---
-**onError()** | Handler for all sound errors.
+**onError()** | Handler for all sound errors. Passes the error message as its first parameter.
+
+
+# SoundClips
+
+A sound clip is obtained by calling the `Sound` module with the sound clip's name as the first parameter: `Sound("mySound")`
+
+## Properties
+
+Property | Description | Type | Default
+--: | --- | --- | ---
+**type** | The flobtive's description type. | `readonly`
+**hasLoaded** | A value that indicates whether the sound clip has been loaded or not <br /> `readonly` | `boolean`
+**_volume** | The volume of the sound clip. | `number` | `100`
+**_loop** | A value that indicates whether the sound clip should start over again when finished. | `boolean` | `false`
+**_time** | The current playback position of the sound clip in seconds. | `number` | `0`
+**_paused** | A value that indicates whether the sound clip is paused or not <br /> `readonly` | `boolean` | `true`
+**_muted** | A value that indicates whether the sound clip is muted or not <br /> `readonly` | `boolean` | `false`
+**_duration** | The length of the sound clip in seconds. <br /> `readonly` | `boolean`
+
 
 ## Method Summary
 
 Method | Description
 --: | ---
-**[create()](#create)** | Create a sound clip and add it to the engine's library.
-**duplicate()** | Duplicates the specified sound clip and adds it to the library.
-**getLoop()** | Gets the loop property of the specified sound clip.
-**getTime()** | Gets the current time of the specified sound clip.
-**getVolume()** | Gets the master volume, or the volume of the specified sound clip.
-**goBackward()** | Carries the specified sound clip's current time backwards by a specified amount of seconts.
-**goForward()** | Carries the specified sound clip's current time forwards by a specified amount of seconts.
-**isMuted()** | Evaluate whether the specified sound clip is muted.
-**isPaused()** | Evaluate whether the specified sound clip is paused.
-**mute()** | Mute the specified sound clip.
-**pause()** | Pauses the specified sound clip.
-**play()** | Starts or resumes the playing of the specified sound clip.
-**playClone()** | Create and play a unique instance of the specified sound clip. <br /> Is automatically deleted when ended.
-**playLoop()** | Plays the specified sound clip on loop. <br /> Sets sound clip's loop to true.
-**playOnce()** | Resets current time and plays the specified sound clip once. <br /> Sets sound clip's loop to false.
-**remove()** | Unloads the specified sound clip and removes it from the library.
-**restart()** | Restarts the specified sound clip.
-**setLoop()** | Sets the loop property of the specified sound clip.
-**setTime()** | Sets the current time of the specified sound clip.
-**setVolume()** | Sets the master volume, or the volume of the specified sound clip.
-**stop()** | Resets current time and stops the playing of the specified sound clip.
-**unmute()** | Unmute the specified sound clip.
+**[\*duplicate()](#duplicate)** | Duplicates the sound clip and adds it to the library, returning a reference to the duplicated sound clip.
+**[seekBackward()](#seekbackwardtime)** | Carries the sound clip's current time backwards by a specified amount of seconds.
+**[seekForward()](#seekforwardtime)** | Carries the sound clip's current time forwards by a specified amount of seconds.
+**mute()** | Mutes the sound clip.
+**pause()** | Pauses the sound clip.
+**[\*play()](#play)** | Starts or resumes the playing of the sound clip.
+**\*playClone()** | Creates and plays a unique instance of the sound clip. <br /> Is automatically deleted when ended.
+**\*playLoop()** | Plays the sound clip on loop. <br /> Sets sound clip's loop property to true.
+**\*playOnce()** | Resets current time and plays the sound clip once. <br /> Sets sound clip's loop property to false.
+**\*restart()** | Restarts the sound clip.
+**stop()** | Resets the current time and stops the playing of the sound clip.
+**unmute()** | Unmutes the sound clip.
+
+> **\*** methods are asynchronous, and should be called by appending `await` to the left of the method, within `async` functions.
 
 ## Methods
 
-### `create()`
-Create a sound clip and add it to the engine's library.
+### `duplicate()`
+Duplicates the sound clip and adds it to the library, returning a reference to the duplicated sound clip.
+> **An asynchronous method.**
 
 #### Usages
-- `Sound.create(name, config)`
-- `Sound.create(name)`
+- `duplicate(name, config)`
+- `duplicate(name)`
 
 #### Parameters
 - name
   - Type: `string`
-  The name of the sound clip being created. Must be unique to other sound names.
+  The name of the duplicated sound clip. Must be unique to other sound names.
 - config
   - Type: `object`
   - Sound configurations.
   - Values:
-    Property | Description | Type | Default
+    Property | Description | Type
     --: | --- | --- | ---
-    **_path** | The audio clip's directory location. | `string` | `"assets"`
-    **_type** | The audio clip's format/extension/type. | `string` | `"mp3"`
-    **_name** | The audio clip's directory name. | `string` | `name`
-    **_src** | The audio clip's full directory string. | `string` | `_path + "/" + name + "." + _type`
-    **_volume** | The audio clip's default volume. | `number` | `100`
-    **_loop** | The audio clip's loop property. | `boolean` | `false`
-
-#### Notes
-- By default, `FlevaR` looks for audio clips in an `assets` folder, in the same directory path as the main `html` file.
-- If the `config` object is ommitted, the audio clip is found using the string generated by `_src`.
-- If the `_src` property is included in the config, other config properties are ignored.
-- If the name of the audio clip is different from the intended name of the sound clip, send the audio clip's name with the config's `_name` property.
-- Supported audio types include: `mp3`, `wav`, `ogg`
-
+    **_volume** | The audio clip's default volume. | `number`
+    **_loop** | The audio clip's loop property. | `boolean`
+  - Default config properties of the duplicated sound clip are the values of the original sound clip.
+  
 #### Examples
-Assuming `const createSound = Sound.create;`.
+Assuming `const mySound = Sound("mySound");` and we want to duplicate `mySound` to create `mySound2` that keeps all `mySound`'s properties.
 
-Create a sound clip, using an `mp3` audio clip called `mySound` from an `assets` folder in the same directory as the `html` file:
 ```js
-/* Within engine's onload */
+/* Within scene's async onload */
 
-createSound("mySound", { _name: "mySound", _type: "mp3", _path: "assets" }); // <- either 
-
-createSound("mySound"); // <- or
-```
-> Note: The `config` object can be ommited, since the default source string generated would already be the defaults.
-
-Create a sound clip, using a `wav` audio clip called `meow_sfx` from an `audios` folder in the same directory as the `html` file:
-```js
-/* Within engine's onload */
-
-createSound("mySound", { _name: "meow_sfx", _type: "wav", _path: "audios" });
+const mySound2 = await mySound.duplicate("mySound2");
 ```
 
-Create a sound clip, using an free image from another website/url:
+If we want to duplicate `mySound` to create `mySound3` using different properties:
 ```js
-/* Within engine's onload */
+/* Within scene's async onload */
 
-createSound("mySound", { _src: "https://a.fakeaudiourl.com/rQIk1oe.mp3" });
+const mySound3 = await mySound.duplicate("mySound3", { _volume: 20 });
 ```
 
 <div align="right"><a href="#method-summary"><i>go to top</i></a></div>
 
 -----
+
+### `seekBackward(time)`
+Carries the sound clip's current time backwards by a specified amount of seconts.
+
+#### Parameters
+- time
+  - Type: `integer`
+  - The number of seconds by which to carry back the sound clip's current time.
+
+#### Example
+Assuming `const mySound = Sound("mySound");` and the current time is 10 seconds (`mySound._time = 10`).
+
+Carry the time backward by 4 seconds:
+```js
+/* Within scene's onload */
+
+mySound.seekBackward(4);
+// mySound._time == 6
+```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
+### `seekForward(time)`
+Carries the sound clip's current time forwards by a specified amount of seconts.
+
+#### Parameters
+- time
+  - Type: `integer`
+  - The number of seconds by which to carry forward the sound clip's current time.
+
+#### Example
+Assuming `const mySound = Sound("mySound");` and the current time is 6 seconds (`mySound._time = 6`).
+
+Carry the time forward by 4 seconds:
+```js
+/* Within scene's onload */
+
+mySound.seekForward(4);
+// mySound._time == 10
+```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
+### `play()`
+Starts or resumes the playing of the sound clip.
+> **An asynchronous method.**
+
+### Example
+Assuming a sound clip called `"mySound"` exists in the engine's library:
+
+Play sound clip.
+
+```js
+/* Within scene's async onload */
+
+await Sound("mySound").play();
+```
+
+Assuming `const mySound = Sound("mySound");`
+
+Play sound clip.
+
+```js
+/* Within scene's async onload */
+
+await mySound.play();
+```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
+
 
 
 \**(Working Draft)*

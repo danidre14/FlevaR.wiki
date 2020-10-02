@@ -38,7 +38,7 @@ Method | Description
 **[createScript()](#createscriptname-scription)** | Create a script and add it to the engine's library.
 **[createSound()](#createsound)** | Create a sound clip and add it to the engine's library.
 **[createSprite()](#createspritename-props-definition)** | Create a sprite and add it to the engine's library.
-**createSpriteSheet()** | Create a spritesheet and add it to the engine's library.
+**[createSpriteSheet()](#createspritesheetname-config-definitions)** | Create a spritesheet and add it to the engine's library.
 **createTextField()** | Create a textfield and add it to the engine's library.
 **[createTimeout()](#createtimeoutscription-milliseconds-args)** | Calls a scription or evaluates an expression after a specified number of milliseconds.
 **[deleteLoop()](#deleteloopid)** | Deletes existing loop with the speficied id.
@@ -798,6 +798,122 @@ Create a sound clip, using an free image from another website/url:
 
 createSound("mySound", { _src: "https://a.fakeaudiourl.com/rQIk1oe.mp3" });
 ```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
+### `createSpriteSheet(name, config, [...definitions])`
+Create a spritesheet and add it to the engine's library.
+
+#### Parameters
+- name
+  - Type: `string`
+  - The name of the spritesheet being created. Must be unique to other spritesheet names.
+- config
+  - Type: `object`
+  - Extra options to assist in spritesheet creation.
+  - Values:
+    Property | Description | Type | Default
+    --: | --- | --- | ---
+    **_height** | The master height to be used for the spritesheet. | `number` | `100`
+    **_width** | The master width to be used for the spritesheet. | `number` | `100`
+    **cut** | A value that indicates whether the appearances per definition are cut and distributed into individual spritesheet frames, or simply clipped once it exceeds the master `_width` property. | `boolean` | `false`
+    **props** | An array that holds extra options for each individual appearance definition. | `array` | `[ ]`
+
+#### Definition
+Each individual element in the `definitions` array. Holds one or more appearance definition that will be added to the spritesheet's frame sequence.
+
+- Types: `Script` | `function` | `Graphic` | `Painting` | `Sprite` | `SpriteSheet` | `string`
+  - `Script`: A reference to an existing script in the engine's library.
+  - `function`: A custom function to act directly upon the Sprite.
+  - `Graphic`: A reference to an existing Graphic, or signature of a potential Graphic.
+  - `Painting`: A reference to an existing Painting, or signature of a potential Painting.
+  - `Sprite`: A reference to an existing Sprite, or signature of a potential Sprite.
+  - `SpriteSheet`: A reference to an existing SpriteSheet, or signature of a potential SpriteSheet.
+  - `string`: A label to identify the name of a spritesheet existing in the engine's library.
+- Default: ![default_sprite](https://i.imgur.com/rQIk1oe.png)
+- The function, script, or appearance flobtive that is used for the spritesheet's visuals.
+
+#### Prop
+Each individual element in the `props` array.
+
+> The properties in each prop element affects the definition of that corresponding element number. ach element in the array holds an object with the properties, each corresponding to that relative definition. <br/><br/> *Appearances in the 3rd definition element are affected by the properties in the 3rd prop element.*
+
+
+- Type: `object`
+  - Extra options to assist in spritesheet creation.
+  - Values:
+    Property | Description | Type | Default
+    --: | --- | --- | ---
+    **_height** | The height to be used for that individual definition. <br/><br/> *If value is greater than the spritesheet's master height, any exceeding visual is clipped.* | `number` | Spritesheet's master `_height` property.
+    **_width** | The width to be used for that individual definition. <br/><br/> *If value is greater than the spritesheet's master height, either multiple frames are created (`cut: true`) or any exceeding visuals clipped (`cut: false`).* | `number` | Spritesheet's master `_width` property.
+    **cut** | A value that indicates whether that individual definition is cut and distributed into individual spritesheet frames, or simply clipped once it exceeds the master `_width` property. | `boolean` | Spritesheet's default `cut` property.
+
+
+#### Notes
+- If only using 1 definition, that definition can be passed outside of the expected array for the `definitions` parameter.
+- If only using 1 definition, that prop object can be passed outside the expected array for the `props` property in the `config` parameter.
+- Scripts and functions use canvas' 2D context for the spritesheet's individual visuals.
+- `(context, {_x, _y, _width, _height})` parameters are passed to Scripts and functions. <br /> `_x` and `_y` parameters are always `0` when defining spritesheets' individual frames.
+- options parameter is optional, and can be ommitted. <br />`createSprite(name, definition)` also works, instead of sending an empty options object.
+
+#### Example
+Assuming a 64x32 Graphic was previously created with a 2 frame sequence, each in size 32x32.
+```js
+flevar.createGraphic("my_graphic_sequence");
+```
+
+Create spritesheet using Graphic, splitting it into 2 sequential frames:
+```js
+/* Within engine's onload */
+
+// create spritesheet
+flevar.createSpriteSheet("my_spritesheet", { _width: 32, _height: 32, cut: true, props: [ { _width: 64, _height: 32, cut: true } ] }, [ flevar.getGraphic("my_graphic_sequence") ]);
+
+// or 
+flevar.createSpriteSheet("my_spritesheet", { _width: 32, _height: 32, cut: true, props: { _width: 64, _height: 32, cut: true } }, flevar.getGraphic("my_graphic_sequence"));
+
+// or 
+flevar.createSpriteSheet("my_spritesheet", { _width: 32, _height: 32, cut: true, props: { _width: 64 } }, flevar.getGraphic("my_graphic_sequence"));
+```
+
+Assuming a 40x32 Sprite also exists, of which only the first 20x16 pixels is desired to be added to the spritesheet sequence, and stretched to fit the 32x32 spritesheet size. This is then followed by a 320x32 Graphic strip needing to be cut into 10 32x32 sequences.
+```js
+flevar.createGraphic("my_40x32_graphic");
+flevar.createSprite("my_40x32_sprite", flevar.getGraphic("my_40x32_graphic"));
+
+flevar.createGraphic("my_320x32_graphic");
+```
+
+Create spritesheet using the previously created Graphics and Sprites, following each Graphic's desired case:
+```js
+/* Within engine's onload */
+
+// create spritesheet
+flevar.createSpriteSheet("my_spritesheet", { _width: 32, _height: 32, cut: true, props: [ { _width: 64 }, { _width: 64, _height: 64, cut: false }, { _width: 320 } ] }, [ flevar.getGraphic("my_graphic_sequence"), flevar.getSprite("my_40x32_sprite"), flevar.getGraphic("my_320x32_graphic") ]);
+
+// or, for distinguishability
+flevar.createSpriteSheet("my_spritesheet", 
+  { 
+    _width: 32, 
+    _height: 32,
+    cut: true, 
+    props: [ 
+      { _width: 64 }, 
+      { _width: 64, _height: 64, cut: false }, 
+      { _width: 320 } 
+    ] 
+  },
+  [ 
+    flevar.getGraphic("my_graphic_sequence"), 
+    flevar.getSprite("my_40x32_sprite"), 
+    flevar.getGraphic("my_320x32_graphic")
+  ]
+);
+```
+> Note: For the second props, element, the width and height is 64, and cut is false. This causes the 40x32 sprite to be stretched such that only the first 20 pixels in width, and 16 pixels in height, would span that frame, and the remaining excess clipped.
+
 
 <div align="right"><a href="#method-summary"><i>go to top</i></a></div>
 

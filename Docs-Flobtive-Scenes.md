@@ -316,6 +316,23 @@ scene.setAppearance(function(app) {
 });
 ```
 
+Assuming a spritesheet was previously created:
+```js
+/* Within engine's onload */
+
+flevar.createSpriteSheet("my_spritesheet", ...);
+```
+
+Use spritesheet on scene, that changes 2 frames every second:
+```js
+/* Within scene's onload */
+
+scene.setAppearance(function(app) {
+  // set the scene's appearance to that spritesheet
+  app.useSpriteSheet("my_spritesheet", 2);
+});
+```
+
 Assuming 3 graphics exist (`"dayBackground"`, `"middayBackground"` and `"nightBackground"`).
 
 Choose a certain graphic based on an attribute in state:

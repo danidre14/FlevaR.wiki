@@ -378,6 +378,23 @@ prefab.setAppearance(function(app) {
 });
 ```
 
+Assuming a spritesheet was previously created:
+```js
+/* Within engine's onload */
+
+flevar.createSpriteSheet("my_spritesheet", ...);
+```
+
+Use spritesheet on prefab, that changes 2 frames every second:
+```js
+/* Within prefab's onload */
+
+prefab.setAppearance(function(app) {
+  // set the prefab's appearance to that spritesheet
+  app.useSpriteSheet("my_spritesheet", 2);
+});
+```
+
 Assuming 3 graphics exist (`"facingFront"`, `"facingLeft"` and `"facingRight"`).
 
 Choose a certain graphic based on an attribute in state:

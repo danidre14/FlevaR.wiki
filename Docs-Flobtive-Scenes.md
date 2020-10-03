@@ -14,7 +14,7 @@ Method | Description
 --: | ---
 **[addPrefab](#addprefab)** | Adds a copy of the prefab flevaclip specified to the scene's heirarchy.
 **[addScript()](#addscriptscript)** | Adds a copy of the script specified to the scene's heirarchy.
-**addTextField** | Adds a copy of the textfield flevaclip specified to the scene's heirarchy.
+**[addTextfield](#addtextfield)** | Adds a copy of the textfield flevaclip specified to the scene's heirarchy.
 **[changeState()](#changestatekey-value)** | Modifies the scene's state by creating or replacing the attribute specified. <br/> Triggers a re-appearance.
 **[setAppearance()](#setappearanceappearance)** | Sets the appearance function of the scene, modifiable by state.
 **[setState()](#setstatestate)** | Merges the scene's current state with the object specified or evaluated from any functions specified. <br/> Triggers a re-appearance.
@@ -214,6 +214,166 @@ Adding a script using a function:
 
 // add script to scene from function created earlier
 scene.addScript(myFunction);
+```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
+### `addTextfield()`
+Adds a copy of the [textfield](docs-flobtive-textfields) flevaclip specified to the scene's heirarchy.
+
+#### Usages
+- `addTextfield(name, props, onload)`
+- `addTextfield(name, props)`
+- `addTextfield(name, onload)`
+- `addTextfield(name)`
+- `addTextfield(props, onload)`
+- `addTextfield(props)`
+- `addTextfield(onload)`
+
+#### Parameters
+- name
+  - Types: `string` | `array`
+    `string`: A label to identify the name of a textfield existing in the engine's library.
+    `array`: A list of labels to identify the names of textfields existing in the engine's library.
+  The textfield(s) by which to inherit properties from, when added to stage.
+- props
+  - Type: `object`
+  - Default textfield properties.
+  - Values:
+    Property | Description | Type | Default
+    --: | --- | --- | ---
+    **instanceName** | The textfield's reference name. | `string`
+    **preserve** | A value that indicates whether or not to reset (unload/load) the textfield when the engine changes to another scene and back, or the current scene resets. | `boolean`
+    **_alpha** | The textfield's alpha transparency value. | `number` | `1`
+    **_anchorX** | The textfield's horizontal axis. | `number` | `0`
+    **_anchorY** | The textfield's vertical axis. | `number` | `0`
+    **_backgroundColor** | The textfield's background color. | `string` | **dynamic:** `"none"` <br/> **input:** `"white"` <br/> **password:** `"white"`
+    **_borderColor** | The textfield's border color. | `string` | **dynamic:** `"none"` <br/> **input:** `"green"` <br/> **password:** `"green"`
+    **_fontColor** | The textfield's text color. | `string` | `"black"`
+    **_fontFamily** | The textfield's font family. <br/> *Property not inherited by the password text type.* | `"string"` | **dynamic:** `"Arial, Sans-Serif"` <br/> **input:** `"Arial, Sans-Serif"` <br/> **password:** `"monospace"`
+    **_fontSize** | The textfield's font size, in pixels. <br /> `Min: 8 \| Max: 80` | `number` | `20`
+    **_height** | The vertical dimension of the textfield, in pixels.  <br /> `Min: 1` | `number` | `100`
+    **_lineHeight** | The textfield's height of a line. | <br/> *Property not inherited by the password text type.* | `number` | `_fontSize`
+    **_multiline** | The textfield's multiline text config type. <br/> `true \| false` <br/> *Only set once upon textfield creation* | `boolean` | `true`
+    **_padding** | The textfield's padding value. | `number` | `0`
+    **_rotation** | The textfield's rotation. | `number` | `0`
+    **_text** | The textfield's text content. | `string` | `""`
+    **_textAlign** | The textfield's horizontal alignment of text. | `string` | `"left"`
+    **_type** | The textfield's text type. <br/> `"dynamic" \| "input" \| "password"` <br/> *Only set once upon textfield creation.* | `string` | `"dynamic"`
+    **_visible** | The textfield's visibility. | `boolean` | `true`
+    **_width** | The horizontal dimension of the textfield, in pixels.  <br /> `Min: 1` | `number` | `100`
+    **_wordWrap** | The textfield's wordwrap property. <br/> *Property not inherited by the password text type.* <br/> *Property only inherited by the multiline text config type.* | `boolean` | `true`
+    **_x** | The textfield's horizontal position. | `number` | `0`
+    **_y** | The textfield's vertical position. | `number` | `0`
+  - > For more information, see [Textfield Properties](docs-flobtive-textfields#properties)
+- onload
+  - Types: `function` | `Script`
+    - `function`: The onload function which is called when the textfield is loaded.
+    - `Script`: The script reference which is called when the textfield is loaded.
+  - > The `function` or `Script` returned is used as the textfield's `onunload`.
+
+#### Notes
+- Props are merged by the order written. i.e. Props declared earlier are overwritten by props declared later.
+- Props are merged by the order inherited. i.e. Props inherited from textfields earlier are overwritten by similar props inherited from textfields later.
+- Textfield onloads are called in the order defined and inherited. i.e. Onloads inherited earlier are called before onloads inherited later; Onloads written earlier are called before onloads inherited later.
+- Onloads are only called when the textfield's parent scene has loaded.
+- Onunloads are only called when the textfield's parent scene has unloaded.
+- Additional parameters passed as [scriptions](Docs-Conventions#scription) are also stored as additional textfield onloads.
+
+#### Example
+Adding a random textfield to the scene:
+```js
+/* Within scene's onload */
+scene.addTextfield({ _x: 50 }, function onload(textfield) {
+  /* Within textfield's onload */
+
+  flevar.trace(textfield._x);
+  flevar.trace(textfield._y);
+  flevar.trace(textfield._width);
+  flevar.trace(textfield._height);
+  flevar.trace(textfield._text);
+});
+
+/* Output when scene loads */
+// > "Hello World"
+// > 50
+// > 0
+// > 100
+// > 100
+// > ""
+```
+
+Assuming a textfield is already in the engine's library called `"myTextfield"`:
+```js
+/* Within engine's onload */
+flevar.createTextfield("myTextfield", { _x : 40, _y: 20, _width: 300, _text: "Nice initial text" }, function onload(textfield) {
+  /* Within textfield's onload */
+
+  flevar.trace("Hello World");
+})
+```
+
+Adding a textfield to the scene, inheriting from `myTextfield` in the library:
+```js
+/* Within scene's onload */
+scene.addTextfield("myTextfield", { _x: 50 }, function onload(textfield) {
+  /* Within textfield's onload */
+
+  flevar.trace(textfield._x);
+  flevar.trace(textfield._y);
+  flevar.trace(textfield._width);
+  flevar.trace(textfield._height);
+  flevar.trace(textfield._text);
+});
+
+/* Output when scene loads */
+// > "Hello World"
+// > 50
+// > 20
+// > 300
+// > 100
+// > "Nice initial text"
+```
+
+Assuming another textfield is already in the engine's library called `"myTextfield2"`:
+```js
+/* Within engine's onload */
+flevar.createTextfield("myTextfield2", { _height: 250 }, function onload(textfield) {
+  /* Within textfield's onload */
+
+  flevar.trace("My 1st onload");
+}, function onload(textfield) {
+  /* Within textfield's onload */
+
+  flevar.trace("My 2nd onload");
+})
+```
+
+Adding a textfield to the scene, inheriting multiple textfields from the library:
+```js
+/* Within scene's onload */
+scene.addTextfield(["myTextfield", "myTextfield2", "myTextfield"], { _width: 50, _text: "My altered text" }, function onload(textfield) {
+  /* Within textfield's onload */
+
+  flevar.trace(textfield._x);
+  flevar.trace(textfield._y);
+  flevar.trace(textfield._width);
+  flevar.trace(textfield._height);
+  flevar.trace(textfield._text);
+});
+
+/* Output when scene loads */
+// > "Hello World"
+// > "My 1st onload"
+// > "My 2nd onload"
+// > "Hello World"
+// > 40
+// > 20
+// > 50
+// > 250
+// > "My altered text"
 ```
 
 <div align="right"><a href="#method-summary"><i>go to top</i></a></div>

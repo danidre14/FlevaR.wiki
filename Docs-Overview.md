@@ -6,8 +6,8 @@
 
 ### Flobtives:
 - #### FlevaClips
-  * [Prefabs](Docs-Flobtive-Prefabs)*
-  * TextFields
+  * [Prefabs](Docs-Flobtive-Prefabs)
+  * [Textfields](Docs-Flobtive-Textfields)
   
 - #### Visuals
   * Graphics
@@ -23,4 +23,4 @@
 - [Meta](Docs-Module-Meta)
 - [Mouse](Docs-Module-Mouse)
 - [SharedObject](Docs-Module-SharedObject)*
-- [Sound](Docs-Module-Sound)*
+- [Sound](Docs-Module-Sound)

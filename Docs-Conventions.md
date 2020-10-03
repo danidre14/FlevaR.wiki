@@ -8,7 +8,7 @@ All common/standard ways of developing with **FlevaR**, and general definitions 
 - [Lifecycle](#lifecycle)
 
 ## Flobtive
-Flobtives are the built-in object types, native to [FlevaR](Docs-FlevaR-Engine). Such flobtives include [Prefabs](Docs-Flobtive-Prefabs), TextFields, Scripts, [Scenes](Docs-Flobtive-Scenes), Sprites, SpriteSheets, Graphics, Paintings, [Sounds](Docs-Module-Sound).
+Flobtives are the built-in object types, native to [FlevaR](Docs-FlevaR-Engine). Such flobtives include [Prefabs](Docs-Flobtive-Prefabs), [Textfields](Docs-Flobtive-Textfields), Scripts, [Scenes](Docs-Flobtive-Scenes), Sprites, SpriteSheets, Graphics, Paintings, [Sounds](Docs-Module-Sound).
 
 ## Modules
 FlevaR Modules are top-level classes whose properties and methods are accessible upon Engine Initializing.

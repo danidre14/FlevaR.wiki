@@ -39,7 +39,7 @@ Method | Description
 **[createSound()](#createsound)** | Create a sound clip and add it to the engine's library.
 **[createSprite()](#createspritename-props-definition)** | Create a sprite and add it to the engine's library.
 **[createSpriteSheet()](#createspritesheetname-config-definitions)** | Create a spritesheet and add it to the engine's library.
-**createTextField()** | Create a textfield and add it to the engine's library.
+**[createTextfield()](#createtextfield)** | Create a textfield and add it to the engine's library.
 **[createTimeout()](#createtimeoutscription-milliseconds-args)** | Calls a scription or evaluates an expression after a specified number of milliseconds.
 **[deleteLoop()](#deleteloopid)** | Deletes existing loop with the speficied id.
 **[deleteTimeout()](#deletetimeoutid)** | Prevents scription in existing timeout from executing.
@@ -85,9 +85,9 @@ Property | Description | Details
 Method | Description
 --: | ---
 **[attachPrefab()](#attachprefab)** | Adds a copy of the prefab flevaclip specified to the stage's heirarchy.
-**attachTextField()** | Adds the specified textfield to the stage.
+**[attachTextfield()](#attachtextfield)** | Adds a copy of the textfield specified to the stage's heirarchy.
 **[removePrefab()](#removeprefabattachedname)** | Removes the prefab flevaclip specified by the attachedName from the stage.
-**removeTextField()** | Removes the specified textfield from the stage.
+**[removeTextfield()](#removetextfieldattachedname)** | Removes the specified textfield from the stage.
 
 #### Order Priority
 - **FlevaClips**
@@ -187,7 +187,7 @@ Adds a copy of the [prefab](docs-flobtive-prefabs) flevaclip specified to the st
 - Props are merged by the order inherited. i.e. Props inherited from prefabs earlier are overwritten by similar props inherited from prefabs later.
 - Prefab onloads are called in the order defined and inherited. i.e. Onloads inherited earlier are called before onloads inherited later; Onloads written earlier are called before onloads inherited later.
 - Attached prefabs persist throughout the [lifecycle](docs-conventions#lifecycle) of the application, until explicitly removed.
-- Attaching a prefab with an `attachedName` already assigned to another prefab causes the old prefab's attached reference to be overwritten. i.e. It can no longer be removed, since it can no longer be detected.
+- Attaching a prefab with an `attachedName` already assigned to another flevaclip causes the old flevaclip's attached reference to be overwritten. i.e. It can no longer be removed, since it can no longer be detected.
 - Onloads on attached prefabs are called right away.
 - Onunloads on attached prefabs are called when the prefab is removed.
 - Additional parameters passed as [scriptions](Docs-Conventions#scription) are also stored as additional prefab onloads.
@@ -284,6 +284,168 @@ _root.attachPrefab(["myPrefab", "myPrefab2", "myPrefab"], { _width: 50 }, functi
 
 -----
 
+### `attachTextfield()`
+Adds a copy of the [textfield](docs-flobtive-textfields) flevaclip specified to the stage's heirarchy.
+
+#### Usages
+- `attachTextfield(name, props, onload)`
+- `attachTextfield(name, props)`
+- `attachTextfield(name, onload)`
+- `attachTextfield(name)`
+- `attachTextfield(props, onload)`
+- `attachTextfield(props)`
+- `attachTextfield(onload)`
+
+#### Parameters
+- name
+  - Types: `string` | `array`
+    `string`: A label to identify the name of a textfield existing in the engine's library.
+    `array`: A list of labels to identify the names of textfields existing in the engine's library.
+  The textfield(s) by which to inherit properties from, when added to stage.
+- props
+  - Type: `object`
+  - Default textfield properties.
+  - Values:
+    Property | Description | Type | Default
+    --: | --- | --- | ---
+    **attachedName** | The textfield's attached name. | `string`
+    **instanceName** | The textfield's reference name. | `string`
+    **_alpha** | The textfield's alpha transparency value. | `number` | `1`
+    **_anchorX** | The textfield's horizontal axis. | `number` | `0`
+    **_anchorY** | The textfield's vertical axis. | `number` | `0`
+    **_backgroundColor** | The textfield's background color. | `string` | **dynamic:** `"none"` <br/> **input:** `"white"` <br/> **password:** `"white"`
+    **_borderColor** | The textfield's border color. | `string` | **dynamic:** `"none"` <br/> **input:** `"green"` <br/> **password:** `"green"`
+    **_fontColor** | The textfield's text color. | `string` | `"black"`
+    **_fontFamily** | The textfield's font family. <br/> *Property not inherited by the password text type.* | `"string"` | **dynamic:** `"Arial, Sans-Serif"` <br/> **input:** `"Arial, Sans-Serif"` <br/> **password:** `"monospace"`
+    **_fontSize** | The textfield's font size, in pixels. <br /> `Min: 8 \| Max: 80` | `number` | `20`
+    **_height** | The vertical dimension of the textfield, in pixels.  <br /> `Min: 1` | `number` | `100`
+    **_lineHeight** | The textfield's height of a line. | <br/> *Property not inherited by the password text type.* | `number` | `_fontSize`
+    **_multiline** | The textfield's multiline text config type. <br/> `true \| false` <br/> *Only set once upon textfield creation* | `boolean` | `true`
+    **_padding** | The textfield's padding value. | `number` | `0`
+    **_rotation** | The textfield's rotation. | `number` | `0`
+    **_text** | The textfield's text content. | `string` | `""`
+    **_textAlign** | The textfield's horizontal alignment of text. | `string` | `"left"`
+    **_type** | The textfield's text type. <br/> `"dynamic" \| "input" \| "password"` <br/> *Only set once upon textfield creation.* | `string` | `"dynamic"`
+    **_visible** | The textfield's visibility. | `boolean` | `true`
+    **_width** | The horizontal dimension of the textfield, in pixels.  <br /> `Min: 1` | `number` | `100`
+    **_wordWrap** | The textfield's wordwrap property. <br/> *Property not inherited by the password text type.* <br/> *Property only inherited by the multiline text config type.* | `boolean` | `true`
+    **_x** | The textfield's horizontal position. | `number` | `0`
+    **_y** | The textfield's vertical position. | `number` | `0`
+  - > For more information, see [Textfield Properties](docs-flobtive-textfields#properties)
+- onload
+  - Types: `function` | `Script`
+    - `function`: The onload function which is called when the textfield is loaded.
+    - `Script`: The script reference which is called when the textfield is loaded.
+  - > The `function` or `Script` returned is used as the textfield's `onunload`.
+
+#### Notes
+- Props are merged by the order written. i.e. Props declared earlier are overwritten by props declared later.
+- Props are merged by the order inherited. i.e. Props inherited from textfields earlier are overwritten by similar props inherited from textfields later.
+- Textfield onloads are called in the order defined and inherited. i.e. Onloads inherited earlier are called before onloads inherited later; Onloads written earlier are called before onloads inherited later.
+- Attached textfields persist throughout the [lifecycle](docs-conventions#lifecycle) of the application, until explicitly removed.
+- Attaching a textfield with an `attachedName` already assigned to another flevaclip causes the old flevaclip's attached reference to be overwritten. i.e. It can no longer be removed, since it can no longer be detected.
+- Onloads on attached textfields are called right away.
+- Onunloads on attached textfields are called when the textfield is removed.
+- Additional parameters passed as [scriptions](Docs-Conventions#scription) are also stored as additional textfield onloads.
+
+#### Example
+Adding a random textfield to the stage:
+```js
+/* Within engine's onload */
+_root.attachTextfield({ _x: 50 }, function onload(textfield) {
+  /* Within textfield's onload */
+
+  flevar.trace(textfield._x);
+  flevar.trace(textfield._y);
+  flevar.trace(textfield._width);
+  flevar.trace(textfield._height);
+  flevar.trace(textfield._text);
+});
+
+/* Output when engine loads */
+// > "Hello World"
+// > 50
+// > 0
+// > 100
+// > 100
+// > ""
+```
+
+Assuming a textfield is already in the engine's library called `"myTextfield"`:
+```js
+/* Within engine's onload */
+flevar.createTextfield("myTextfield", { _x : 40, _y: 20, _width: 300, _text: "Nice initial text" }, function onload(textfield) {
+  /* Within textfield's onload */
+
+  flevar.trace("Hello World");
+})
+```
+
+Adding a textfield to the engine, inheriting from `myTextfield` in the library:
+```js
+/* Within engine's onload */
+_root.attachTextfield("myTextfield", { _x: 50, attachedName: "myAttachedTextfield" }, function onload(textfield) {
+  /* Within textfield's onload */
+
+  flevar.trace(textfield._x);
+  flevar.trace(textfield._y);
+  flevar.trace(textfield._width);
+  flevar.trace(textfield._height);
+  flevar.trace(textfield._text);
+});
+
+/* Output when engine loads */
+// > "Hello World"
+// > 50
+// > 20
+// > 300
+// > 100
+// > "Nice initial text"
+```
+
+Assuming another textfield is already in the engine's library called `"myTextfield2"`:
+```js
+/* Within engine's onload */
+flevar.createTextfield("myTextfield2", { _height: 250 }, function onload(textfield) {
+  /* Within textfield's onload */
+
+  flevar.trace("My 1st onload");
+}, function onload(textfield) {
+  /* Within textfield's onload */
+
+  flevar.trace("My 2nd onload");
+})
+```
+
+Adding a textfield to the engine, inheriting multiple textfields from the library:
+```js
+/* Within engine's onload */
+_root.attachTextfield(["myTextfield", "myTextfield2", "myTextfield"], { _width: 50, _text: "My altered text" }, function onload(textfield) {
+  /* Within textfield's onload */
+
+  flevar.trace(textfield._x);
+  flevar.trace(textfield._y);
+  flevar.trace(textfield._width);
+  flevar.trace(textfield._height);
+  flevar.trace(textfield._text);
+});
+
+/* Output when engine loads */
+// > "Hello World"
+// > "My 1st onload"
+// > "My 2nd onload"
+// > "Hello World"
+// > 40
+// > 20
+// > 50
+// > 250
+// > "My altered text"
+```
+
+<div align="right"><a href="#methods"><i>go to top</i></a></div>
+
+-----
+
 ### `removePrefab(attachedName)`
 Removes the prefab flevaclip specified by the attachedName from the stage.
 
@@ -295,6 +457,23 @@ Removes the prefab flevaclip specified by the attachedName from the stage.
 #### Example
 ```js
 _root.removePrefab("myAttachedPrefab");
+```
+
+<div align="right"><a href="#methods"><i>go to top</i></a></div>
+
+-----
+
+### `removeTextfield(attachedName)`
+Removes the textfield flevaclip specified by the attachedName from the stage.
+
+#### Parameters
+- attachedName
+  - Type: `string`
+  - A label to identify the attached textfield existing in the stage's heirarchy.
+
+#### Example
+```js
+_root.removeTextfield("myAttachedTextfield");
 ```
 
 <div align="right"><a href="#methods"><i>go to top</i></a></div>
@@ -999,6 +1178,88 @@ Create sprite using Graphic:
 
 // create sprite
 flevar.createSprite("my_sprite", flevar.getGraphic("my_graphic"));
+```
+
+<div align="right"><a href="#method-summary"><i>go to top</i></a></div>
+
+-----
+
+### `createTextfield()`
+Create a [textfield](docs-flobtive-textfields) and add it to the engine's library.
+
+#### Usages
+- `createTextfield(name, props, onload)`
+- `createTextfield(name, props)`
+- `createTextfield(name, onload)`
+
+#### Parameters
+- name
+  - Type: `string`
+  The name of the textfield being created. Must be unique to other flevaclip names.
+- props
+  - Type: `object`
+  - Default textfield properties.
+  - Values:
+    Property | Description | Type | Default
+    --: | --- | --- | ---
+    **_alpha** | The textfield's alpha transparency value. | `number` | `1`
+    **_anchorX** | The textfield's horizontal axis. | `number` | `0`
+    **_anchorY** | The textfield's vertical axis. | `number` | `0`
+    **_backgroundColor** | The textfield's background color. | `string` | **dynamic:** `"none"` <br/> **input:** `"white"` <br/> **password:** `"white"`
+    **_borderColor** | The textfield's border color. | `string` | **dynamic:** `"none"` <br/> **input:** `"green"` <br/> **password:** `"green"`
+    **_fontColor** | The textfield's text color. | `string` | `"black"`
+    **_fontFamily** | The textfield's font family. <br/> *Property not inherited by the password text type.* | `"string"` | **dynamic:** `"Arial, Sans-Serif"` <br/> **input:** `"Arial, Sans-Serif"` <br/> **password:** `"monospace"`
+    **_fontSize** | The textfield's font size, in pixels. <br /> `Min: 8 \| Max: 80` | `number` | `20`
+    **_height** | The vertical dimension of the textfield, in pixels.  <br /> `Min: 1` | `number` | `100`
+    **_lineHeight** | The textfield's height of a line. | <br/> *Property not inherited by the password text type.* | `number` | `_fontSize`
+    **_multiline** | The textfield's multiline text config type. <br/> `true \| false` <br/> *Only set once upon textfield creation* | `boolean` | `true`
+    **_padding** | The textfield's padding value. | `number` | `0`
+    **_rotation** | The textfield's rotation. | `number` | `0`
+    **_text** | The textfield's text content. | `string` | `""`
+    **_textAlign** | The textfield's horizontal alignment of text. | `string` | `"left"`
+    **_type** | The textfield's text type. <br/> `"dynamic" \| "input" \| "password"` <br/> *Only set once upon textfield creation.* | `string` | `"dynamic"`
+    **_visible** | The textfield's visibility. | `boolean` | `true`
+    **_width** | The horizontal dimension of the textfield, in pixels.  <br /> `Min: 1` | `number` | `100`
+    **_wordWrap** | The textfield's wordwrap property. <br/> *Property not inherited by the password text type.* <br/> *Property only inherited by the multiline text config type.* | `boolean` | `true`
+    **_x** | The textfield's horizontal position. | `number` | `0`
+    **_y** | The textfield's vertical position. | `number` | `0`
+  - > For more information, see [Textfield Properties](docs-flobtive-textfields#properties)
+- onload
+  - Types: `function` | `Script`
+    - `function`: The onload function which is called when the textfield is loaded.
+    - `Script`: The script reference which is called when the textfield is loaded.
+  - > The `function` or `Script` returned is used as the textfield's `onunload`.
+
+#### Notes
+- Additional parameters passed as [scriptions](Docs-Conventions#scription) are also stored as additional textfield onloads.
+
+#### Example
+Assuming `const createTextfield = flevar.createTextfield;`.
+
+Create a textfield with two onloads, to be used in scenes later:
+```js
+/* Within engine's onload */
+createTextfield("myTextfield", { _x: 50, _text: "Nice initial text" }, function onload(textfield) {
+  /* Within textfield's onload */
+
+  flevar.trace(textfield._x);
+  flevar.trace(textfield._y);
+  flevar.trace(textfield._width);
+  flevar.trace(textfield._height);
+  flevar.trace(textfield._text);
+}, function onload2(textfield) {
+  /* Within textfield's onload */
+
+  flevar.trace("Hello World!");
+});
+
+/* Output if the textfield loads */
+// > 50
+// > 0
+// > 100
+// > 100
+// > "Nice initial text"
+// > "Hello World!"
 ```
 
 <div align="right"><a href="#method-summary"><i>go to top</i></a></div>

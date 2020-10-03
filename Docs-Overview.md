@@ -15,7 +15,7 @@
   * Sprites
   * SpriteSheets
 
-- #### [Scenes](Docs-Flobtive-Scenes)*
+- #### [Scenes](Docs-Flobtive-Scenes)
 - #### Scripts
 
 ### Modules:

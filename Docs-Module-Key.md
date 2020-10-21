@@ -175,7 +175,7 @@ Using the key code:
 // check if spacebar is released
 if(Key.isReleased(32)) {
     // takes screenshot of application
-    flevar.meta.takeScreenShot();
+    flevar.meta.takeScreenshot();
 }
 ```
 
@@ -186,7 +186,7 @@ Using a `Key` module property:
 // check if spacebar is released
 if(Key.isReleased(Key.SPACE)) {
     // takes screenshot of application
-    flevar.meta.takeScreenShot();
+    flevar.meta.takeScreenshot();
 }
 ```
 
@@ -197,7 +197,7 @@ Using a `Key` module property's shortcut identifier:
 // check if spacebar is released
 if(Key.isReleased("space")) {
     // takes screenshot of application
-    flevar.meta.takeScreenShot();
+    flevar.meta.takeScreenshot();
 }
 ```
 

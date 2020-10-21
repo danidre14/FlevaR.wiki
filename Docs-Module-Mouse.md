@@ -185,7 +185,7 @@ Using the mouse code:
 // check if the right mouse button is released
 if(Mouse.isReleased(2)) {
     // takes screenshot of application
-    flevar.meta.takeScreenShot();
+    flevar.meta.takeScreenshot();
 }
 ```
 
@@ -196,7 +196,7 @@ Using a `Mouse` module property:
 // check if the right mouse button is released
 if(Mouse.isReleased(Mouse.RIGHT)) {
     // takes screenshot of application
-    flevar.meta.takeScreenShot();
+    flevar.meta.takeScreenshot();
 }
 ```
 
@@ -207,7 +207,7 @@ Using a `Mouse` module property's shortcut identifier:
 // check if the right mouse button is released
 if(Mouse.isReleased("right")) {
     // takes screenshot of application
-    flevar.meta.takeScreenShot();
+    flevar.meta.takeScreenshot();
 }
 ```
 

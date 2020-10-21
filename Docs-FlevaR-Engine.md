@@ -22,7 +22,7 @@ Property | Description | Details
 **[Mouse](Docs-Module-Mouse)** | The engine's Mouse Module.
 **[SharedObject](Docs-Module-SharedObject)** | The engine's SharedObject Module.
 **[Sound](Docs-Module-Sound)** | The engine's Sound Module.
-**[_root](#root)** | The engine's stage, used to reference stage properties and methods, or flevaclips within the main lifecycle of the application.
+**[_root](#_root)** | The engine's stage, used to reference stage properties and methods, or flevaclips within the main lifecycle of the application.
 
 ## Method Summary
 
@@ -318,7 +318,7 @@ Adds a copy of the [textfield](docs-flobtive-textfields) flevaclip specified to 
     **_fontColor** | The textfield's text color. | `string` | `"black"`
     **_fontFamily** | The textfield's font family. <br/> *Property not inherited by the password text type.* | `"string"` | **dynamic:** `"Arial, Sans-Serif"` <br/> **input:** `"Arial, Sans-Serif"` <br/> **password:** `"monospace"`
     **_fontSize** | The textfield's font size, in pixels. <br /> `Min: 8 \| Max: 80` | `number` | `20`
-    **_height** | The vertical dimension of the textfield, in pixels.  <br /> `Min: 1` | `number` | `100`
+    **_height** | The vertical dimension of the textfield, in pixels.  <br /> `Min: 1` | `number` | `20`
     **_lineHeight** | The textfield's height of a line. | <br/> *Property not inherited by the password text type.* | `number` | `_fontSize`
     **_multiline** | The textfield's multiline text config type. <br/> `true \| false` <br/> *Only set once upon textfield creation* | `boolean` | `true`
     **_padding** | The textfield's padding value. | `number` | `0`

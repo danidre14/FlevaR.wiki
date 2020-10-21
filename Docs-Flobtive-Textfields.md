@@ -15,7 +15,7 @@ Property | Description | Type | Default
 **_fontColor** | The text color of the textfield. | `string` | `"black"`
 **_fontFamily** | The font family of the textfield. <br/> *Property not inherited by the password text type.* | `"string"` | **dynamic:** `"Arial, Sans-Serif"` <br/> **input:** `"Arial, Sans-Serif"` <br/> **password:** `"monospace"`
 **_fontSize** | The textfield's font size, in pixels. <br /> `Min: 8 \| Max: 80` | `number` | `20`
-**_height** | The vertical dimension of the textfield, in pixels.  <br /> `Min: 1` | `number` | `100`
+**_height** | The vertical dimension of the textfield, in pixels.  <br /> `Min: 1` | `number` | `20`
 **_hovered** | A value that indicates whether the textfield is being hovered by the cursor. <br/> `readonly` | `boolean` | `false`
 **_lineHeight** | The height of a line in the textfield. | <br/> *Property not inherited by the password text type.* | `number` | `_fontSize`
 **_padding** | The space between the textfield's borders and its text. | `number` | `0`

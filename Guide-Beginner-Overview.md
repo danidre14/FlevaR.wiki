@@ -15,7 +15,7 @@ Scenes, Prefab, Sprites
 ## End Result
 Here's an idea of what we will be creating in this section:
 
-![first_application](https://i.imgur.com/CBnuSZN.png)
+![first_application](https://i.imgur.com/IAI6B2X.png)
 
 ## Code Review
 You can refer to this code while following the guide:
@@ -29,7 +29,7 @@ You can refer to this code while following the guide:
     <title>First FlevaR Application</title>
     
     <!-- include our engine -->
-    <script defer src="https://cdn.jsdelivr.net/gh/danidre14/FlevaR/dist/1/FlevaR.1.2.0.js"></script>
+    <script defer src="https://unpkg.com/flevar@2.0.1/dist/flevar.js"></script>
 
     <!-- include main application script -->
     <script defer src="main.js"></script>

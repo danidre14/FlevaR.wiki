@@ -12,7 +12,7 @@ Now that we have everything ready for our first test, let's review our code so f
     <title>First FlevaR Application</title>
     
     <!-- include our engine -->
-    <script defer src="https://cdn.jsdelivr.net/gh/danidre14/FlevaR/dist/1/FlevaR.1.2.0.js"></script>
+    <script defer src="https://unpkg.com/flevar@2.0.1/dist/flevar.js"></script>
 
     <!-- include main application script -->
     <script defer src="main.js"></script>
@@ -63,7 +63,7 @@ Flevar(container, { fps: 60}, init);
 
 When ready, view your application by opening your **HTML** file via a live server of your choice. *(This example used VSCode and the "Live Server Extension")*
 
-![first_application](https://i.imgur.com/CBnuSZN.png)
+![first_application](https://i.imgur.com/IAI6B2X.png)
 > Tip: use the `flevar.Meta.takeScreenshot()` method to capture and download an image of the application at that moment in time.
 
 -----

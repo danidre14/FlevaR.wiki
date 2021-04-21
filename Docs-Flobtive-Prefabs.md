@@ -5,7 +5,7 @@
 Property | Description | Type | Default
 --: | --- | --- | ---
 **state** | An object for storing custom attributes / property values that belongs to that flobtive. <br /> When the state object changes, a re-appearance is triggered. <br /> *Cannot be inherited from other flobtives.* | `object` | `{ }`
-**type** | The flobtive's description type. | `readonly`
+**type** | The flobtive's description type. <br /> `readonly`
 **_alpha** | The alpha transparency value of the prefab. <br /> `Min: 0 \| Max: 1` | `number` | `1`
 **_anchorX** | The horizontal axis of the prefab, in percentage. <br /> `Min: 0 \| Max: 100` | `number` | `0`
 **_anchorY** | The vertical axis of the prefab, in percentage.  <br /> `Min: 0 \| Max: 100` | `number` | `0`
@@ -278,8 +278,6 @@ if(prefab.hitTest(_root._xmouse, _root._ymouse, true)) {
 -----
 
 ### `localToGlobal(point, relative)`
-Converts the point object from the stage's global coordinates to the prefab's local coordinates. Global coordinates relate to the top-left corner of the stage. Local coordinates relate to the anchor points of the prefab.
-
 Converts the point object from the prefab's local coordinates to the stage's global coordinates. Local coordinates relate to the anchor points of the prefab. Global coordinates relate to the top-left corner of the stage.
 
 #### Parameters
@@ -292,7 +290,7 @@ Converts the point object from the prefab's local coordinates to the stage's glo
   - Determines whether the local point is rotated relatively from the prefab's `_rotation` property or not.
 
 #### Notes
-- The prefab coordinates are expressed using `_x` and `_y`, because those are the prefab properties that you use to set the x and y values for FlevaClips. However, your generic object uses `x` and `y` without the underscore.
+- The prefab's coordinates are expressed using `_x` and `_y`, because those are the prefab properties that you use to set the x and y values for FlevaClips. However, your generic object uses `x` and `y` without the underscore.
 - The `localToGlobal()` method doesn't return a value, because it changes the values of `x` and `y` in the generic object that you send as the parameter. It changes them from values relative to a specific prefab (local coordinates) to values relative to the stage (global coordinates).
 
 #### Example

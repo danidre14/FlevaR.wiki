@@ -10,9 +10,10 @@ FlevaR is a declarative JavaScript game engine for creating browser games and ap
 
 # Main Features:
 - Creating canvas-based FlevaClips such as textfields and prefabs
-- Managing textures with Graphics/Paintings/Sprites and SpriteSheets
+- Managing textures with Graphics, Paintings, Sprites, and SpriteSheets
 - Handling audio with Sound
-- Easy scene manipulation
+- Simple Scene manipulation
+- Easy stage navigation with VCam
 - Saving/Loading with SharedObjects
 
 ## Built-in:
@@ -21,11 +22,12 @@ FlevaR is a declarative JavaScript game engine for creating browser games and ap
 - Rendering
 - Custom Runtime/Loop
 - Reusable Scripts
+- Virtual Camera
 - Mouse/Key/Sound/SharedObject Modules
 
 
 # [Guide](Guide-Introduction)
-Follow a guide to help you get started on your first FlevaR application.
+Follow a [guide](Guide-Introduction) to help you get started on your first FlevaR application.
 
 # [Documentation](Docs-Overview)
-Visit the docs directly to view the syntax and detailed features.
+Visit the [docs](Docs-Overview) directly to view the syntax and detailed features.

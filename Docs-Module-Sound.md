@@ -45,7 +45,7 @@ Method | Description
 **mute()** | Mutes the sound clip.
 **pause()** | Pauses the sound clip.
 **[\*play()](#play)** | Starts or resumes the playing of the sound clip.
-**\*playClone()** | Creates and plays a unique instance of the sound clip. <br /> Is automatically deleted when ended.
+**\*playClone({ _volume, onend })** | Creates and plays a unique instance of the sound clip. <br /> Is automatically deleted when ended.
 **\*playLoop()** | Plays the sound clip on loop. <br /> Sets sound clip's loop property to true.
 **\*playOnce()** | Resets current time and plays the sound clip once. <br /> Sets sound clip's loop property to false.
 **\*restart()** | Restarts the sound clip.

@@ -20,6 +20,7 @@ Property | Description | Details
 **[Key](Docs-Module-Key)** | The engine's Key Module.
 **[Meta](Docs-Module-Meta)** | The engine's Meta module. | `readonly`
 **[Mouse](Docs-Module-Mouse)** | The engine's Mouse Module.
+**[VCam](Docs-Module-VCam)** | The engine's VCam Module.
 **[SharedObject](Docs-Module-SharedObject)** | The engine's SharedObject Module.
 **[Sound](Docs-Module-Sound)** | The engine's Sound Module.
 **[_root](#_root)** | The engine's stage, used to reference stage properties and methods, or flevaclips within the main lifecycle of the application.
@@ -75,10 +76,8 @@ Property | Description | Details
 **_height** | The vertical dimension of the stage, in pixels. | `readonly`
 **_scene** | The current scene being used. | `readonly`
 **_width** | The horizontal dimension of the stage, in pixels. | `readonly`
-**_xmouse** | The horizontal position / x coordinate of the mouse relative to the coordinates of the stage, in pixels. | Smaller values to the left, larger values to the right. | `readonly`
-**_ymouse** | The vertical position / y coordinate of the mouse relative to the coordinates of the stage, in pixels. | Smaller values to the top, larger values to the bottom. | `readonly`
-**_xmouseMov** | The horizontal movement of the mouse coordinates, in pixels. | Negative values when moved left, positive values when moved right. | `readonly`
-**_ymouseMov** | The vertical movement of the mouse coordinates, in pixels. | Negative values when moved up, positive values when moved down. | `readonly`
+**_xmouse** | The horizontal position / x coordinate of the mouse relative to the coordinates of the stage, in pixels. <br /> *Smaller values to the left, larger values to the right.* | `readonly`
+**_ymouse** | The vertical position / y coordinate of the mouse relative to the coordinates of the stage, in pixels. <br /> *Smaller values to the top, larger values to the bottom.* | `readonly`
 
 #### Methods
 

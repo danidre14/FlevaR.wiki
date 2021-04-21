@@ -5,7 +5,7 @@
 Property | Description | Type | Default
 --: | --- | --- | ---
 **state** | An object for storing custom attributes / property values that belongs to that flobtive. <br /> When the state object changes, a re-appearance is triggered. <br /> *Cannot be inherited from other flobtives.* | `object` | `{ }`
-**type** | The flobtive's description type. | `readonly`
+**type** | The flobtive's description type. <br /> `readonly`
 **_alpha** | The alpha transparency value of the textfield. <br /> `Min: 0 \| Max: 1` | `number` | `1`
 **_anchorX** | The horizontal axis of the textfield, in percentage. <br /> `Min: 0 \| Max: 100` | `number` | `0`
 **_anchorY** | The vertical axis of the textfield, in percentage.  <br /> `Min: 0 \| Max: 100` | `number` | `0`

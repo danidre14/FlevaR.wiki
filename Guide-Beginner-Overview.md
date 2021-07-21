@@ -29,7 +29,7 @@ You can refer to this code while following the guide:
     <title>First FlevaR Application</title>
     
     <!-- include our engine -->
-    <script defer src="https://unpkg.com/flevar@2.0.1/dist/flevar.js"></script>
+    <script src="https://unpkg.com/flevar@2.0.1/dist/flevar.js"></script>
 
     <!-- include main application script -->
     <script defer src="main.js"></script>

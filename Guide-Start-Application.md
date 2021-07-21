@@ -12,7 +12,7 @@ Now that we have everything ready for our first test, let's review our code so f
     <title>First FlevaR Application</title>
     
     <!-- include our engine -->
-    <script defer src="https://unpkg.com/flevar@2.0.1/dist/flevar.js"></script>
+    <script src="https://unpkg.com/flevar@2.0.1/dist/flevar.js"></script>
 
     <!-- include main application script -->
     <script defer src="main.js"></script>

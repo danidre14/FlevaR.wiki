@@ -1,6 +1,6 @@
 # Welcome to the FlevaR wiki!
 
-FlevaR is a declarative JavaScript game engine for creating browser games and applications.
+FlevaR is a declarative JavaScript game engine for creating 2D browser games and applications.
 ![flevar_logo](https://github.com/danidre14/FlevaR/raw/master/assets/logo.svg?sanitize=true)
 
 ### The engine mainly revolves around:

@@ -12,9 +12,9 @@ Property | Description | Details
 
 Method | Description
 --: | ---
-**[addPrefab](#addprefab)** | Adds a copy of the prefab flevaclip specified to the scene's heirarchy.
+**[addPrefab()](#addprefab)** | Adds a copy of the prefab flevaclip specified to the scene's heirarchy.
 **[addScript()](#addscriptscript)** | Adds a copy of the script specified to the scene's heirarchy.
-**[addTextfield](#addtextfield)** | Adds a copy of the textfield flevaclip specified to the scene's heirarchy.
+**[addTextfield()](#addtextfield)** | Adds a copy of the textfield flevaclip specified to the scene's heirarchy.
 **[changeState()](#changestatekey-value)** | Modifies the scene's state by creating or replacing the attribute specified. <br/> Triggers a re-appearance.
 **[setAppearance()](#setappearanceappearance)** | Sets the appearance function of the scene, modifiable by state.
 **[setState()](#setstatestate)** | Merges the scene's current state with the object specified or evaluated from any functions specified. <br/> Triggers a re-appearance.

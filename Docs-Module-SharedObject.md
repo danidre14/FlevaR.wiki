@@ -34,12 +34,13 @@
 
 ## Creating a SharedObject:
 
-To create a **SharedObject**, we do not call the constructor of the object. Instead we call the `getLocal()` static method. The `getLocal()` method determines if an object exists and if it does, opens it for reading; if it doesn't exist, it creates a new one. Then, a shared object instance is returned.
+To create a **SharedObject**, we do not call the constructor of the object. Instead we call the `getLocal()` static method. The `getLocal()` method determines if an object exists and if it does, opens it for reading; if it doesn't exist, it creates a new one. Then, a shared object instance is returned. By default, variables with the same shared object instances inherit the same properties and methods, unless the object was created with the persist parameter set to false;
 
 ```js
 const SharedObject = flevar.SharedObject;
-const mySharedObject = SharedObject.getLocal("my_sharedobject");
+const mySharedObject = await SharedObject.getLocal("my_sharedobject");
 ```
+> Note: `getLocal()` is an asynchronous method.
 
 All **SharedObjects** have a property called `data` . This property is an object, and is used to store user data. The variables that we want to save in our application are added as properties of the **SharedObject**'s data container:
 
@@ -73,15 +74,26 @@ await mySharedObject.clear();
 > Note: `clear()` is an asynchronous method.
 
 ## Manipulating SharedObject Data:
-Variables with the same shared object instances inherit the same properties and methods:
+By default, variables with the same shared object instances inherit the same properties and methods:
 
 ```js
 // both my_so_1 and my_so_2 use the my_so shared object instance.
-const my_so_1 = SharedObject.getLocal("my_so");
-const my_so_2 = SharedObject.getLocal("my_so");
+const my_so_1 = await SharedObject.getLocal("my_so");
+const my_so_2 = await SharedObject.getLocal("my_so");
 
 trace(my_so_1.data === my_so_2.data);
 // true
+```
+
+Unless the object was created with the persist parameter set to false:
+
+```js
+// both my_so_1 and my_so_2 use the my_so shared object instance.
+const my_so_1 = await SharedObject.getLocal("my_so", false);
+const my_so_2 = await SharedObject.getLocal("my_so", false);
+
+trace(my_so_1.data === my_so_2.data);
+// false
 ```
 
 Do not assign values directly to the data property of a shared object, as in `my_so.data = someValue;`. FlevaR ignores these assignments.
@@ -91,7 +103,7 @@ To delete attributes for local shared objects, use code such as `delete my_so.da
 To create private values for a shared object (values that are available only to the client instance while the object is in use and are not stored with the object when it is flushed) create properties that are not named data to store them, as shown in the following example:
 
 ```js
-const my_so = SharedObject.getLocal("foo");
+const my_so = await SharedObject.getLocal("foo");
 my_so.color = "green";
 my_so.team = "The Green Machine";
 my_so.artist = "Green Day";

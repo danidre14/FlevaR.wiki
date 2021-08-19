@@ -10,7 +10,7 @@ Property | Description | Type | Default
 **_anchorX** | The horizontal axis of the prefab, in percentage. <br /> `Min: 0 \| Max: 100` | `number` | `0`
 **_anchorY** | The vertical axis of the prefab, in percentage.  <br /> `Min: 0 \| Max: 100` | `number` | `0`
 **_height** | The vertical dimension of the prefab, in pixels. | `number` | `100`
-**_hovered** | A value that indicates whether the prefab is being hovered by the cursor. <br/> `readonly` | `boolean` | `false`
+**_hovered** | A value that indicates whether the prefab is being hovered by the cursor. <br/> Only available when the prefab has an **onClick()** event handler. <br/> `readonly` | `boolean` | `false`
 **_rotation** | The rotation of the prefab, in degrees, from its original orientation. <br /> `Min: -179 \| Max: 180` | `number` | `0`
 **_visible** | A value that indicates whether the prefab is visible. | `boolean` | `true`
 **_width** | The horizontal dimension of the prefab, in pixels. | `number` | `100`

@@ -24,3 +24,4 @@
 - [Mouse](Docs-Module-Mouse)
 - [SharedObject](Docs-Module-SharedObject)*
 - [Sound](Docs-Module-Sound)
+- [VCam](Docs-Module-VCam)

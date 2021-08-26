@@ -3,13 +3,17 @@
 ## Config Props
 Prop | Description | Type | Default
 --: | --- | --- | ---
+**_height** | The vertical dimension of the application, in pixels | `number` | `500`
+**_width** | The horizontal dimension of the application, in pixels | `number` | `600`
 **fps** | The application's fps. | `number` | `30`
-**height** | The vertical dimension of the application, in pixels | `number` | `500`
+**graphicPath** | The default location for graphics. | `string` | `"assets"`
+**graphicType** | The default type for graphics. | `string` | `"png"`
 **name** | The application's name. | `string` | `"flevar_application"`
+**soundPath** | The default location for sounds. | `string` | `"assets"`
+**soundType** | The default type for sounds. | `string` | `"mp3"`
 **useEditor** | A value that indicates whether or not to use a helper tool that assists in app testing, such as showing bounds. | `boolean` | `false`
 **useLoader** | A value that indicates whether the assets are preloaded or not. | `boolean` | `true`
-**useFlevaScript** | A value that indicates whether the application is run with JavaScript (`false`), or FlevaScript (`true`). | `boolean` | `false`
-**width** | The horizontal dimension of the application, in pixels | `number` | `600`
+~~**useFlevaScript**~~ | ~~A value that indicates whether the application is run with JavaScript (`false`), or FlevaScript (`true`).~~ <br/> *Disabled* | ~~`boolean`~~ | ~~`false`~~
 
 ## Property Summary
 

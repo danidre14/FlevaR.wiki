@@ -34,6 +34,7 @@ Property | Description | Details
 Method | Description
 --: | ---
 **[addScript()](#addscriptscript)** | Adds a copy of the script specified to the engine's heirarchy.
+**callScript()** | Executes a specified script.
 **[changeState()](#changestatekey-value)** | Modifies the engine's state by creating or replacing the attribute specified.
 **[createGraphic()](#creategraphic)** | Create a graphic and add it to the engine's library.
 **[createLoop()](#createloop)** | Creates a loop that executes a specified scription or evaluates an expression multiple times, at set time intervals specified in milliseconds.

@@ -17,7 +17,7 @@ FlevaR is a declarative JavaScript game engine for creating 2D browser games and
 - Saving/Loading with SharedObjects
 
 ## Built-in:
-- Pre-Loader
+- Asset Pre-Loader
 - FlevaClip collision detection
 - Rendering
 - Custom Runtime/Loop

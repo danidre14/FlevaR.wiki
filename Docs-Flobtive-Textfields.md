@@ -11,7 +11,7 @@ Property | Description | Type | Default
 **_anchorY** | The vertical axis of the textfield, in percentage.  <br /> `Min: 0 \| Max: 100` | `number` | `0`
 **_backgroundColor** | The background color of the textfield. | `string` | **dynamic:** `"none"` <br/> **input:** `"white"` <br/> **password:** `"white"`
 **_borderColor** | The border color of the textfield. | `string` | **dynamic:** `"none"` <br/> **input:** `"green"` <br/> **password:** `"green"`
-**_focused** | A value that indicates whether the textfield is selected. <br/> *Property not inherited by the dynamic text type.* | `boolean` | `false`
+**_focused** | A value that indicates whether the textfield is selected. <br/> *Property not inherited by the dynamic text type.* <br/> `readonly` | `boolean` | `false`
 **_fontColor** | The text color of the textfield. | `string` | `"black"`
 **_fontFamily** | The font family of the textfield. <br/> *Property not inherited by the password text type.* | `"string"` | **dynamic:** `"Arial, Sans-Serif"` <br/> **input:** `"Arial, Sans-Serif"` <br/> **password:** `"monospace"`
 **_fontSize** | The textfield's font size, in pixels. <br /> `Min: 8 \| Max: 80` | `number` | `20`

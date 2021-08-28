@@ -4,18 +4,18 @@
 
 Property | Description | Type | Default
 --: | --- | --- | ---
-**state** | An object for storing custom attributes / property values that belongs to that flobtive. <br /> When the state object changes, a re-appearance is triggered. <br /> *Cannot be inherited from other flobtives.* | `object` | `{ }`
-**type** | The flobtive's description type. <br /> `readonly`
-**_alpha** | The alpha transparency value of the prefab. <br /> `Min: 0 \| Max: 1` | `number` | `1`
-**_anchorX** | The horizontal axis of the prefab, in percentage. <br /> `Min: 0 \| Max: 100` | `number` | `0`
-**_anchorY** | The vertical axis of the prefab, in percentage.  <br /> `Min: 0 \| Max: 100` | `number` | `0`
+**state** | An object for storing custom attributes / property values that belongs to that flobtive. <br/> When the state object changes, a re-appearance is triggered. <br/> *Cannot be inherited from other flobtives.* | `object` | `{ }`
+**type** | The flobtive's description type. <br/> `readonly`
+**_alpha** | The alpha transparency value of the prefab. <br/> `Min: 0 \| Max: 1` | `number` | `1`
+**_anchorX** | The horizontal axis of the prefab, in percentage. <br/> `Min: 0 \| Max: 100` | `number` | `0`
+**_anchorY** | The vertical axis of the prefab, in percentage. <br/> `Min: 0 \| Max: 100` | `number` | `0`
 **_height** | The vertical dimension of the prefab, in pixels. | `number` | `100`
 **_hovered** | A value that indicates whether the prefab is being hovered by the cursor. <br/> Only available when the prefab has an **onClick()** event handler. <br/> `readonly` | `boolean` | `false`
-**_rotation** | The rotation of the prefab, in degrees, from its original orientation. <br /> `Min: -179 \| Max: 180` | `number` | `0`
+**_rotation** | The rotation of the prefab, in degrees, from its original orientation. <br/> `Min: -179 \| Max: 180` | `number` | `0`
 **_visible** | A value that indicates whether the prefab is visible. | `boolean` | `true`
 **_width** | The horizontal dimension of the prefab, in pixels. | `number` | `100`
-**_x** | The horizontal position / x coordinate of a prefab relative to the coordinates of the stage. <br /> *Smaller values to the left, larger values to the right.* | `number` | `0`
-**_y** | The vertical position / y coordinate of a prefab relative to the coordinates of the stage. <br /> *Smaller values to the top, larger values to the bottom.* | `number` | `0`
+**_x** | The horizontal position / x coordinate of a prefab relative to the coordinates of the stage. <br/> *Smaller values to the left, larger values to the right.* | `number` | `0`
+**_y** | The vertical position / y coordinate of a prefab relative to the coordinates of the stage. <br/> *Smaller values to the top, larger values to the bottom.* | `number` | `0`
 
 ## Event Summary
 
@@ -194,7 +194,7 @@ flevar.trace(myPoint);
 
 // > { x: -50, y: 80 }
 ```
-> Note: The above example may yield `{ x: 50.00000000000001, y: 80 }` <br /> JavaScript's rounding behavior means that either coordinate could still be a float, and should be expected as such. <br /> You can convert them to integers using `Math.round()`, `Math.ceil()`, or `Math.floor()` as needed.
+> Note: The above example may yield `{ x: 50.00000000000001, y: 80 }` <br/> JavaScript's rounding behavior means that either coordinate could still be a float, and should be expected as such. <br/> You can convert them to integers using `Math.round()`, `Math.ceil()`, or `Math.floor()` as needed.
 
 The local point `(-80, -50)` is rotated relatively to the prefab's `_rotation`, becoming `(-50, 80)`.
 
@@ -325,7 +325,7 @@ flevar.trace(myPoint);
 
 // > { x: 20, y: 50 }
 ```
-> Note: The above example may yield `{ x: 20, y: 50.00000000000001 }` <br /> JavaScript's rounding behavior means that either coordinate could still be a float, and should be expected as such. <br /> You can convert them to integers using `Math.round()`, `Math.ceil()`, or `Math.floor()` as needed.
+> Note: The above example may yield `{ x: 20, y: 50.00000000000001 }` <br/> JavaScript's rounding behavior means that either coordinate could still be a float, and should be expected as such. <br/> You can convert them to integers using `Math.round()`, `Math.ceil()`, or `Math.floor()` as needed.
 
 The local point `(-50, 80)` is rotated relatively from the prefab's `_rotation`, then mapped relative to the stage, becoming the global point `(20, 50)`.
 

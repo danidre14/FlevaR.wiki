@@ -26,13 +26,13 @@ A sound clip is obtained by calling the `Sound` module with the sound clip's nam
 Property | Description | Type | Default
 --: | --- | --- | ---
 **type** | The flobtive's description type. | `readonly`
-**hasLoaded** | A value that indicates whether the sound clip has been loaded or not <br /> `readonly` | `boolean`
+**hasLoaded** | A value that indicates whether the sound clip has been loaded or not <br/> `readonly` | `boolean`
 **_volume** | The volume of the sound clip. | `number` | `100`
 **_loop** | A value that indicates whether the sound clip should start over again when finished. | `boolean` | `false`
 **_time** | The current playback position of the sound clip in seconds. | `number` | `0`
-**_paused** | A value that indicates whether the sound clip is paused or not <br /> `readonly` | `boolean` | `true`
-**_muted** | A value that indicates whether the sound clip is muted or not <br /> `readonly` | `boolean` | `false`
-**_duration** | The length of the sound clip in seconds. <br /> `readonly` | `boolean`
+**_paused** | A value that indicates whether the sound clip is paused or not <br/> `readonly` | `boolean` | `true`
+**_muted** | A value that indicates whether the sound clip is muted or not <br/> `readonly` | `boolean` | `false`
+**_duration** | The length of the sound clip in seconds. <br/> `readonly` | `boolean`
 
 
 ## Method Summary
@@ -45,9 +45,9 @@ Method | Description
 **mute()** | Mutes the sound clip.
 **pause()** | Pauses the sound clip.
 **[\*play()](#play)** | Starts or resumes the playing of the sound clip.
-**\*playClone({ _volume, onend })** | Creates and plays a unique instance of the sound clip. <br /> Is automatically deleted when ended.
-**\*playLoop()** | Plays the sound clip on loop. <br /> Sets sound clip's loop property to true.
-**\*playOnce()** | Resets current time and plays the sound clip once. <br /> Sets sound clip's loop property to false.
+**\*playClone({ _volume, onend })** | Creates and plays a unique instance of the sound clip. <br/> Is automatically deleted when ended.
+**\*playLoop()** | Plays the sound clip on loop. <br/> Sets sound clip's loop property to true.
+**\*playOnce()** | Resets current time and plays the sound clip once. <br/> Sets sound clip's loop property to false.
 **\*restart()** | Restarts the sound clip.
 **stop()** | Resets the current time and stops the playing of the sound clip.
 **unmute()** | Unmutes the sound clip.

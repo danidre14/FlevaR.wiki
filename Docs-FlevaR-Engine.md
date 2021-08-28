@@ -51,8 +51,8 @@ Method | Description
 **[deleteTimeout()](#deletetimeoutid)** | Prevents scription in existing timeout from executing.
 **getGraphic()** | Get signature of the graphic specified.
 **getPainting()** | Get signature of the painting specified.
-**getRawGraphic()** | Gets raw visual of a graphic with the specified name, if it has been loaded. <br /> *Useful when drawing images in paintings.*
-**getRawSprite()** | Gets raw visual of a sprite with the specified name, if it has been loaded. <br /> *Useful when drawing images in paintings.*
+**getRawGraphic()** | Gets raw visual of a graphic with the specified name, if it has been loaded. <br/> *Useful when drawing images in paintings.*
+**getRawSprite()** | Gets raw visual of a sprite with the specified name, if it has been loaded. <br/> *Useful when drawing images in paintings.*
 **getScript()** | Get signature of the script specified.
 **getSound()** | Get signature of the sound specified.
 **getSprite()** | Get signature of the sprite specified.
@@ -63,7 +63,7 @@ Method | Description
 **[setState()](#setstatestate)** | Merges the prefab's current state with the object specified or evaluated from any functions specified.
 **sleep()** | Halts the runtime for the amount of seconds specified.
 **[trace()](#tracevalue)** | Display a value in the output panel.
-**[useScene()](#usescenename)** | Unloads the current active scene and loads the specified scene. <br /> *Ignored if specified scene is already the current active scene.*
+**[useScene()](#usescenename)** | Unloads the current active scene and loads the specified scene. <br/> *Ignored if specified scene is already the current active scene.*
 **[useState()](#usestatestate)** | Overwrites the prefab's current state with the object specified or evaluated from any functions specified.
 **utils()** | Utility functions.
 
@@ -81,8 +81,8 @@ Property | Description | Details
 **_height** | The vertical dimension of the stage, in pixels. | `readonly`
 **_scene** | The current scene being used. | `readonly`
 **_width** | The horizontal dimension of the stage, in pixels. | `readonly`
-**_xmouse** | The horizontal position / x coordinate of the mouse relative to the coordinates of the stage, in pixels. <br /> *Smaller values to the left, larger values to the right.* | `readonly`
-**_ymouse** | The vertical position / y coordinate of the mouse relative to the coordinates of the stage, in pixels. <br /> *Smaller values to the top, larger values to the bottom.* | `readonly`
+**_xmouse** | The horizontal position / x coordinate of the mouse relative to the coordinates of the stage, in pixels. <br/> *Smaller values to the left, larger values to the right.* | `readonly`
+**_ymouse** | The vertical position / y coordinate of the mouse relative to the coordinates of the stage, in pixels. <br/> *Smaller values to the top, larger values to the bottom.* | `readonly`
 
 #### Methods
 
@@ -321,9 +321,9 @@ Adds a copy of the [textfield](docs-flobtive-textfields) flevaclip specified to 
     **_borderColor** | The textfield's border color. | `string` | **dynamic:** `"none"` <br/> **input:** `"green"` <br/> **password:** `"green"`
     **_fontColor** | The textfield's text color. | `string` | `"black"`
     **_fontFamily** | The textfield's font family. <br/> *Property not inherited by the password text type.* | `"string"` | **dynamic:** `"Arial, sans-serif"` <br/> **input:** `"Arial, sans-serif"` <br/> **password:** `"monospace"`
-    **_fontSize** | The textfield's font size, in pixels. <br /> `Min: 8 \| Max: 80` | `number` | `20`
-    **_height** | The vertical dimension of the textfield, in pixels.  <br /> `Min: 2` | `number` | `20`
-    **_lineHeight** | The textfield's height of a line. <br/> *Property not inherited by the password text type.* | `number` | `_fontSize`
+    **_fontSize** | The textfield's font size, in pixels. <br/> `Min: 8 \| Max: 80` | `number` | `20`
+    **_height** | The vertical dimension of the textfield, in pixels. <br/> `Min: 2` | `number` | `20`
+    **_lineHeight** | The textfield's height of a line. <br/> *Property not inherited by the password text type.* <br/> `Min: 1` | `number` | `_fontSize`
     **_multiline** | The textfield's multiline text config type. <br/> `true \| false` <br/> *Only set once upon textfield creation* | `boolean` | `true`
     **_padding** | The textfield's padding value. | `number` | `0`
     **_rotation** | The textfield's rotation. | `number` | `0`
@@ -331,7 +331,7 @@ Adds a copy of the [textfield](docs-flobtive-textfields) flevaclip specified to 
     **_textAlign** | The textfield's horizontal alignment of text. | `string` | `"left"`
     **_type** | The textfield's text type. <br/> `"dynamic" \| "input" \| "password"` <br/> *Only set once upon textfield creation.* | `string` | `"dynamic"`
     **_visible** | The textfield's visibility. | `boolean` | `true`
-    **_width** | The horizontal dimension of the textfield, in pixels.  <br /> `Min: 2` | `number` | `100`
+    **_width** | The horizontal dimension of the textfield, in pixels. <br/> `Min: 2` | `number` | `100`
     **_wordWrap** | The textfield's wordwrap property. <br/> *Property not inherited by the password text type.* <br/> *Property only inherited by the multiline text config type.* | `boolean` | `true`
     **_x** | The textfield's horizontal position. | `number` | `0`
     **_y** | The textfield's vertical position. | `number` | `0`
@@ -622,7 +622,7 @@ Create a graphic and add it to the engine's library.
 - If the name of the image is different from the name of the graphic, send the image's name with the config's `_name` property.
 - Supported image types include: `jpg`, `jpeg`, `png`, `svg`, `cur`, `bmp`, `ico`, `webp`
 - Only the first frame from `gif`s is used as the graphic.
-- Images from other websites will only work if the remote server sets the following header appropriately: <br /> `Access-Control-Allow-Origin "*"` <br /><br /> If the information is foreign to you, [click here](https://developer.mozilla.org/en-US/docs/Web/HTML/CORS_enabled_image), or [click here](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/crossorigin) for more information.
+- Images from other websites will only work if the remote server sets the following header appropriately: <br/> `Access-Control-Allow-Origin "*"` <br/><br /> If the information is foreign to you, [click here](https://developer.mozilla.org/en-US/docs/Web/HTML/CORS_enabled_image), or [click here](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/crossorigin) for more information.
 
 #### Examples
 Assuming `const createGraphic = flevar.createGraphic;`.
@@ -669,7 +669,7 @@ Creates a loop that executes a specified [scription](Docs-Conventions#scription)
     - `Script`: A reference to an existing Script in the engine's library, to be executed every interval.
 - milliseconds
   - Type: `number`
-  - The intervals (in milliseconds) on how often to execute the code. <br /> *If the value is less than 10, the value 10 is used.*
+  - The intervals (in milliseconds) on how often to execute the code. <br/> *If the value is less than 10, the value 10 is used.*
   - Default: `1000`
 - options
   - Type: `object`
@@ -677,8 +677,8 @@ Creates a loop that executes a specified [scription](Docs-Conventions#scription)
   - Values:
     Property | Description | Type | Default
     --: | --- | --- | ---
-    **ms** | The intervals (in milliseconds) on how often to execute the code. <br /> *If the value is less than 10, the value 10 is used.* | `number` | `1000`
-    **loops** | The amount of times to execute the code. <br /> *If the value is 0, the loop runs until deleted.* | `number` | `0`
+    **ms** | The intervals (in milliseconds) on how often to execute the code. <br/> *If the value is less than 10, the value 10 is used.* | `number` | `1000`
+    **loops** | The amount of times to execute the code. <br/> *If the value is 0, the loop runs until deleted.* | `number` | `0`
     **startNow** | A value that indicates whether the loop starts immediately, or after the milliseconds declared. | `boolean` | `false`
     **skipOlds** | A value that indicates whether the loops queue up if executed asynchronously, or if they are skipped | `boolean` | `false`
 - args
@@ -687,7 +687,7 @@ Creates a loop that executes a specified [scription](Docs-Conventions#scription)
 
 #### Returns
 - Type: `string`
-  - A string representing the `ID` value of the loop that is set. <br /> *Use this value with the [deleteLoop()](#deleteloopid) method to cancel the loop.*
+  - A string representing the `ID` value of the loop that is set. <br/> *Use this value with the [deleteLoop()](#deleteloopid) method to cancel the loop.*
 
 #### Example
 Assuming `const createLoop = flevar.createLoop;`
@@ -769,7 +769,7 @@ createPainting("myPainting", function(ctx, props) {
   ctx.fillRect(_x, _y, _width, _height);
 });
 ```
-> Note: As noticed, `_x, _y, _width, _height` obtain the values of `props._x, props._y, props._width, props._height` respectfully. <br /><br /> If the syntax is foreign to you, take a look at [object descructuring](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment#Object_destructuring).
+> Note: As noticed, `_x, _y, _width, _height` obtain the values of `props._x, props._y, props._width, props._height` respectfully. <br/><br /> If the syntax is foreign to you, take a look at [object descructuring](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment#Object_destructuring).
 
 Assuming a graphic has been created, called `"myGraphic"`:
 
@@ -1038,8 +1038,8 @@ Each individual element in the `props` array.
 - If only using 1 definition, that definition can be passed outside of the expected array for the `definitions` parameter.
 - If only using 1 definition, that prop object can be passed outside the expected array for the `props` property in the `config` parameter.
 - Scripts and functions use canvas' 2D context for the spritesheet's individual visuals.
-- `(context, {_x, _y, _width, _height})` parameters are passed to Scripts and functions. <br /> `_x` and `_y` parameters are always `0` when defining spritesheets' individual frames.
-- options parameter is optional, and can be ommitted. <br />`createSprite(name, definition)` also works, instead of sending an empty options object.
+- `(context, {_x, _y, _width, _height})` parameters are passed to Scripts and functions. <br/> `_x` and `_y` parameters are always `0` when defining spritesheets' individual frames.
+- options parameter is optional, and can be ommitted. <br/>`createSprite(name, definition)` also works, instead of sending an empty options object.
 
 #### Example
 Assuming a 64x32 Graphic was previously created with a 2 frame sequence, each in size 32x32.
@@ -1131,8 +1131,8 @@ Create a sprite and add it to the engine's library.
 
 #### Notes
 - Scripts and functions use canvas' 2D context for the sprite's visuals.
-- `(context, {_x, _y, _width, _height})` parameters are passed to Scripts and functions. <br /> `_x` and `_y` parameters are always `0` when defining sprites.
-- options parameter is optional, and can be ommitted. <br />`createSprite(name, definition)` also works, instead of sending an empty options object.
+- `(context, {_x, _y, _width, _height})` parameters are passed to Scripts and functions. <br/> `_x` and `_y` parameters are always `0` when defining sprites.
+- options parameter is optional, and can be ommitted. <br/>`createSprite(name, definition)` also works, instead of sending an empty options object.
 
 #### Example
 Create a sprite using function:
@@ -1213,9 +1213,9 @@ Create a [textfield](docs-flobtive-textfields) and add it to the engine's librar
     **_borderColor** | The textfield's border color. | `string` | **dynamic:** `"none"` <br/> **input:** `"green"` <br/> **password:** `"green"`
     **_fontColor** | The textfield's text color. | `string` | `"black"`
     **_fontFamily** | The textfield's font family. <br/> *Property not inherited by the password text type.* | `"string"` | **dynamic:** `"Arial, sans-serif"` <br/> **input:** `"Arial, sans-serif"` <br/> **password:** `"monospace"`
-    **_fontSize** | The textfield's font size, in pixels. <br /> `Min: 8 \| Max: 80` | `number` | `20`
-    **_height** | The vertical dimension of the textfield, in pixels.  <br /> `Min: 2` | `number` | `100`
-    **_lineHeight** | The textfield's height of a line. <br/> *Property not inherited by the password text type.* | `number` | `_fontSize`
+    **_fontSize** | The textfield's font size, in pixels. <br/> `Min: 8 \| Max: 80` | `number` | `20`
+    **_height** | The vertical dimension of the textfield, in pixels. <br/> `Min: 2` | `number` | `100`
+    **_lineHeight** | The textfield's height of a line. <br/> *Property not inherited by the password text type.* <br/> `Min: 1` | `number` | `_fontSize`
     **_multiline** | The textfield's multiline text config type. <br/> `true \| false` <br/> *Only set once upon textfield creation* | `boolean` | `true`
     **_padding** | The textfield's padding value. | `number` | `0`
     **_rotation** | The textfield's rotation. | `number` | `0`
@@ -1223,7 +1223,7 @@ Create a [textfield](docs-flobtive-textfields) and add it to the engine's librar
     **_textAlign** | The textfield's horizontal alignment of text. | `string` | `"left"`
     **_type** | The textfield's text type. <br/> `"dynamic" \| "input" \| "password"` <br/> *Only set once upon textfield creation.* | `string` | `"dynamic"`
     **_visible** | The textfield's visibility. | `boolean` | `true`
-    **_width** | The horizontal dimension of the textfield, in pixels.  <br /> `Min: 2` | `number` | `100`
+    **_width** | The horizontal dimension of the textfield, in pixels. <br/> `Min: 2` | `number` | `100`
     **_wordWrap** | The textfield's wordwrap property. <br/> *Property not inherited by the password text type.* <br/> *Property only inherited by the multiline text config type.* | `boolean` | `true`
     **_x** | The textfield's horizontal position. | `number` | `0`
     **_y** | The textfield's vertical position. | `number` | `0`
@@ -1280,7 +1280,7 @@ Calls a [scription](Docs-Conventions#scription) or evaluates an expression after
     - `Script`: A reference to an existing Script that will be executed.
 - milliseconds
   - Type: `number`
-  - The number of milliseconds to wait before executing the code. <br /> *If omitted, the value 0 is used.*
+  - The number of milliseconds to wait before executing the code. <br/> *If omitted, the value 0 is used.*
   - Default: `0`
 - args
   - Optional
@@ -1288,7 +1288,7 @@ Calls a [scription](Docs-Conventions#scription) or evaluates an expression after
 
 #### Returns
 - Type: `string`
-  - A string representing the `ID` value of the timer that is set. <br /> *Use this value with the [deleteTimeout()](#deletetimeoutid) method to cancel the timer.*
+  - A string representing the `ID` value of the timer that is set. <br/> *Use this value with the [deleteTimeout()](#deletetimeoutid) method to cancel the timer.*
 
 #### Example
 Assuming `const createTimeout = flevar.createTimeout;`

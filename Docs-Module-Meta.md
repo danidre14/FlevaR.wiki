@@ -4,7 +4,7 @@
 
 Property | Description | Details
 --: | --- | --:
-**clipboard** | The engine's clipboard. | Used with textfields. <br /> `readonly`
+**clipboard** | The engine's clipboard. | Used with textfields. <br/> `readonly`
 **FPS** | The engine's frames per second. | `readonly`
 **loops** | Number of active loops. | `readonly`
 **SPF** | The engine's seconds per frame. | `readonly`

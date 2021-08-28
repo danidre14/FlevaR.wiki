@@ -4,20 +4,20 @@
 
 Property | Description | Type | Default
 --: | --- | --- | ---
-**type** | The flobtive's description type. <br /> `readonly`
-**_anchorX** | The horizontal axis of the virtual camera, in percentage. <br /> `Min: 0 \| Max: 100` | `number` | `0`
-**_anchorY** | The vertical axis of the virtual camera, in percentage.  <br /> `Min: 0 \| Max: 100` | `number` | `0`
+**type** | The flobtive's description type. <br/> `readonly`
+**_anchorX** | The horizontal axis of the virtual camera, in percentage. <br/> `Min: 0 \| Max: 100` | `number` | `0`
+**_anchorY** | The vertical axis of the virtual camera, in percentage. <br/> `Min: 0 \| Max: 100` | `number` | `0`
 **_height** | The vertical dimension of the virtual camera, in pixels. | `number` | `100`
-**_rotation** | The rotation of the virtual camera, in degrees, from its original orientation. <br /> `Min: -179 \| Max: 180` | `number` | `0`
+**_rotation** | The rotation of the virtual camera, in degrees, from its original orientation. <br/> `Min: -179 \| Max: 180` | `number` | `0`
 **_width** | The horizontal dimension of the virtual camera, in pixels. | `number` | `100`
-**_x** | The horizontal position / x coordinate of the virtual camera relative to the coordinates of the stage. <br /> *Smaller values to the left, larger values to the right.* | `number` | `0`
+**_x** | The horizontal position / x coordinate of the virtual camera relative to the coordinates of the stage. <br/> *Smaller values to the left, larger values to the right.* | `number` | `0`
 **_xScale** | Determines the horizontal scale of the virtual camera relative to the anchor point, in percentage. | `number` | `100`
-**_xmouse** | The horizontal position / x coordinate of the mouse relative to the coordinates of the virtual camera, in pixels. <br /> *Smaller values to the left, larger values to the right.* <br /> `readonly` | `number`
-**_xmouseMov** | The horizontal movement of the mouse coordinates, in pixels. <br /> *Negative values when moved left, positive values when moved right.* <br /> `readonly` | `number`
-**_y** | The vertical position / y coordinate of the virtual camera relative to the coordinates of the stage. <br /> *Smaller values to the top, larger values to the bottom.* | `number` | `0`
+**_xmouse** | The horizontal position / x coordinate of the mouse relative to the coordinates of the virtual camera, in pixels. <br/> *Smaller values to the left, larger values to the right.* <br/> `readonly` | `number`
+**_xmouseMov** | The horizontal movement of the mouse coordinates, in pixels. <br/> *Negative values when moved left, positive values when moved right.* <br/> `readonly` | `number`
+**_y** | The vertical position / y coordinate of the virtual camera relative to the coordinates of the stage. <br/> *Smaller values to the top, larger values to the bottom.* | `number` | `0`
 **_yScale** | Determines the vertical scale of the virtual camera relative to the anchor point, in percentage. | `number` | `100`
-**_ymouse** | The vertical position / y coordinate of the mouse relative to the coordinates of the virtual camera, in pixels. <br /> *Smaller values to the top, larger values to the bottom.* <br /> `readonly` | `number`
-**_ymouseMov** | The vertical movement of the mouse coordinates, in pixels. <br /> *Negative values when moved up, positive values when moved down.* <br /> `readonly` | `number`
+**_ymouse** | The vertical position / y coordinate of the mouse relative to the coordinates of the virtual camera, in pixels. <br/> *Smaller values to the top, larger values to the bottom.* <br/> `readonly` | `number`
+**_ymouseMov** | The vertical movement of the mouse coordinates, in pixels. <br/> *Negative values when moved up, positive values when moved down.* <br/> `readonly` | `number`
 
 ## Method Summary
 

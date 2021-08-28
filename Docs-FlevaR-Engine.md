@@ -322,7 +322,7 @@ Adds a copy of the [textfield](docs-flobtive-textfields) flevaclip specified to 
     **_fontColor** | The textfield's text color. | `string` | `"black"`
     **_fontFamily** | The textfield's font family. <br/> *Property not inherited by the password text type.* | `"string"` | **dynamic:** `"Arial, Sans-Serif"` <br/> **input:** `"Arial, Sans-Serif"` <br/> **password:** `"monospace"`
     **_fontSize** | The textfield's font size, in pixels. <br /> `Min: 8 \| Max: 80` | `number` | `20`
-    **_height** | The vertical dimension of the textfield, in pixels.  <br /> `Min: 1` | `number` | `20`
+    **_height** | The vertical dimension of the textfield, in pixels.  <br /> `Min: 2` | `number` | `20`
     **_lineHeight** | The textfield's height of a line. | <br/> *Property not inherited by the password text type.* | `number` | `_fontSize`
     **_multiline** | The textfield's multiline text config type. <br/> `true \| false` <br/> *Only set once upon textfield creation* | `boolean` | `true`
     **_padding** | The textfield's padding value. | `number` | `0`
@@ -331,7 +331,7 @@ Adds a copy of the [textfield](docs-flobtive-textfields) flevaclip specified to 
     **_textAlign** | The textfield's horizontal alignment of text. | `string` | `"left"`
     **_type** | The textfield's text type. <br/> `"dynamic" \| "input" \| "password"` <br/> *Only set once upon textfield creation.* | `string` | `"dynamic"`
     **_visible** | The textfield's visibility. | `boolean` | `true`
-    **_width** | The horizontal dimension of the textfield, in pixels.  <br /> `Min: 1` | `number` | `100`
+    **_width** | The horizontal dimension of the textfield, in pixels.  <br /> `Min: 2` | `number` | `100`
     **_wordWrap** | The textfield's wordwrap property. <br/> *Property not inherited by the password text type.* <br/> *Property only inherited by the multiline text config type.* | `boolean` | `true`
     **_x** | The textfield's horizontal position. | `number` | `0`
     **_y** | The textfield's vertical position. | `number` | `0`
@@ -1214,7 +1214,7 @@ Create a [textfield](docs-flobtive-textfields) and add it to the engine's librar
     **_fontColor** | The textfield's text color. | `string` | `"black"`
     **_fontFamily** | The textfield's font family. <br/> *Property not inherited by the password text type.* | `"string"` | **dynamic:** `"Arial, Sans-Serif"` <br/> **input:** `"Arial, Sans-Serif"` <br/> **password:** `"monospace"`
     **_fontSize** | The textfield's font size, in pixels. <br /> `Min: 8 \| Max: 80` | `number` | `20`
-    **_height** | The vertical dimension of the textfield, in pixels.  <br /> `Min: 1` | `number` | `100`
+    **_height** | The vertical dimension of the textfield, in pixels.  <br /> `Min: 2` | `number` | `100`
     **_lineHeight** | The textfield's height of a line. | <br/> *Property not inherited by the password text type.* | `number` | `_fontSize`
     **_multiline** | The textfield's multiline text config type. <br/> `true \| false` <br/> *Only set once upon textfield creation* | `boolean` | `true`
     **_padding** | The textfield's padding value. | `number` | `0`
@@ -1223,7 +1223,7 @@ Create a [textfield](docs-flobtive-textfields) and add it to the engine's librar
     **_textAlign** | The textfield's horizontal alignment of text. | `string` | `"left"`
     **_type** | The textfield's text type. <br/> `"dynamic" \| "input" \| "password"` <br/> *Only set once upon textfield creation.* | `string` | `"dynamic"`
     **_visible** | The textfield's visibility. | `boolean` | `true`
-    **_width** | The horizontal dimension of the textfield, in pixels.  <br /> `Min: 1` | `number` | `100`
+    **_width** | The horizontal dimension of the textfield, in pixels.  <br /> `Min: 2` | `number` | `100`
     **_wordWrap** | The textfield's wordwrap property. <br/> *Property not inherited by the password text type.* <br/> *Property only inherited by the multiline text config type.* | `boolean` | `true`
     **_x** | The textfield's horizontal position. | `number` | `0`
     **_y** | The textfield's vertical position. | `number` | `0`

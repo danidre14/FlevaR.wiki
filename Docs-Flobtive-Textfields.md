@@ -15,7 +15,7 @@ Property | Description | Type | Default
 **_fontColor** | The text color of the textfield. | `string` | `"black"`
 **_fontFamily** | The font family of the textfield. <br/> *Property not inherited by the password text type.* | `"string"` | **dynamic:** `"Arial, Sans-Serif"` <br/> **input:** `"Arial, Sans-Serif"` <br/> **password:** `"monospace"`
 **_fontSize** | The textfield's font size, in pixels. <br /> `Min: 8 \| Max: 80` | `number` | `20`
-**_height** | The vertical dimension of the textfield, in pixels.  <br /> `Min: 1` | `number` | `20`
+**_height** | The vertical dimension of the textfield, in pixels.  <br /> `Min: 2` | `number` | `20`
 **_hovered** | A value that indicates whether the textfield is being hovered by the cursor.<br/> Only available when the textfield has an **onClick()** event handler. <br/> `readonly` | `boolean` | `false`
 **_lineHeight** | The height of a line in the textfield. | <br/> *Property not inherited by the password text type.* | `number` | `_fontSize`
 **_padding** | The space between the textfield's borders and its text. | `number` | `0`
@@ -23,7 +23,7 @@ Property | Description | Type | Default
 **_text** | The text content of the textfield. | `string` | `""`
 **_textAlign** | The horizontal alignment of text in the textfield. | `string` | `"left"`
 **_visible** | A value that indicates whether the textfield is visible. | `boolean` | `true`
-**_width** | The horizontal dimension of the textfield, in pixels.  <br /> `Min: 1` | `number` | `100`
+**_width** | The horizontal dimension of the textfield, in pixels.  <br /> `Min: 2` | `number` | `100`
 **_wordWrap** | A value that indicates whether the text content should be automatically wrapped onto a new line when it exceeds the dimensions of the textfield. <br/> *Property not inherited by the password text type.* <br/> *Property only inherited by the multiline text config type.* | `boolean` | `true`
 **_x** | The horizontal position / x coordinate of a textfield relative to the coordinates of the stage. <br /> *Smaller values to the left, larger values to the right.* | `number` | `0`
 **_y** | The vertical position / y coordinate of a textfield relative to the coordinates of the stage. <br /> *Smaller values to the top, larger values to the bottom.* | `number` | `0`

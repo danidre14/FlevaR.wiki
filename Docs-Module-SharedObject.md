@@ -16,6 +16,7 @@
 | Name | Description |
 | ---: | --- |
 | driver | Current driver used by SharedObject |
+| \***clear()** | Purges all the data from the named shared object file and deletes the shared object from the browser. |
 | \***flush()** | Immediately writes all locally persistent shared objects to a local file. |
 | \***getLocal()** | Returns a reference to a locally persistent shared object that is available only to the current client. |
 
@@ -68,8 +69,16 @@ Additionally, the `localStorage` driver is automatically used on browsers that d
 ## Deleting a SharedObject:
 The **SharedObject** can be deleted using the `clear()` method. `clear()` purges all the data from the shared object and deletes the shared object from the browser.
 ```js
+const mySharedObject = await SharedObject.getLocal("my_sharedobject");
 await mySharedObject.clear();
 //The reference to `mySharedObject` is still active, and `mySharedObject` is now empty.
+```
+> Note: `clear()` is an asynchronous method.
+
+Alternatively, the SharedObject Module's static `clear()` method can be called to delete the object directly, without first obtaining an instance of it.
+```js
+await SharedObject.clear("my_sharedobject");
+//The reference to `my_sharedobject` is still active, and `my_sharedobject` is now empty.
 ```
 > Note: `clear()` is an asynchronous method.
 
@@ -108,6 +117,6 @@ my_so.color = "green";
 my_so.team = "The Green Machine";
 my_so.artist = "Green Day";
 trace(my_so);
-// { color: "green", team: "The Green Machine", artist: "Green Dat", data: [object Object] }
+// { color: "green", team: "The Green Machine", artist: "Green Day", data: [object Object] }
 ```
 > Note: Variables with the same shared object instances do not inherit the same private properties.

@@ -9,22 +9,24 @@ Property | Description | Type | Default
 **_alpha** | The alpha transparency value of the textfield. <br/> `Min: 0 \| Max: 1` | `number` | `1`
 **_anchorX** | The horizontal axis of the textfield, in percentage. <br/> `Min: 0 \| Max: 100` | `number` | `0`
 **_anchorY** | The vertical axis of the textfield, in percentage. <br/> `Min: 0 \| Max: 100` | `number` | `0`
-**_backgroundColor** | The background color of the textfield. | `string` | **dynamic:** `"none"` <br/> **input:** `"white"` <br/> **password:** `"white"`
-**_borderColor** | The border color of the textfield. | `string` | **dynamic:** `"none"` <br/> **input:** `"green"` <br/> **password:** `"green"`
-**_focused** | A value that indicates whether the textfield is selected. <br/> *Property not inherited by the dynamic text type.* <br/> `readonly` | `boolean` | `false`
+**_backgroundColor** | The textfield's background color. | `string` | `"none"`
+**_borderColor** | The textfield's border color. | `string` | `"none"`
+**_focused** | A value that indicates whether the textfield is selected. <br/> `readonly` | `boolean` | `false`
 **_fontColor** | The text color of the textfield. | `string` | `"black"`
-**_fontFamily** | The font family of the textfield. <br/> *Property not inherited by the password text type.* | `"string"` | **dynamic:** `"Arial, sans-serif"` <br/> **input:** `"Arial, sans-serif"` <br/> **password:** `"monospace"`
+    **_fontFamily** | The textfield's font family. | `"string"` | `"Arial, sans-serif"`
 **_fontSize** | The textfield's font size, in pixels. <br/> `Min: 8 \| Max: 80` | `number` | `20`
 **_height** | The vertical dimension of the textfield, in pixels. <br/> `Min: 2` | `number` | `20`
 **_hovered** | A value that indicates whether the textfield is being hovered by the cursor.<br/> Only available when the textfield has an **onClick()** event handler. <br/> `readonly` | `boolean` | `false`
-**_lineHeight** | The height of a line in the textfield. | <br/> *Property not inherited by the password text type.* <br/> `Min: 1` | `number` | `_fontSize`
+**_lineHeight** | The height of a line in the textfield. <br/> `Min: 1` | `number` | `_fontSize`
+**_multiline** | A value that indicates whether the textfield words wrap at borders. | `boolean` | `true`
 **_padding** | The space between the textfield's borders and its text. | `number` | `0`
 **_rotation** | The rotation of the textfield, in degrees, from its original orientation. <br/> `Min: -179 \| Max: 180` | `number` | `0`
 **_text** | The text content of the textfield. | `string` | `""`
 **_textAlign** | The horizontal alignment of text in the textfield. | `string` | `"left"`
+**_type** | The textfield's text type. | `string` | `"dynamic"`
 **_visible** | A value that indicates whether the textfield is visible. | `boolean` | `true`
 **_width** | The horizontal dimension of the textfield, in pixels. <br/> `Min: 2` | `number` | `100`
-**_wordWrap** | A value that indicates whether the text content should be automatically wrapped onto a new line when it exceeds the dimensions of the textfield. <br/> *Property not inherited by the password text type.* <br/> *Property only inherited by the multiline text config type.* | `boolean` | `true`
+**_wordWrap** | A value that indicates whether the text content should be automatically wrapped onto a new line when it exceeds the dimensions of the textfield. | `boolean` | `true`
 **_x** | The horizontal position / x coordinate of a textfield relative to the coordinates of the stage. <br/> *Smaller values to the left, larger values to the right.* | `number` | `0`
 **_y** | The vertical position / y coordinate of a textfield relative to the coordinates of the stage. <br/> *Smaller values to the top, larger values to the bottom.* | `number` | `0`
 

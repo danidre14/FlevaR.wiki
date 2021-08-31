@@ -317,22 +317,22 @@ Adds a copy of the [textfield](docs-flobtive-textfields) flevaclip specified to 
     **_alpha** | The textfield's alpha transparency value. | `number` | `1`
     **_anchorX** | The textfield's horizontal axis. | `number` | `0`
     **_anchorY** | The textfield's vertical axis. | `number` | `0`
-    **_backgroundColor** | The textfield's background color. | `string` | **dynamic:** `"none"` <br/> **input:** `"white"` <br/> **password:** `"white"`
-    **_borderColor** | The textfield's border color. | `string` | **dynamic:** `"none"` <br/> **input:** `"green"` <br/> **password:** `"green"`
+    **_backgroundColor** | The textfield's background color. | `string` | `"none"`
+    **_borderColor** | The textfield's border color. | `string` | `"none"`
     **_fontColor** | The textfield's text color. | `string` | `"black"`
-    **_fontFamily** | The textfield's font family. <br/> *Property not inherited by the password text type.* | `"string"` | **dynamic:** `"Arial, sans-serif"` <br/> **input:** `"Arial, sans-serif"` <br/> **password:** `"monospace"`
+    **_fontFamily** | The textfield's font family. | `"string"` | `"Arial, sans-serif"`
     **_fontSize** | The textfield's font size, in pixels. <br/> `Min: 8 \| Max: 80` | `number` | `20`
     **_height** | The vertical dimension of the textfield, in pixels. <br/> `Min: 2` | `number` | `20`
-    **_lineHeight** | The textfield's height of a line. <br/> *Property not inherited by the password text type.* <br/> `Min: 1` | `number` | `_fontSize`
-    **_multiline** | The textfield's multiline text config type. <br/> `true \| false` <br/> *Only set once upon textfield creation* | `boolean` | `true`
+    **_lineHeight** | The height of a line in the textfield. <br/> `Min: 1` | `number` | `_fontSize`
+    **_multiline** | A value that indicates whether the textfield words wrap at borders. <br/> `true \| false` | `boolean` | `true`
     **_padding** | The textfield's padding value. | `number` | `0`
     **_rotation** | The textfield's rotation. | `number` | `0`
     **_text** | The textfield's text content. | `string` | `""`
     **_textAlign** | The textfield's horizontal alignment of text. | `string` | `"left"`
-    **_type** | The textfield's text type. <br/> `"dynamic" \| "input" \| "password"` <br/> *Only set once upon textfield creation.* | `string` | `"dynamic"`
+    **_type** | The textfield's text type. <br/> `"dynamic" \| "input" \| "password"` | `string` | `"dynamic"`
     **_visible** | The textfield's visibility. | `boolean` | `true`
     **_width** | The horizontal dimension of the textfield, in pixels. <br/> `Min: 2` | `number` | `100`
-    **_wordWrap** | The textfield's wordwrap property. <br/> *Property not inherited by the password text type.* <br/> *Property only inherited by the multiline text config type.* | `boolean` | `true`
+    **_wordWrap** | The textfield's wordwrap property. | `boolean` | `true`
     **_x** | The textfield's horizontal position. | `number` | `0`
     **_y** | The textfield's vertical position. | `number` | `0`
   - > For more information, see [Textfield Properties](docs-flobtive-textfields#properties)
@@ -1209,22 +1209,22 @@ Create a [textfield](docs-flobtive-textfields) and add it to the engine's librar
     **_alpha** | The textfield's alpha transparency value. | `number` | `1`
     **_anchorX** | The textfield's horizontal axis. | `number` | `0`
     **_anchorY** | The textfield's vertical axis. | `number` | `0`
-    **_backgroundColor** | The textfield's background color. | `string` | **dynamic:** `"none"` <br/> **input:** `"white"` <br/> **password:** `"white"`
-    **_borderColor** | The textfield's border color. | `string` | **dynamic:** `"none"` <br/> **input:** `"green"` <br/> **password:** `"green"`
+    **_backgroundColor** | The textfield's background color. | `string` | `"none"`
+    **_borderColor** | The textfield's border color. | `string` | `"none"`
     **_fontColor** | The textfield's text color. | `string` | `"black"`
-    **_fontFamily** | The textfield's font family. <br/> *Property not inherited by the password text type.* | `"string"` | **dynamic:** `"Arial, sans-serif"` <br/> **input:** `"Arial, sans-serif"` <br/> **password:** `"monospace"`
+    **_fontFamily** | The textfield's font family. | `"string"` | `"Arial, sans-serif"`
     **_fontSize** | The textfield's font size, in pixels. <br/> `Min: 8 \| Max: 80` | `number` | `20`
-    **_height** | The vertical dimension of the textfield, in pixels. <br/> `Min: 2` | `number` | `100`
-    **_lineHeight** | The textfield's height of a line. <br/> *Property not inherited by the password text type.* <br/> `Min: 1` | `number` | `_fontSize`
-    **_multiline** | The textfield's multiline text config type. <br/> `true \| false` <br/> *Only set once upon textfield creation* | `boolean` | `true`
+    **_height** | The vertical dimension of the textfield, in pixels. <br/> `Min: 2` | `number` | `20`
+    **_lineHeight** | The height of a line in the textfield. <br/> `Min: 1` | `number` | `_fontSize`
+    **_multiline** | A value that indicates whether the textfield words wrap at borders. <br/> `true \| false` | `boolean` | `true`
     **_padding** | The textfield's padding value. | `number` | `0`
     **_rotation** | The textfield's rotation. | `number` | `0`
     **_text** | The textfield's text content. | `string` | `""`
     **_textAlign** | The textfield's horizontal alignment of text. | `string` | `"left"`
-    **_type** | The textfield's text type. <br/> `"dynamic" \| "input" \| "password"` <br/> *Only set once upon textfield creation.* | `string` | `"dynamic"`
+    **_type** | The textfield's text type. <br/> `"dynamic" \| "input" \| "password"` | `string` | `"dynamic"`
     **_visible** | The textfield's visibility. | `boolean` | `true`
     **_width** | The horizontal dimension of the textfield, in pixels. <br/> `Min: 2` | `number` | `100`
-    **_wordWrap** | The textfield's wordwrap property. <br/> *Property not inherited by the password text type.* <br/> *Property only inherited by the multiline text config type.* | `boolean` | `true`
+    **_wordWrap** | The textfield's wordwrap property. | `boolean` | `true`
     **_x** | The textfield's horizontal position. | `number` | `0`
     **_y** | The textfield's vertical position. | `number` | `0`
   - > For more information, see [Textfield Properties](docs-flobtive-textfields#properties)

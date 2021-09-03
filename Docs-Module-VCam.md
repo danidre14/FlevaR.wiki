@@ -7,9 +7,9 @@ Property | Description | Type | Default
 **type** | The flobtive's description type. <br/> `readonly`
 **_anchorX** | The horizontal axis of the virtual camera, in percentage. <br/> `Min: 0 \| Max: 100` | `number` | `0`
 **_anchorY** | The vertical axis of the virtual camera, in percentage. <br/> `Min: 0 \| Max: 100` | `number` | `0`
-**_height** | The vertical dimension of the virtual camera, in pixels. | `number` | `100`
+**_height** | The vertical dimension of the virtual camera, in pixels. | `number` | `_root._height`
 **_rotation** | The rotation of the virtual camera, in degrees, from its original orientation. <br/> `Min: -179 \| Max: 180` | `number` | `0`
-**_width** | The horizontal dimension of the virtual camera, in pixels. | `number` | `100`
+**_width** | The horizontal dimension of the virtual camera, in pixels. | `number` | `_root._width`
 **_x** | The horizontal position / x coordinate of the virtual camera relative to the coordinates of the stage. <br/> *Smaller values to the left, larger values to the right.* | `number` | `0`
 **_xScale** | Determines the horizontal scale of the virtual camera relative to the anchor point, in percentage. | `number` | `100`
 **_xmouse** | The horizontal position / x coordinate of the mouse relative to the coordinates of the virtual camera, in pixels. <br/> *Smaller values to the left, larger values to the right.* <br/> `readonly` | `number`

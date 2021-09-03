@@ -12,6 +12,7 @@ Prop | Description | Type | Default
 **soundPath** | The default location for sounds. | `string` | `"assets"`
 **soundType** | The default type for sounds. | `string` | `"mp3"`
 **useEditor** | A value that indicates whether or not to use a helper tool that assists in app testing, such as showing bounds. | `boolean` | `false`
+**useFullViewport** | A value that indicates whether or not the application expands to fit the viewport. | `boolean` | `false`
 **useLoader** | A value that indicates whether the assets are preloaded or not. | `boolean` | `true`
 ~~**useFlevaScript**~~ | ~~A value that indicates whether the application is run with JavaScript (`false`), or FlevaScript (`true`).~~ <br/> *Disabled* | ~~`boolean`~~ | ~~`false`~~
 

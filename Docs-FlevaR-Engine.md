@@ -90,9 +90,9 @@ Property | Description | Details
 Method | Description
 --: | ---
 **[attachPrefab()](#attachprefab)** | Adds a copy of the prefab flevaclip specified to the stage's heirarchy.
-**[attachTextfield()](#attachtextfield)** | Adds a copy of the textfield specified to the stage's heirarchy.
+**[attachTextfield()](#attachtextfield)** | Adds a copy of the textfield flevaclip specified to the stage's heirarchy.
 **[removePrefab()](#removeprefabattachedname)** | Removes the prefab flevaclip specified by the attachedName from the stage.
-**[removeTextfield()](#removetextfieldattachedname)** | Removes the specified textfield from the stage.
+**[removeTextfield()](#removetextfieldattachedname)** | Removes the textfield flevaclip specified by the attachedName from the stage.
 
 #### Order Priority
 - **FlevaClips**
@@ -160,6 +160,7 @@ Adds a copy of the [prefab](docs-flobtive-prefabs) flevaclip specified to the st
 #### Parameters
 - name
   - Types: `string` | `array`
+  
     `string`: A label to identify the name of a prefab existing in the engine's library.
     `array`: A list of labels to identify the names of prefabs existing in the engine's library.
   The prefab(s) by which to inherit properties from, when added to stage.
@@ -167,10 +168,11 @@ Adds a copy of the [prefab](docs-flobtive-prefabs) flevaclip specified to the st
   - Type: `object`
   - Default prefab properties.
   - Values:
+
     Property | Description | Type | Default
     --: | --- | --- | ---
-    **attachedName** | The prefab's attached name. | `string`
-    **instanceName** | The prefab's reference name. | `string`
+    **attachedName** | The prefab's attached name. | `string` | `none`
+    **instanceName** | The prefab's reference name. | `string` | `none`
     **_alpha** | The prefab's alpha transparency value. | `number` | `1`
     **_anchorX** | The prefab's horizontal axis. | `number` | `0`
     **_anchorY** | The prefab's vertical axis. | `number` | `0`

@@ -5,10 +5,10 @@
 Property | Description | Mouse Code | Shortcut Identifier
 --: | --- | --- | ---
 **type** | The flobtive's description type. <br/> `readonly`
+**_visible** | A value that indicates whether the mouse's cursor is visible. <br/> `readonly`
 **LEFT** | The mouse code property for the left mouse button | `0` | `"left"`
 **MIDDLE** | The mouse code property for the scroll wheel button | `1` | `"middle"`
 **RIGHT** | The mouse code property for the right mouse button | `2` | `"right"`
-**_visible** | A value that indicates whether the mouse's cursor is visible. <br/> `readonly`
 
 ## Method Summary
 
@@ -275,7 +275,7 @@ Locks/Traps the cursor to the application.
 - type
   - Type: `boolean`
   - Default: `true`
-  - Determines whether mouse cursor is restricted at the application's borders (`true`) or if they freely loop from one side of the application to the other, when exceeding its bounds. (`false`)
+  - Determines whether mouse cursor is restricted to the application's borders (`true`) or if they freely loop from one side of the application to the other, when exceeding its bounds (`false`).
 
 #### Notes
 - Positions the mouse coordinates in the application's center on method call.

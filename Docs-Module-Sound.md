@@ -26,12 +26,12 @@ A sound clip is obtained by calling the `Sound` module with the sound clip's nam
 Property | Description | Type | Default
 --: | --- | --- | ---
 **type** | The flobtive's description type. | `readonly`
-**hasLoaded** | A value that indicates whether the sound clip has been loaded or not <br/> `readonly` | `boolean`
+**hasLoaded** | A value that indicates whether the sound clip has been loaded or not. <br/> `readonly` | `boolean`
 **_volume** | The volume of the sound clip. | `number` | `100`
 **_loop** | A value that indicates whether the sound clip should start over again when finished. | `boolean` | `false`
 **_time** | The current playback position of the sound clip in seconds. | `number` | `0`
-**_paused** | A value that indicates whether the sound clip is paused or not <br/> `readonly` | `boolean` | `true`
-**_muted** | A value that indicates whether the sound clip is muted or not <br/> `readonly` | `boolean` | `false`
+**_paused** | A value that indicates whether the sound clip is paused or not. <br/> `readonly` | `boolean` | `true`
+**_muted** | A value that indicates whether the sound clip is muted or not. <br/> `readonly` | `boolean` | `false`
 **_duration** | The length of the sound clip in seconds. <br/> `readonly` | `boolean`
 
 

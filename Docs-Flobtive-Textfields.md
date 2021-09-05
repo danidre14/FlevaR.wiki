@@ -13,7 +13,7 @@ Property | Description | Type | Default
 **_borderColor** | The textfield's border color. | `string` | `"none"`
 **_focused** | A value that indicates whether the textfield is selected. <br/> `readonly` | `boolean` | `false`
 **_fontColor** | The text color of the textfield. | `string` | `"black"`
-    **_fontFamily** | The textfield's font family. | `"string"` | `"Arial, sans-serif"`
+**_fontFamily** | The textfield's font family. | `"string"` | `"Arial, sans-serif"`
 **_fontSize** | The textfield's font size, in pixels. <br/> `Min: 8 \| Max: 80` | `number` | `20`
 **_height** | The vertical dimension of the textfield, in pixels. <br/> `Min: 2` | `number` | `20`
 **_hovered** | A value that indicates whether the textfield is being hovered by the cursor.<br/> Only available when the textfield has an **onClick()** event handler. <br/> `readonly` | `boolean` | `false`

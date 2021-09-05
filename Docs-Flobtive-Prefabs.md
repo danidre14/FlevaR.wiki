@@ -346,10 +346,12 @@ Sets the appearance / visuals of the prefab, modifiable by state.
 - The appearance scription is called every time state changes, and a re-appearance is triggered.
 - The appearance scription passes an appearance object (usually referred to in `setAppearance` examples as `app`), which holds 4 methods and 1 property:
   - Properties:
+
     Property | Description | Type
     --: | --- | ---
     **state** | A copy of the prefab's state, at that point of re-appearance trigger. | `object`
   - Methods:
+  
     Method | Description | Usage
     --: | --- | ---
     **useGraphic** | Use the speficied graphic. | Accepts a label to identify an existing graphic with that same name.

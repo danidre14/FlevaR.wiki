@@ -37,7 +37,7 @@ Converts the point object from the virtual camera's screen coordinates to the st
 - return
   - Type: `boolean`
   - Default: `false`
-  - Determines whether the `point` is modified (`true`) or a new point is returned (`false`).
+  - Determines whether the `point` is modified (`false`) or a new point is returned (`true`).
 
 #### Notes
 - The virtual camera's coordinates are expressed using `_x` and `_y`, because those are the prefab properties that you use to set the x and y values for FlevaClips. However, your generic object uses `x` and `y` without the underscore.

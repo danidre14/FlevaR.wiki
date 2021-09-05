@@ -1,7 +1,7 @@
 # SharedObject
 
-**SharedObjects** enable us to write data from our application and to persist the data on the client machine, much in the same way as a cookie behaves.
-> Note: SharedObjects is a wrapper around `indexedDB`, and uses `localStorage` where applicable.
+**SharedObjects** enable us to write data from our application and to persist the data on the user's machine, much in the same way as a cookie behaves.
+> Note: SharedObjects is an abstracted wrapper around `indexedDB`, and uses `localStorage` where applicable.
 
 ## Contents:
 - [API Summary](#api-summary)
@@ -15,10 +15,10 @@
 
 | Name | Description |
 | ---: | --- |
-| driver | Current driver used by SharedObject |
+| driver | Current driver used by SharedObject <br/> `readonly` |
 | \***clear()** | Purges all the data from the named shared object file and deletes the shared object from the browser. |
 | \***flush()** | Immediately writes all locally persistent shared objects to a local file. |
-| \***getLocal()** | Returns a reference to a locally persistent shared object that is available only to the current client. |
+| \***getLocal()** | Returns a reference to a locally persistent shared object that is available only to the current application. |
 
 > Methods in **bold**\* are asynchronous functions.
 
@@ -109,7 +109,7 @@ Do not assign values directly to the data property of a shared object, as in `my
 
 To delete attributes for local shared objects, use code such as `delete my_so.data.attributeName;`. Setting an attribute to `null` or `undefined` for a local shared object does not delete the attribute.
 
-To create private values for a shared object (values that are available only to the client instance while the object is in use and are not stored with the object when it is flushed) create properties that are not named data to store them, as shown in the following example:
+To create private values for a shared object (values that are available only to the shared object instance while the object is in use and are not stored with the object when it is flushed) create properties that are not named data to store them, as shown in the following example:
 
 ```js
 const my_so = await SharedObject.getLocal("foo");

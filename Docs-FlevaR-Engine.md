@@ -313,6 +313,7 @@ Adds a copy of the [textfield](docs-flobtive-textfields) flevaclip specified to 
   - Type: `object`
   - Default textfield properties.
   - Values:
+
     Property | Description | Type | Default
     --: | --- | --- | ---
     **attachedName** | The textfield's attached name. | `string`
@@ -322,7 +323,7 @@ Adds a copy of the [textfield](docs-flobtive-textfields) flevaclip specified to 
     **_anchorY** | The textfield's vertical axis. | `number` | `0`
     **_backgroundColor** | The textfield's background color. | `string` | `"none"`
     **_borderColor** | The textfield's border color. | `string` | `"none"`
-    **_fontColor** | The textfield's text color. | `string` | `"black"`
+    **_fontColor** | The textfield's font color. | `string` | `"black"`
     **_fontFamily** | The textfield's font family. | `"string"` | `"Arial, sans-serif"`
     **_fontSize** | The textfield's font size, in pixels. <br/> `Min: 8 \| Max: 80` | `number` | `20`
     **_height** | The vertical dimension of the textfield, in pixels. <br/> `Min: 2` | `number` | `20`
@@ -611,6 +612,7 @@ Create a graphic and add it to the engine's library.
   - Type: `object`
   - Graphic configurations.
   - Values:
+
     Property | Description | Type | Default
     --: | --- | --- | ---
     **_path** | The image's directory location. | `string` | `"assets"`
@@ -678,6 +680,7 @@ Creates a loop that executes a specified [scription](Docs-Conventions#scription)
   - Type: `object`
   - Additional loop options.
   - Values:
+
     Property | Description | Type | Default
     --: | --- | --- | ---
     **ms** | The intervals (in milliseconds) on how often to execute the code. <br/> *If the value is less than 10, the value 10 is used.* | `number` | `1000`
@@ -814,6 +817,7 @@ Create a [prefab](docs-flobtive-prefabs) and add it to the engine's library.
   - Type: `object`
   - Default prefab properties.
   - Values:
+
     Property | Description | Type | Default
     --: | --- | --- | ---
     **_alpha** | The prefab's alpha transparency value. | `number` | `1`
@@ -942,6 +946,7 @@ Create a sound clip and add it to the engine's library.
   - Type: `object`
   - Sound configurations.
   - Values:
+
     Property | Description | Type | Default
     --: | --- | --- | ---
     **_path** | The audio clip's directory location. | `string` | `"assets"`
@@ -1000,6 +1005,7 @@ Create a spritesheet and add it to the engine's library.
   - Type: `object`
   - Extra options to assist in spritesheet creation.
   - Values:
+
     Property | Description | Type | Default
     --: | --- | --- | ---
     **_height** | The master height to be used for the spritesheet. | `number` | `100`
@@ -1030,6 +1036,7 @@ Each individual element in the `props` array.
 - Type: `object`
   - Extra options to assist in spritesheet creation.
   - Values:
+
     Property | Description | Type | Default
     --: | --- | --- | ---
     **_height** | The height to be used for that individual definition. <br/><br/> *If value is greater than the spritesheet's master height, any exceeding visual is clipped.* | `number` | Spritesheet's master `_height` property.
@@ -1116,6 +1123,7 @@ Create a sprite and add it to the engine's library.
   - Type: `object`
   - Extra options to assist in sprite creation.
   - Values:
+
     Property | Description | Type | Default
     --: | --- | --- | ---
     **_height** | The height to be used for the sprite. | `number` | `100`
@@ -1207,6 +1215,7 @@ Create a [textfield](docs-flobtive-textfields) and add it to the engine's librar
   - Type: `object`
   - Default textfield properties.
   - Values:
+  
     Property | Description | Type | Default
     --: | --- | --- | ---
     **_alpha** | The textfield's alpha transparency value. | `number` | `1`
@@ -1214,7 +1223,7 @@ Create a [textfield](docs-flobtive-textfields) and add it to the engine's librar
     **_anchorY** | The textfield's vertical axis. | `number` | `0`
     **_backgroundColor** | The textfield's background color. | `string` | `"none"`
     **_borderColor** | The textfield's border color. | `string` | `"none"`
-    **_fontColor** | The textfield's text color. | `string` | `"black"`
+    **_fontColor** | The textfield's font color. | `string` | `"black"`
     **_fontFamily** | The textfield's font family. | `"string"` | `"Arial, sans-serif"`
     **_fontSize** | The textfield's font size, in pixels. <br/> `Min: 8 \| Max: 80` | `number` | `20`
     **_height** | The vertical dimension of the textfield, in pixels. <br/> `Min: 2` | `number` | `20`

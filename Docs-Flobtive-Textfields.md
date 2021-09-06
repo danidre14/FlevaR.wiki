@@ -12,7 +12,7 @@ Property | Description | Type | Default
 **_backgroundColor** | The textfield's background color. | `string` | `"none"`
 **_borderColor** | The textfield's border color. | `string` | `"none"`
 **_focused** | A value that indicates whether the textfield is selected. <br/> `readonly` | `boolean` | `false`
-**_fontColor** | The text color of the textfield. | `string` | `"black"`
+**_fontColor** | The textfield's font color. | `string` | `"black"`
 **_fontFamily** | The textfield's font family. | `"string"` | `"Arial, sans-serif"`
 **_fontSize** | The textfield's font size, in pixels. <br/> `Min: 8 \| Max: 80` | `number` | `20`
 **_height** | The vertical dimension of the textfield, in pixels. <br/> `Min: 2` | `number` | `20`
@@ -41,18 +41,18 @@ Event | Description
 Method | Description
 --: | ---
 **[addScript()](#addscriptscript)** | Adds a copy of the script specified to the textfield's heirarchy.
-**addText** | Adds a string of text to the textfield's existing text content. <br/> *The equivalent of `_text += "added text"`* <br/> When entered with multiple parameters, concatenates all strings and numbers, separated by spaces.
-**addTextLn** | Adds a string of text to the textfield's existing text content, followed by a line break. <br/> *The equivalent of `_text += "added text" + "\n"`* <br/> When entered with multiple parameters, concatenates all strings and numbers, separated by spaces, before ending with a line break.
-**addTextLns** | Adds a string of text to the textfield's existing text content, followed by a line break. <br/> *The equivalent of `_text += "added text" + "\n"`* <br/> When entered with multiple parameters, concatenates all strings and numbers, separated by line breaks, before ending with a line break.
+**addText()** | Adds comma separated strings of text (joined by spaces) to the textfield's existing text content. <br/> *The equivalent of `_text += "added" + " " + "text"`* <br/> When entered with multiple parameters, concatenates all strings and numbers, separated by spaces.
+**addTextLn()** | Adds comma separated strings of text (joined by spaces) to the textfield's existing text content, followed by a line break. <br/> *The equivalent of `_text += "added" + " " + "text" + "\n"`* <br/> When entered with multiple parameters, concatenates all strings and numbers, separated by spaces, before ending with a line break.
+**addTextLns()** | Adds comma separated strings of text (joined by line breaks) to the textfield's existing text content, followed by a line break. <br/> *The equivalent of `_text += "added" + "\n" + "text" + "\n"`* <br/> When entered with multiple parameters, concatenates all strings and numbers, separated by line breaks, before ending with a line break.
 **[changeState()](#changestatekey-value)** | Modifies the textfield's state by creating or replacing the attribute specified.
-**clearText** | Clears the textfield's text content. <br/> *The equivalent of `_text = ""`*
-**getText** | Returns the textfield's text content. <br/> *The equivalent of `_text`*
+**clearText()** | Clears the textfield's text content. <br/> *The equivalent of `_text = ""`*
+**getText()** | Returns the textfield's text content. <br/> *The equivalent of `_text`*
 **[globalToLocal()](#globaltolocalpoint-relative)** | Converts the point object from the stage's global coordinates to the textfield's local coordinates.
 **[hitTest()](#hittest)** | Evaluates the textfield to see if a point is in a flevaclip or if two flevaclips intersect.
 **[localToGlobal()](#localtoglobalpoint-relative)** | Converts the point object from the textfield's local coordinates to the stage's global coordinates.
 **[removeTextLn()](#removetextlnlimit)** | Removes the specified number of lines of text from the textfield.
 **[setState()](#setstatestate)** | Merges the textfield's current state with the object specified or evaluated from any functions specified.
-**setText** | Sets the textfield's text content. <br/> *The equivalent of `_text = "Text content"`* <br/> When entered with multiple parameters, concatenates all strings and numbers, separated by spaces.
+**setText()** | Sets the textfield's text content. <br/> *The equivalent of `_text = "Text content"`* <br/> When entered with multiple parameters, concatenates all strings and numbers, separated by spaces.
 **[swapDepths()](#swapdepthsdepth)** | Swaps the stacking / depth level of this textfield with the number specified.
 **[useState()](#usestatestate)** | Overwrites the textfield's current state with the object specified or evaluated from any functions specified.
 

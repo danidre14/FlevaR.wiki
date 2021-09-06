@@ -72,6 +72,7 @@ Duplicates the sound clip and adds it to the library, returning a reference to t
   - Type: `object`
   - Sound configurations.
   - Values:
+  
     Property | Description | Type
     --: | --- | --- | ---
     **_volume** | The audio clip's default volume. | `number`

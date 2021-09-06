@@ -44,6 +44,7 @@ Adds a copy of the [prefab](docs-flobtive-prefabs) flevaclip specified to the sc
   - Type: `object`
   - Default prefab properties.
   - Values:
+
     Property | Description | Type | Default
     --: | --- | --- | ---
     **instanceName** | The prefab's reference name. | `string`
@@ -242,6 +243,7 @@ Adds a copy of the [textfield](docs-flobtive-textfields) flevaclip specified to 
   - Type: `object`
   - Default textfield properties.
   - Values:
+
     Property | Description | Type | Default
     --: | --- | --- | ---
     **instanceName** | The textfield's reference name. | `string`
@@ -251,7 +253,7 @@ Adds a copy of the [textfield](docs-flobtive-textfields) flevaclip specified to 
     **_anchorY** | The textfield's vertical axis. | `number` | `0`
     **_backgroundColor** | The textfield's background color. | `string` | `"none"`
     **_borderColor** | The textfield's border color. | `string` | `"none"`
-    **_fontColor** | The textfield's text color. | `string` | `"black"`
+    **_fontColor** | The textfield's font color. | `string` | `"black"`
     **_fontFamily** | The textfield's font family. | `"string"` | `"Arial, sans-serif"`
     **_fontSize** | The textfield's font size, in pixels. <br/> `Min: 8 \| Max: 80` | `number` | `20`
     **_height** | The vertical dimension of the textfield, in pixels. <br/> `Min: 2` | `number` | `20`
@@ -445,10 +447,12 @@ Sets the appearance / visuals of the scene, modifiable by state.
 - The appearance scription is called every time state changes, and a re-appearance is triggered.
 - The appearance scription passes an appearance object (usually referred to in `setAppearance` examples as `app`), which holds 4 methods and 1 property:
   - Properties:
+
     Property | Description | Type
     --: | --- | ---
     **state** | A copy of the scene's state, at that point of re-appearance trigger. | `object`
   - Methods:
+  
     Method | Description | Usage
     --: | --- | ---
     **useGraphic** | Use the speficied graphic. | Accepts a label to identify an existing graphic with that same name.

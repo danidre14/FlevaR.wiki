@@ -1,6 +1,7 @@
 # Flevar Engine
 
 ## Config Props
+
 Prop | Description | Type | Default
 --: | --- | --- | ---
 **_height** | The vertical dimension of the application, in pixels | `number` | `500`

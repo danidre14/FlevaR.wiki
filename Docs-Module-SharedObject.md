@@ -13,23 +13,23 @@
 ## API Summary:
 ### Properties of SharedObject Module
 
-| Name | Description |
-| ---: | --- |
-| driver | Current driver used by SharedObject <br/> `readonly` |
-| \***clear()** | Purges all the data from the named shared object file and deletes the shared object from the browser. |
-| \***flush()** | Immediately writes all locally persistent shared objects to a local file. |
-| \***getLocal()** | Returns a reference to a locally persistent shared object that is available only to the current application. |
+Name | Description
+--: | ---
+driver | Current driver used by SharedObject <br/> `readonly`
+\***clear()** | Purges all the data from the named shared object file and deletes the shared object from the browser.
+\***flush()** | Immediately writes all locally persistent shared objects to a local file.
+\***getLocal()** | Returns a reference to a locally persistent shared object that is available only to the current application.
 
 > Methods in **bold**\* are asynchronous functions.
 
 ### Properties inherited by shared object instances
 
-| Name | Description |
-| ---: | --- |
-| \***clear()** | Purges all the data from the shared object and deletes the shared object from the browser. |
-| data | A container used to store user data |
-| \***flush()** | Immediately writes a locally persistent shared object to a local file. |
-| getSize() | Gets the current size of the shared object, in bytes. |
+Name | Description
+--: | ---
+\***clear()** | Purges all the data from the shared object and deletes the shared object from the browser.
+data | A container used to store user data.
+\***flush()** | Immediately writes a locally persistent shared object to a local file.
+getSize() | Gets the current size of the shared object, in bytes.
 
 > Methods in **bold**\* are asynchronous functions.
 

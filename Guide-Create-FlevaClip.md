@@ -24,7 +24,7 @@ All flevaclip **names** must be unique to their flobtive. No prefab/textfield ca
 flevar.createPrefab("first_prefab", { _x: 50, _y: 100 }, function onload() {});
 ```
 
-> *See [documentation](Docs-Prefab#Properties) for more prefab properties.*
+> *See [documentation](Docs-Flobtive-Prefabs#Properties) for more prefab properties.*
 
 The **init** function defines the functionality of the prefab. When the prefab is loaded, this function will be executed, with the **prefab** itself as the first parameter to allow accessing its properties:
 
